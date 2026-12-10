@@ -11,7 +11,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox, QComboBox
 
-from .. import metaclean
+from .. import i18n, metaclean
 from ..engine import process_metadata
 from ..formats import AUDIO, DOCUMENT, plural
 from ..plan import Plan
@@ -66,20 +66,20 @@ class MetadataTab(FileJobPage):
         qs = self.qs
         self.policy = QComboBox()
         for label, value in POLICIES:
-            self.policy.addItem(label, value)
+            self.policy.addItem(i18n.tr(label), value)
         self.policy.setCurrentIndex(max(0, self.policy.findData(stored(qs, "meta/policy", "strip_gps"))))
-        self.policy.setToolTip("Orientation and color profile are always kept so images look the same.")
+        self.policy.setToolTip(i18n.tr("Orientation and color profile are always kept so images look the same."))
         self.output = QComboBox()
         for label, value in OUTPUTS:
-            self.output.addItem(label, value)
+            self.output.addItem(i18n.tr(label), value)
         self.output.setCurrentIndex(max(0, self.output.findData(stored(qs, "meta/output", "replace"))))
-        self.dates = QCheckBox("Keep original file dates")
+        self.dates = QCheckBox(i18n.tr("Keep original file dates"))
         self.dates.setChecked(stored(qs, "meta/dates", True))
         self.show_filter = QComboBox()
         for label, value in SHOW_CHOICES:
-            self.show_filter.addItem(label, value)
+            self.show_filter.addItem(i18n.tr(label), value)
         self.show_filter.setCurrentIndex(max(0, self.show_filter.findData(stored(qs, "meta/show", "all"))))
-        self.show_filter.setToolTip("Look through a folder and list the files that reveal something about you.")
+        self.show_filter.setToolTip(i18n.tr("Look through a folder and list the files that reveal something about you."))
         self.show_filter.currentIndexChanged.connect(self._filter_changed)
         card.lay.addLayout(option_row(("Show", self.show_filter), ("Remove", self.policy), ("Save", self.output),
                                       ("", self.dates)))
