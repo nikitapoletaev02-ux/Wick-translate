@@ -17,6 +17,7 @@ from PySide6.QtCore import QEvent, QObject, QPoint, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QMenu, QTreeWidget, QTreeWidgetItem, QWidget
 
+from .. import i18n
 from .header import Header, header_of
 from .style import Space, Type, safe_filter, tokens, ui_font
 
@@ -576,8 +577,8 @@ def file_tree(name: str, columns: list[str], *, flat: bool = True, fixed_rows: b
     from .style import Size
 
     tree = QTreeWidget()
-    tree.setAccessibleName(name)
-    tree.setHeaderLabels(columns)
+    tree.setAccessibleName(i18n.tr(name))
+    tree.setHeaderLabels([i18n.tr(column) for column in columns])
     if flat:
         tree.setRootIsDecorated(False)
     tree.setFrameShape(QFrame.Shape.NoFrame)
