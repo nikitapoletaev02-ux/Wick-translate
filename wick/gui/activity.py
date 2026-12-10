@@ -74,7 +74,7 @@ class ActivityMonitor:
     def show(self):
         if self.dialog is None:
             self.dialog = QDialog(self.window)
-            self.dialog.setWindowTitle("Running Tasks")
+            self.dialog.setWindowTitle(i18n.tr("Running Tasks"))
             self.dialog.resize(Size.INSPECTOR_W * 2 + Size.ROW, Size.ROW * 10)
             layout = dialog_layout(self.dialog, "Running Tasks", "Work going on across every page. Double-click a "
                                    "task to go to it.")
@@ -84,8 +84,8 @@ class ActivityMonitor:
             self.table.setAlternatingRowColors(True)
             self.table.setShowGrid(False)
             self.table.setFrameShape(QFrame.Shape.NoFrame)
-            self.table.setAccessibleName("Running tasks")
-            self.table.setHorizontalHeaderLabels(["Task", "Stage", "Progress", "Elapsed", "State"])
+            self.table.setAccessibleName(i18n.tr("Running tasks"))
+            self.table.setHorizontalHeaderLabels([i18n.tr(x) for x in ["Task", "Stage", "Progress", "Elapsed", "State"]])
             self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
             self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
             self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -109,8 +109,8 @@ class ActivityMonitor:
         selected = self.table.currentRow()
         self.table.setRowCount(len(self.tasks))
         for row, task in enumerate(self.tasks):
-            state = "Stopping…" if task.key in self.stopping else "Paused" if task.paused else "Running"
-            values = [task.name, task.stage, "Unknown" if task.fraction is None else f"{task.fraction:.0%}",
+            state = i18n.tr("Stopping…") if task.key in self.stopping else i18n.tr("Paused") if task.paused else i18n.tr("Running")
+            values = [i18n.tr(task.name), i18n.tr(task.stage), i18n.tr("Unknown") if task.fraction is None else f"{task.fraction:.0%}",
                       f"{int(task.elapsed) // 60}:{int(task.elapsed) % 60:02d}", state]
             for col, value in enumerate(values):
                 item = QTableWidgetItem(value)
@@ -122,7 +122,7 @@ class ActivityMonitor:
             self.table.selectRow(0)
         if not self.tasks:
             self.table.setRowCount(1)
-            self.table.setItem(0, 0, QTableWidgetItem("Nothing is running."))
+            self.table.setItem(0, 0, QTableWidgetItem(i18n.tr("Nothing is running.")))
         self._update_buttons()
 
     def _selected_task(self) -> Activity | None:
