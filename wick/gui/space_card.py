@@ -152,7 +152,7 @@ class SpaceCard(Card):
         )
         self.bar.set_parts([("other", "Used", total - free)], total)
         self._legend([])
-        self.note.setText("Scan to see what the used space is.")
+        self.note.setText(i18n.tr("Scan to see what the used space is."))
 
     def show_breakdown(self, b: space.Breakdown) -> None:
         self.breakdown = b
@@ -164,7 +164,7 @@ class SpaceCard(Card):
         parts.append(("other", "Everything else", b.other))
         self.bar.set_parts(parts, b.total)
         self._legend([p for p in parts if p[2] > 0])
-        self.note.setText("Photos, videos, music and documents count what's in the folders Home looks through.")
+        self.note.setText(i18n.tr("Photos, videos, music and documents count what's in the folders Home looks through."))
 
     def _legend(self, parts) -> None:
         for w in self._legend_widgets:
