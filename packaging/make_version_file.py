@@ -22,7 +22,7 @@ def text(version: str = __version__) -> str:
         "FileDescription": APP_NAME,            # Task Manager's name for the process
         "FileVersion": version,
         "InternalName": APP_NAME,
-        "LegalCopyright": "Copyright (C) 2026 Lanntern (upstream Wick); Wick-translate contributors. GNU GPL version 3 only.",
+        "LegalCopyright": "Original Wick copyright (C) Lanntern and contributors; Wick-translate changes copyright (C) 2026 Wick-translate contributors. GPL-3.0-only.",
         "OriginalFilename": f"{APP_NAME}.exe",
         "ProductName": APP_NAME,
         "ProductVersion": version,
