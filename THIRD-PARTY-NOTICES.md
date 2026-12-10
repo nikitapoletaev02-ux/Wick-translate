@@ -1,16 +1,16 @@
 # Third-party notices
 
-Wick is © Lanntern and licensed under the GNU General Public License, version 3 only (see `LICENSE`).
+The upstream Wick code and its original notices are © Lanntern and upstream contributors. Wick-translate is an independently maintained modified fork. The source code is distributed under the GNU General Public License, version 3 only (see `LICENSE`).
 It is built from, and ships with, the components below. Each keeps its own license; license texts for the
-command-line tools are in the `tools` folder next to `Wick.exe` (`LICENSE-*.txt`).
+command-line tools are in the `tools` folder next to `Wick-translate.exe` (`LICENSE-*.txt`).
 
 The exact versions in a release are pinned in that release's source: `scripts/fetch_tools.py` (command-line
 tools, each checked by SHA-256) and `requirements.txt` (Python libraries, each checked by hash). In the app,
-Settings → About → About Wick → **Copy Versions** lists the versions actually installed.
+Settings → About → About Wick-translate → **Copy Versions** lists the versions actually installed.
 
 ## Command-line tools (separate, unmodified programs in `tools/`)
 
-Wick runs these as separate programs; it does not link to them.
+Wick-translate runs these as separate programs; it does not link to them.
 
 | Tool | License | Binary from | Source code |
 |---|---|---|---|
@@ -39,7 +39,7 @@ Wick runs these as separate programs; it does not link to them.
 | fontTools, Brotli | MIT | https://github.com/fonttools/fonttools, https://github.com/google/brotli |
 | blake3 (Python bindings for BLAKE3) | CC0-1.0 or Apache-2.0 | https://github.com/oconnor663/blake3-py |
 | zopfli (Python bindings for Zopfli) | Apache-2.0 | https://github.com/fonttools/py-zopfli |
-| PyO3 (in wick_mft, Wick's native file table reader) | MIT or Apache-2.0 | https://github.com/PyO3/pyo3 |
+| PyO3 (in wick_mft, Wick-translate's native file table reader) | MIT or Apache-2.0 | https://github.com/PyO3/pyo3 |
 
 The Qt libraries are separate DLLs in the app folder (`_internal\PySide6`); you may replace them with your
 own build of the same Qt version.
@@ -83,10 +83,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Getting the source code
 
-Wick's own source for every release is in this repository, at that release's tag.
+Wick-translate's source for each release is published in this repository at the corresponding release tag.
 
 For the GPL and LGPL components above, use the source links in the tables (pick the version your release lists).
-If a link no longer works, or you would like the source sent to you, email **lanntern@proton.me** with the
-Wick version you have: for at least three years after a release, Lanntern will provide the complete
-corresponding source code of the GPL and LGPL components shipped with it, for no more than the cost of
-sending it.
+This fork is maintained separately from Lanntern/Wick. The source-code offer made by the upstream maintainer for
+official Wick releases does not apply to Wick-translate. The person publishing each Wick-translate binary must
+ensure that the Corresponding Source required by the licenses for the exact versions in that binary is available
+with the release. This repository and the pinned component versions in `scripts/fetch_tools.py` and
+`requirements.txt` are starting points; before publishing a binary, verify and attach or link all required source
+and build materials for that release. Report broken source links in this repository's Issues.
