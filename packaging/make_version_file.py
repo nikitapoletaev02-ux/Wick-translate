@@ -18,11 +18,11 @@ def version_tuple(version: str) -> tuple[int, int, int, int]:
 def text(version: str = __version__) -> str:
     v = version_tuple(version)
     strings = {
-        "CompanyName": "Lanntern",
+        "CompanyName": "Wick-translate contributors",
         "FileDescription": APP_NAME,            # Task Manager's name for the process
         "FileVersion": version,
         "InternalName": APP_NAME,
-        "LegalCopyright": "Copyright (C) 2026 Lanntern. GNU GPL version 3.",
+        "LegalCopyright": "Copyright (C) 2026 Lanntern (upstream Wick); Wick-translate contributors. GNU GPL version 3 only.",
         "OriginalFilename": f"{APP_NAME}.exe",
         "ProductName": APP_NAME,
         "ProductVersion": version,
