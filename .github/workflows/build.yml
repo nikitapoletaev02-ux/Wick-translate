@@ -650,7 +650,7 @@ jobs:
           # Win+R "wick", the Modify item in Installed apps, Default apps / Open with.
           if (-not (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe")) { throw "No App Paths entry" }
           if ($uninst.NoModify -ne 0 -or -not $uninst.ModifyPath) { throw "No Modify entry in Installed apps" }
-          if ((Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name "Wick-translate" -ErrorAction SilentlyContinue).Wick -ne "Software\WickTranslate\Capabilities") { throw "Not in Default apps" }
+          if ((Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name "Wick-translate" -ErrorAction SilentlyContinue).'Wick-translate' -ne "Software\WickTranslate\Capabilities") { throw "Not in Default apps" }
           if (-not (Get-ItemProperty "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name WickTranslate.Picture -ErrorAction SilentlyContinue)) { throw "Not in Open with for .jpg" }
           for ($i = 0; $i -lt 30 -and -not (Get-AppxPackage -Name WickTranslate.ContextMenu); $i++) { Start-Sleep 1 }
           "Windows 11 menu package registered: " + [bool](Get-AppxPackage -Name WickTranslate.ContextMenu)
