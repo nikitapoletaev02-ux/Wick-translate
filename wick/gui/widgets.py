@@ -426,7 +426,7 @@ class _StatusLine(QLabel):
     """The line under a page title: only there when it has something to say (e.g. "media · 4 files")."""
 
     def setText(self, value: str) -> None:
-        super().setText(value)
+        super().setText(tr(value))
         self.setVisible(bool(value))
 
 
