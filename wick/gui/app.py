@@ -10,7 +10,7 @@ import threading
 import time
 from typing import cast
 
-from .. import APP_NAME
+from .. import APP_NAME, i18n
 from ..log import log_file
 from ..log import setup as setup_log
 from . import devmode, style
@@ -38,6 +38,7 @@ def main(argv: list[str] | None = None) -> int:
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_NAME)
     app.setQuitOnLastWindowClosed(False)
+    i18n.set_language(str(open_qsettings().value("language", "system", str)))
 
     # One window per user: later launches hand their paths over and exit.
     lock = QLockFile(os.path.join(tempfile.gettempdir(), f"{APP_NAME.lower()}-{_user()}.lock"))
