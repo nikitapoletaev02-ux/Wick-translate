@@ -6,6 +6,7 @@ import time
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QDialog, QFrame, QHeaderView, QTableWidget, QTableWidgetItem
 
+from .. import i18n
 from ..activity import Activity
 from .dialogs import dialog_buttons, dialog_layout
 from .header import Header
