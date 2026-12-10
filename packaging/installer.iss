@@ -8,7 +8,7 @@
 ; for silent installs). Uninstalls cleanly: the right-click menu and start-at-sign-in are removed, and the user is
 ; asked whether to keep settings and History.
 
-#define AppName "Wick"
+#define AppName "Wick-translate"
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
@@ -17,22 +17,22 @@
 #endif
 
 [Setup]
-AppId={{49ABA96C-4A22-4472-A899-293EBE89FF34}
+AppId={{47C5BDF1-47D7-4F8D-B014-2B9E311C6D33}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Lanntern
-AppCopyright=Copyright (C) 2026 Lanntern. GNU GPL version 3.
+AppPublisher=Wick-translate contributors
+AppCopyright=Copyright (C) 2026 Lanntern (upstream Wick). Wick-translate is GNU GPL version 3 only.
 ; What Settings → Apps, Control Panel and uninstallers (Revo and others) show for the installed app.
-AppPublisherURL=https://github.com/Lanntern/Wick
-AppSupportURL=https://github.com/Lanntern/Wick/issues
-AppUpdatesURL=https://github.com/Lanntern/Wick/releases/latest
+AppPublisherURL=https://github.com/nikitapoletaev02-ux/Wick-translate
+AppSupportURL=https://github.com/nikitapoletaev02-ux/Wick-translate/issues
+AppUpdatesURL=https://github.com/nikitapoletaev02-ux/Wick-translate/releases/latest
 AppComments=Shrink photos, videos and music safely: every result verified, every change undoable.
-AppContact=https://github.com/Lanntern/Wick/issues
+AppContact=https://github.com/nikitapoletaev02-ux/Wick-translate/issues
 ; The setup .exe's own details (file Properties → Details).
 VersionInfoVersion={#AppVersion}
 VersionInfoProductVersion={#AppVersion}
-VersionInfoCompany=Lanntern
+VersionInfoCompany=Wick-translate contributors
 VersionInfoDescription={#AppName} Setup
 VersionInfoProductName={#AppName}
 DefaultDirName={autopf}\{#AppName}
@@ -48,13 +48,13 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; Windows 10 version 1809 or later (Qt 6's minimum): older versions get a clear message instead of a broken app.
 MinVersion=10.0.17763
 OutputDir=..\dist
-OutputBaseFilename=Wick-setup
+OutputBaseFilename=Wick-translate-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 ; The license, accepted before installing.
 LicenseFile=..\LICENSE
-UninstallDisplayIcon={app}\Wick.exe
+UninstallDisplayIcon={app}\Wick-translate.exe
 UninstallDisplayName={#AppName}
 CloseApplications=yes
 RestartApplications=no
@@ -67,7 +67,7 @@ SetupIconFile={#IconFile}
 SelectTasksDesc=
 SelectTasksLabel2=
 ; The license page: a subtitle and one instruction, instead of two "please read" lines saying the same thing.
-LicenseLabel=Wick is free, open-source software.
+LicenseLabel=Wick-translate is an unofficial derivative under the GNU GPL version 3 only.
 LicenseLabel3=Please read the license below. You must accept its terms to continue with the installation.
 ; Shortcuts are optional (off by default), so don't send people looking for them.
 FinishedLabel=Setup has finished installing [name] on your computer.
@@ -77,7 +77,7 @@ FinishedLabelNoIcons=Setup has finished installing [name] on your computer.
 Name: "startmenu"; Description: "Add a shortcut to the Start menu"
 Name: "desktopicon"; Description: "Add a shortcut to the desktop"; Flags: unchecked
 Name: "contextmenu"; Description: "Add Wick to the right-click menu in File Explorer"; Flags: unchecked
-Name: "autostart"; Description: "Start Wick when I sign in"; Flags: unchecked
+Name: "autostart"; Description: "Start Wick-translate when I sign in"; Flags: unchecked
 Name: "jxlext"; Description: "Get the JPEG XL Image Extension from the Microsoft Store"; Flags: unchecked; Check: HasJxlExtensionSupport
 
 [Files]
@@ -89,30 +89,30 @@ Type: files; Name: "{app}\installed-by.txt"
 
 [Registry]
 ; (An earlier uninstall's clean-up for other users must not run on this new install: see RegisterCleanupForOtherUsers.)
-Root: HKLM; Subkey: "Software\Microsoft\Active Setup\Installed Components\{{221A5C66-2C65-4E55-B016-44533EACAE8C}"; ValueType: none; Flags: deletekey; Check: IsAdminInstallMode
+Root: HKLM; Subkey: "Software\Microsoft\Active Setup\Installed Components\{{4A4C89F5-14B4-4C36-BF66-A5AE1B817A33}"; ValueType: none; Flags: deletekey; Check: IsAdminInstallMode
 ; App Paths: typing "wick" in Win+R (and launchers that use it) starts the app.
-Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick.exe"; ValueType: string; ValueName: ""; ValueData: "{app}\Wick.exe"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick.exe"; ValueType: string; ValueName: "Path"; ValueData: "{app}"
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe"; ValueType: string; ValueName: ""; ValueData: "{app}\Wick-translate.exe"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe"; ValueType: string; ValueName: "Path"; ValueData: "{app}"
 
 [Icons]
 ; AppUserModelID: the same as the app's (wick/gui/jumplist.py), so the shortcut, the running window and the
 ; jump list (taskbar right-click, Start, Windows Search actions) are one app.
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Wick.exe"; Comment: "Shrink photos, videos and music safely"; AppUserModelID: "Lanntern.Wick"; Tasks: startmenu
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\Wick.exe"; Comment: "Shrink photos, videos and music safely"; AppUserModelID: "Lanntern.Wick"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Wick-translate.exe"; Comment: "Shrink photos, videos and music safely"; AppUserModelID: "WickTranslate.App"; Tasks: startmenu
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\Wick-translate.exe"; Comment: "Shrink photos, videos and music safely"; AppUserModelID: "WickTranslate.App"; Tasks: desktopicon
 
 [Run]
 ; The choices above that the app keeps itself (right-click menu, sign-in, update check).
 ; (As the signed-in user, not the administrator account that approved the install: these are their settings.)
-Filename: "{app}\Wick.exe"; Parameters: "--installer-setup {code:SetupArgs}"; Flags: runhidden waituntilterminated runasoriginaluser; StatusMsg: "Applying your choices…"
+Filename: "{app}\Wick-translate.exe"; Parameters: "--installer-setup {code:SetupArgs}"; Flags: runhidden waituntilterminated runasoriginaluser; StatusMsg: "Applying your choices…"
 Filename: "ms-windows-store://pdp/?ProductId=9MZPRTH5C0TB"; Flags: shellexec nowait skipifsilent runasoriginaluser; Tasks: jxlext
-Filename: "{app}\Wick.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Wick-translate.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 ; The downloaded installer isn't needed any more (removed a few seconds after Setup closes).
 ; (Also the folder it was unzipped into, and that .zip, when both are named after the installer: see CleanupCommand.)
 Filename: "{cmd}"; Parameters: "{code:CleanupCommand}"; WorkingDir: "{sys}"; Description: "Delete the installer"; Flags: postinstall runhidden nowait skipifsilent runasoriginaluser
 
 [UninstallRun]
 ; Remove the Explorer context menu and start-at-sign-in (both point at this copy of the app).
-Filename: "{app}\Wick.exe"; Parameters: "--uninstall-cleanup"; Flags: runhidden waituntilterminated; RunOnceId: "Cleanup"
+Filename: "{app}\Wick-translate.exe"; Parameters: "--uninstall-cleanup"; Flags: runhidden waituntilterminated; RunOnceId: "Cleanup"
 
 [Code]
 var
@@ -124,8 +124,8 @@ var
 function InitializeSetup(): Boolean;
 begin
   // Installed before? Then the update-check choice made in Settings since is kept.
-  Upgrading := RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{49ABA96C-4A22-4472-A899-293EBE89FF34}_is1') or
-               RegKeyExists(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{49ABA96C-4A22-4472-A899-293EBE89FF34}_is1');
+  Upgrading := RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{47C5BDF1-47D7-4F8D-B014-2B9E311C6D33}_is1') or
+               RegKeyExists(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{47C5BDF1-47D7-4F8D-B014-2B9E311C6D33}_is1');
   Result := True;
 end;
 
@@ -232,8 +232,8 @@ begin
 end;
 
 // "Delete the installer": the setup .exe, a few seconds after Setup closes. When it was unzipped from a download
-// (e.g. Wick-setup.zip extracted to a Wick-setup folder), that folder goes too if nothing else is in
-// it (rmdir refuses otherwise), and so does the .zip beside it. Only names starting with "Wick-setup", so a
+// (e.g. Wick-translate-setup.zip extracted to a Wick-translate-setup folder), that folder goes too if nothing else is in
+// it (rmdir refuses otherwise), and so does the .zip beside it. Only names starting with "Wick-translate-setup", so a
 // Downloads or Desktop folder is never touched.
 function CleanupCommand(Param: String): String;
 var
@@ -266,7 +266,7 @@ begin
             ' updates=' + UpdatesChoice() + ' upgrade=' + Up;
 end;
 
-// Settings › Apps › Installed apps › … › Modify: opens Wick's Settings (menus, start at sign-in,
+// Settings › Apps › Installed apps › … › Modify: opens Wick-translate's Settings (menus, start at sign-in,
 // notifications), the closest thing a classic app has to "Advanced options". (Inno marks it NoModify otherwise.)
 procedure CurStepChanged(CurStep: TSetupStep);
 var
@@ -276,9 +276,9 @@ begin
   if CurStep = ssPostInstall then
   begin
     if IsAdminInstallMode then Root := HKLM else Root := HKCU;
-    Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{49ABA96C-4A22-4472-A899-293EBE89FF34}_is1';
+    Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{47C5BDF1-47D7-4F8D-B014-2B9E311C6D33}_is1';
     RegWriteDWordValue(Root, Key, 'NoModify', 0);
-    RegWriteStringValue(Root, Key, 'ModifyPath', '"' + ExpandConstant('{app}\Wick.exe') + '" --open=settings');
+    RegWriteStringValue(Root, Key, 'ModifyPath', '"' + ExpandConstant('{app}\Wick-translate.exe') + '" --open=settings');
     // Installed by winget (its manifest passes /SOURCE=winget): the app then says to update with winget instead
     // of offering the download. A later install from the download page removes the note.
     if Lowercase(ExpandConstant('{param:SOURCE|}')) = 'winget' then
@@ -293,31 +293,31 @@ end;
 // Windows' Active Setup runs a command once for each user at their next sign-in: this one removes those entries
 // (never anyone's files, settings or History). A later install removes the Active Setup entry again ([Registry]).
 const
-  CleanupKey = 'Software\Microsoft\Active Setup\Installed Components\{221A5C66-2C65-4E55-B016-44533EACAE8C}';
+  CleanupKey = 'Software\Microsoft\Active Setup\Installed Components\{4A4C89F5-14B4-4C36-BF66-A5AE1B817A33}';
 
 function CleanupScript(): String;
 begin
   Result :=
     '$c=''HKCU:\Software\Classes''; ' +
-    'foreach($k in ''Wick.Picture'',''Wick.Video'',''Wick.Audio'',''wick'',' +
+    'foreach($k in ''WickTranslate.Picture'',''WickTranslate.Video'',''WickTranslate.Audio'',''wick'',' +
     '''*\shell\Wick'',''Directory\shell\Wick'',' +
     '''SystemFileAssociations\image\shell\WickConvert'',''SystemFileAssociations\video\shell\WickConvert'',' +
-    '''SystemFileAssociations\audio\shell\WickConvert'',''Applications\Wick.exe'',' +
-    '''AppUserModelId\Lanntern.Wick''){Remove-Item -LiteralPath ($c+''\''+$k) -Recurse -Force -EA 0}; ' +
+    '''SystemFileAssociations\audio\shell\WickConvert'',''Applications\Wick-translate.exe'',' +
+    '''AppUserModelId\WickTranslate.App''){Remove-Item -LiteralPath ($c+''\''+$k) -Recurse -Force -EA 0}; ' +
     'Get-ChildItem $c -EA 0 | Where-Object {$_.PSChildName -like ''.*''} | ForEach-Object {' +
     'Remove-ItemProperty -LiteralPath ($_.PSPath+''\OpenWithProgids'') ' +
-    '-Name ''Wick.Picture'',''Wick.Video'',''Wick.Audio'' -EA 0}; ' +
+    '-Name ''WickTranslate.Picture'',''WickTranslate.Video'',''WickTranslate.Audio'' -EA 0}; ' +
     'Remove-ItemProperty -LiteralPath ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'' -Name ''Wick'' -EA 0; ' +
     'Remove-ItemProperty -LiteralPath ''HKCU:\Software\RegisteredApplications'' -Name ''Wick'' -EA 0; ' +
-    'Remove-Item -LiteralPath ''HKCU:\Software\Lanntern\Wick'',' +
-    '''HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\Lanntern.Wick'',' +
-    '''HKCU:\Software\Wick\Shell'' -Recurse -Force -EA 0; ' +
-    'Get-AppxPackage -Name ''Lanntern.Wick.ContextMenu'' | Remove-AppxPackage -EA 0';
+    'Remove-Item -LiteralPath ''HKCU:\Software\WickTranslate'',' +
+    '''HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\WickTranslate.App'',' +
+    '''HKCU:\Software\WickTranslate\Shell'' -Recurse -Force -EA 0; ' +
+    'Get-AppxPackage -Name ''WickTranslate.ContextMenu'' | Remove-AppxPackage -EA 0';
 end;
 
 procedure RegisterCleanupForOtherUsers();
 begin
-  RegWriteStringValue(HKLM, CleanupKey, '', 'Wick clean-up after uninstalling');
+  RegWriteStringValue(HKLM, CleanupKey, '', 'Wick-translate clean-up after uninstalling');
   RegWriteStringValue(HKLM, CleanupKey, 'StubPath',
     ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe') +
     ' -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command "' + CleanupScript() + '"');
@@ -337,12 +337,12 @@ begin
     // Command links: each choice says what it does. Keeping is the default, and the safe answer.
     // (Built here, not inline: Inno Setup reads any line starting with a bracket as a new section.)
     SetArrayLength(Choices, 2);
-    Choices[0] := 'Keep them' + #13#10 + 'If you install Wick again, it carries on where you left off, ' +
+    Choices[0] := 'Keep them' + #13#10 + 'If you install Wick-translate again, it carries on where you left off, ' +
       'and you can still undo past compressions from History.';
     Choices[1] := 'Remove them' + #13#10 + 'Deletes Wick''s settings, History and log. Your files ' +
       'aren''t touched, but compressions can no longer be undone from History.';
     if TaskDialogMsgBox('Keep your settings and History?',
-         'Wick has been removed. Your settings and History are still on this PC.',
+         'Wick-translate has been removed. Your settings and History are still on this PC.',
          mbConfirmation, MB_YESNO, Choices, 0) = IDNO then
     begin
       DelTree(ExpandConstant('{localappdata}\Wick'), True, True, True);
