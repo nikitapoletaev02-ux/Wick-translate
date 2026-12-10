@@ -110,8 +110,15 @@ class ActivityMonitor:
         selected = self.table.currentRow()
         self.table.setRowCount(len(self.tasks))
         for row, task in enumerate(self.tasks):
-            state = i18n.tr("Stopping…") if task.key in self.stopping else i18n.tr("Paused") if task.paused else i18n.tr("Running")
-            values = [i18n.tr(task.name), i18n.tr(task.stage), i18n.tr("Unknown") if task.fraction is None else f"{task.fraction:.0%}",
+            state = (
+                i18n.tr("Stopping…") if task.key in self.stopping
+                else i18n.tr("Paused") if task.paused
+                else i18n.tr("Running")
+            )
+            values = [
+                i18n.tr(task.name),
+                i18n.tr(task.stage),
+                i18n.tr("Unknown") if task.fraction is None else f"{task.fraction:.0%}",
                       f"{int(task.elapsed) // 60}:{int(task.elapsed) % 60:02d}", state]
             for col, value in enumerate(values):
                 item = QTableWidgetItem(value)
