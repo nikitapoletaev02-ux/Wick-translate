@@ -194,9 +194,9 @@ def test_keyboard_basics(win, tmp_path, monkeypatch):
 
 
 def test_about_dialog(win, monkeypatch):
-    from PySide6.QtCore import Qt
     from pathlib import Path
 
+    from PySide6.QtCore import Qt
     from PySide6.QtGui import QDesktopServices, QKeyEvent
 
     from wick.about import CREDITS
