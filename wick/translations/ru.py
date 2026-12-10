@@ -833,6 +833,7 @@ CATALOG: dict[str, str] = {
     "Recompress updated games": "Повторное сжатие обновлённых игр",
     "Shared cleanup scan": "Общее сканирование очистки",
     "Drive": "Диск",
+    "drive": "диск",
     "used": "занято",
     "of": "из",
     "free": "свободно",
@@ -931,16 +932,6 @@ CATALOG: dict[str, str] = {
     ): (
         "Более плотное сжатие файлов Office и электр"
         "онных книг"
-    ),
-    (
-        "Audio and subtitle tracks in these language"
-        "s are kept, along with each video's main so"
-        "undtrack and tracks with no language set."
-    ): (
-        "Аудиодорожки и субтитры на выбранных языках"
-        " будут сохранены вместе с основной дорожкой"
-        " каждого видео и дорожками без указанного я"
-        "зыка."
     ),
     "Photos": "Фотографии",
     "App caches": "Кэши приложений",
