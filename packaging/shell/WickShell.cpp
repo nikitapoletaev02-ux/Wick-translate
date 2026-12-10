@@ -1,4 +1,4 @@
-// Wick's entries in Windows 11's main right-click menu (not just "Show more options").
+// Wick-translate's entries in Windows 11's main right-click menu (not just "Show more options").
 //
 // Windows 11 only puts IExplorerCommand handlers from a package with identity in its main menu, so this DLL is
 // registered by a small sparse package (packaging/shell/AppxManifest.xml) that points at the installed app.
