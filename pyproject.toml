@@ -38,7 +38,6 @@ Upstream = "https://github.com/Lanntern/Wick"
 dev = ["pytest>=8", "pyinstaller>=6"]
 
 [project.scripts]
-wick = "wick.cli:main"
 wick-translate = "wick.cli:main"
 
 [tool.setuptools.packages.find]
