@@ -1,81 +1,45 @@
-# Wick on macOS
+# Wick-translate on macOS
 
-macOS support is new, for Apple silicon Macs, and not signed by Apple yet.
+Wick-translate supports Apple silicon Macs. The app is currently distributed as an unsigned, ad-hoc-signed
+build; it is not notarized by Apple.
 
 ## Installing
 
-- **Disk image:** `Wick-macos-arm64.dmg` from the [Releases page](https://github.com/Lanntern/Wick/releases/latest)
-  (or, between releases, from a build's Artifacts on GitHub Actions). Open it and drag Wick to Applications.
-- **Homebrew:**
+The **macOS** GitHub Actions workflow produces the \`Wick-translate-macos-arm64\` artifact. For tagged releases,
+the release workflow attaches \`Wick-translate-macos-arm64.dmg\` when the macOS build succeeds.
 
-  ```bash
-  brew tap lanntern/wick https://github.com/Lanntern/Wick
-  ```
+Open the disk image and drag **Wick-translate.app** to Applications. Because the app is not notarized, macOS
+may block its first launch. Follow the instructions shown by macOS under **System Settings → Privacy & Security**.
+Only remove the quarantine attribute when you trust the exact build you obtained.
 
-  ```bash
-  brew install --cask wick
-  ```
+There is no Homebrew cask for Wick-translate. Do not install or update this fork using the original Wick tap.
 
-  Update with `brew upgrade --cask wick`; Wick's update notice says so when it was installed this way.
+## From source
 
-Because it isn't signed by Apple, the first time macOS says "Apple could not verify Wick is free of malware" (or,
-before macOS 15, that it can't check the developer). Choose **Done**, then open **System Settings › Privacy &
-Security**, scroll down to the message about Wick, choose **Open Anyway** and confirm with your password. On
-macOS 14 and earlier, right-click Wick › **Open** › **Open** also works. Or, in Terminal:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Wick.app
-```
-
-The encoders (FFmpeg, libjxl, gifsicle) are inside the app: nothing else to install.
-
-## From the source
-
-```bash
+\`\`\`bash
 python3 -m venv .venv
-```
-
-```bash
 .venv/bin/pip install --require-hashes -r requirements.txt
-```
-
-```bash
 .venv/bin/pip install --no-deps -e .
-```
-
-```bash
 .venv/bin/python -m wick
-```
+\`\`\`
 
-Run this way, Wick uses Homebrew's encoders; if they're missing, Settings › Encoders › **Install Encoders** installs
-them with [Homebrew](https://brew.sh).
+When run from source, the app can use encoders installed on the system. The packaged application carries its
+own required encoder tools.
 
 ## What's different on a Mac
 
 - **App libraries are left alone.** Photos, Music, iMovie, Final Cut, Logic, GarageBand, Lightroom and Capture One
-  libraries, and app bundles, are never looked inside: their apps keep a database of what's in them, and changing
-  a file behind their back can break the library. Export from the app to shrink what's in one. Wick says when it
-  left one alone.
+  libraries, and app bundles, are never looked inside: their apps keep databases of their contents, and changing
+  files behind their back can break them.
 - **iCloud Drive:** files kept only in iCloud ("Optimize Mac Storage") are skipped, never downloaded.
-- **Videos** are encoded on the Mac's media engine (VideoToolbox) as HEVC. Macs have no AV1 encoder, so Automatic
-  picks HEVC; choose Processor in the options for AV1 (smaller, much slower).
-- **Compress Apps** uses APFS's own compression, as macOS does for its system files: apps keep working, and undo
-  decompresses them. Apps installed for every user (owned by the system) need an administrator and are left as they
-  are.
+- **Videos** use the Mac's VideoToolbox media engine for HEVC. Automatic chooses HEVC; choose Processor for AV1.
+- **Compress Apps** uses APFS compression; undo decompresses them.
 - **Duplicates** on APFS become clones: stored once, still separate files.
-- **Big scans** (your home folder, a whole drive) ask Spotlight for the files, much faster than reading every
-  folder. Thumbnails of HEIC and RAW photos come from Quick Look.
-- **Clean Up › Mac:** Xcode's build data and old device support, caches, Mail's copies of opened attachments,
-  iPhone update files and old installers.
-- **Apps:** uninstalling moves the app to the Trash with what it keeps in your Library under its bundle identifier
-  (its container, caches, settings, saved state, web data, launch agents), so History can put it all back. Files
-  another installed app uses stay, and so does a folder in Application Support only named like the app (it can
-  hold your own work). **App Leftovers** lists folders in your Library that no installed app accounts for.
-- **Finder:** Settings › Integration › Context menu adds Compress with Wick and Convert with Wick to the right-click
-  menu (Quick Actions). Open With works for pictures, videos, music, documents and folders.
-- **The Dock** shows a job's progress (‖ paused, ! failed); its menu has Pause and Stop. Notifications go to
-  Notification Center; clicking one opens the result, with Undo there.
-- **Menus and shortcuts:** the usual menu bar, and ⌘ where Windows uses Ctrl.
-- **Start at sign-in** adds a LaunchAgent (`~/Library/LaunchAgents/com.lanntern.wick.plist`). History, logs and
-  settings are in `~/Library/Application Support/Wick`.
-- **Windows-only tools** say "Available on Windows": the Windows clean-up and Installer packages.
+- **Big scans** can use Spotlight; HEIC and RAW thumbnails come from Quick Look.
+- **Finder integration** adds Wick-translate's own Compress and Convert Quick Actions.
+- **Notifications** go to Notification Center.
+- **Start at sign-in** uses the fork-specific LaunchAgent
+  \`~/Library/LaunchAgents/app.wick-translate.launcher.plist\`.
+- **History, logs and settings** are stored under
+  \`~/Library/Application Support/Wick-translate\`.
+- Windows-only tools say "Available on Windows".
