@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, FORMER_NAMES, __version__, tools, tradeoff
+from .. import APP_NAME, FORMER_NAMES, __version__, i18n, tools, tradeoff
 from ..settings import Settings
 from . import style
 from .background import BackgroundMixin
@@ -570,7 +570,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         self._app_folder_queue = []
         sec.save_folders()
         sec._show_folders()
-        sec.summary.setText("Folders added from Explorer. Choose an algorithm, then Scan to review before compressing.")
+        sec.summary.setText(i18n.tr("Folders added from Explorer. Choose an algorithm, then Scan to review before compressing."))
 
     def showEvent(self, e) -> None:
         super().showEvent(e)
@@ -636,23 +636,23 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
             return
         self.tray = QSystemTrayIcon(app_icon(), self)
         menu = QMenu()
-        open_app = menu.addAction(f"Open {APP_NAME}", self.show_window)
+        open_app = menu.addAction(f"{i18n.tr('Open')} {APP_NAME}", self.show_window)
         menu.setDefaultAction(open_app)  # (bold: what clicking the icon does)
         menu.addSeparator()
         # The same shortcuts as the taskbar's jump list (jumplist.TASKS).
-        menu.addAction("Compress Files…", lambda: self.open_target("compress-files"))
-        menu.addAction("Convert Files…", lambda: self.open_target("convert-files"))
-        menu.addAction("Clean Up", lambda: self.open_target("cleanup"))
-        menu.addAction("History", lambda: self.open_target("history"))
+        menu.addAction(i18n.tr("Compress Files…"), lambda: self.open_target("compress-files"))
+        menu.addAction(i18n.tr("Convert Files…"), lambda: self.open_target("convert-files"))
+        menu.addAction(i18n.tr("Clean Up"), lambda: self.open_target("cleanup"))
+        menu.addAction(i18n.tr("History"), lambda: self.open_target("history"))
         menu.addSeparator()
-        self.tray_watch = QAction("Watch Folders", menu, checkable=True)
-        self.tray_watch.setToolTip("Compress new files in your watched folders automatically")
+        self.tray_watch = QAction(i18n.tr("Watch Folders"), menu, checkable=True)
+        self.tray_watch.setToolTip(i18n.tr("Compress new files in your watched folders automatically"))
         self.tray_watch.toggled.connect(lambda on: self.watch.switch.setChecked(on))
         menu.addAction(self.tray_watch)
-        menu.addAction("Check for Updates", lambda: (self.open_target("settings"), self.check_for_updates(manual=True)))
-        menu.addAction(f"About {APP_NAME}", lambda: (self.show_window(), self.show_about()))
+        menu.addAction(i18n.tr("Check for Updates"), lambda: (self.open_target("settings"), self.check_for_updates(manual=True)))
+        menu.addAction(f"{i18n.tr('About')} {APP_NAME}", lambda: (self.show_window(), self.show_about()))
         menu.addSeparator()
-        menu.addAction("Quit", self.quit)
+        menu.addAction(i18n.tr("Quit"), self.quit)
         self.tray.setContextMenu(menu)
         self.tray.activated.connect(
             lambda reason: self.show_window() if reason == QSystemTrayIcon.ActivationReason.Trigger else None
@@ -667,7 +667,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         self.tray_watch.blockSignals(True)
         self.tray_watch.setChecked(watching)
         self.tray_watch.blockSignals(False)
-        self.tray.setToolTip(f"{APP_NAME}: {'watching folders' if watching else 'idle'}")
+        self.tray.setToolTip(f"{APP_NAME}: {i18n.tr('watching folders' if watching else 'idle')}")
         self.tray.setVisible(watching or not self.isVisible())
 
     def tray_message(self, message: str, force: bool = False, actions=(), launch: str = "") -> None:
