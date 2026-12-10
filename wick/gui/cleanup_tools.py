@@ -33,6 +33,7 @@ from ..cleanup import (
     winclean,
 )
 from ..cleanup import apps as apps_mod
+from .. import i18n
 from ..cleanup.common import Candidate
 from ..fileops import BIN_NAME
 from .app_controls import FileTypePicker, algorithm_picker
@@ -48,9 +49,9 @@ def _keep_options(sec: ToolSection):
     keep = QComboBox()
     for label, value in (("Oldest copy", "oldest"), ("Newest copy", "newest"), ("Shortest path", "shortest_path"),
                          ("Copy in a chosen folder…", "folder")):
-        keep.addItem(label, value)
+        keep.addItem(i18n.tr(label), value)
     keep.setCurrentIndex(max(0, keep.findData(stored(sec.qs, "cleanup/duplicates/keep", "oldest"))))
-    keep.setToolTip("Which copy stays when files are identical")
+    keep.setToolTip(i18n.tr("Which copy stays when files are identical"))
 
     def changed():
         sec.qs.setValue("cleanup/duplicates/keep", keep.currentData())
@@ -87,10 +88,10 @@ def _scan_duplicates(sec: ToolSection, progress, cancel):
 def _similar_options(sec: ToolSection):
     how = QComboBox()
     for label, value in (("Nearly identical", "very"), ("Similar", "similar")):
-        how.addItem(label, value)
+        how.addItem(i18n.tr(label), value)
     how.setCurrentIndex(max(0, how.findData(stored(sec.qs, "cleanup/similar/strictness", "very"))))
-    how.setToolTip("Nearly identical finds re-saved, resized or slightly edited copies. Similar also finds burst "
-                   "shots.")
+    how.setToolTip(i18n.tr("Nearly identical finds re-saved, resized or slightly edited copies. Similar also finds burst "
+                   "shots."))
     how.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/similar/strictness", how.currentData()))
     sec.extra_how = how
     sec.extra_min = _size_setting(sec, "cleanup/similar", 50 * 1024)
@@ -101,7 +102,7 @@ def _large_options(sec: ToolSection):
     sec.extra_min = _size_setting(sec, "cleanup/large", 500 * 1024 ** 2, old_unit=("min_mb", 1024 ** 2))
     kind = QComboBox()
     for value, label in largefiles.KINDS.items():
-        kind.addItem(label, value)
+        kind.addItem(i18n.tr(label), value)
     kind.setCurrentIndex(max(0, kind.findData(stored(sec.qs, "cleanup/large/kind", "all"))))
     kind.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/large/kind", kind.currentData()))
     kind.setAccessibleName("Type of file")
@@ -124,8 +125,8 @@ def _videos_options(sec: ToolSection):
     for label, value in (("Nearly identical", "very"), ("Similar", "similar")):
         how.addItem(label, value)
     how.setCurrentIndex(max(0, how.findData(stored(sec.qs, "cleanup/videos/strictness", "very"))))
-    how.setToolTip("Nearly identical finds the same video in another size or format. Similar also finds copies with "
-                   "changed colors, a watermark or burned-in subtitles.")
+    how.setToolTip(i18n.tr("Nearly identical finds the same video in another size or format. Similar also finds copies with "
+                   "changed colors, a watermark or burned-in subtitles."))
     how.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/videos/strictness", how.currentData()))
     sec.extra_how = how
     return [("Match", how)]
@@ -136,8 +137,8 @@ def _music_options(sec: ToolSection):
     for label, value in (("Same recording", "sound"), ("Same title and artist", "tags")):
         how.addItem(label, value)
     how.setCurrentIndex(max(0, how.findData(stored(sec.qs, "cleanup/music/by", "sound"))))
-    how.setToolTip("Same recording listens to the songs, whatever their names and tags. Same title and artist only "
-                   "reads the tags, which is faster.")
+    how.setToolTip(i18n.tr("Same recording listens to the songs, whatever their names and tags. Same title and artist only "
+                   "reads the tags, which is faster."))
     how.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/music/by", how.currentData()))
     sec.extra_how = how
     return [("Match", how)]
@@ -152,9 +153,9 @@ def _scan_music(sec: ToolSection, progress, cancel):
 def _broken_options(sec: ToolSection):
     from PySide6.QtWidgets import QCheckBox
 
-    box = QCheckBox("Play videos and music all the way through")
-    box.setToolTip("Finds damage anywhere in a video or song, not just a missing end. Takes about as long as "
-                   "converting them.")
+    box = QCheckBox(i18n.tr("Play videos and music all the way through"))
+    box.setToolTip(i18n.tr("Finds damage anywhere in a video or song, not just a missing end. Takes about as long as "
+                   "converting them."))
     box.setChecked(stored(sec.qs, "cleanup/broken/thorough", False))
     box.toggled.connect(lambda on: sec.qs.setValue("cleanup/broken/thorough", on))
     sec.extra_thorough = box
@@ -163,8 +164,8 @@ def _broken_options(sec: ToolSection):
 
 def _pairs_options(sec: ToolSection):
     combo = QComboBox()
-    combo.addItem("List the JPEGs (keep the RAW files)", "raw")
-    combo.addItem("List the RAW files (keep the JPEGs)", "jpeg")
+    combo.addItem(i18n.tr("List the JPEGs (keep the RAW files)"), "raw")
+    combo.addItem(i18n.tr("List the RAW files (keep the JPEGs)"), "jpeg")
     combo.setCurrentIndex(max(0, combo.findData(stored(sec.qs, "cleanup/pairs/keep", "raw"))))
     combo.setAccessibleName("Which of each pair to list")
     combo.currentIndexChanged.connect(lambda _i: sec.qs.setValue("cleanup/pairs/keep", combo.currentData()))
@@ -183,7 +184,7 @@ def _days_option(key: str, default: int, label: str, tip: str):
         spin.setRange(1, 3650)
         spin.setSuffix(" days")
         spin.setValue(stored(sec.qs, f"cleanup/{key}/days", default))
-        spin.setToolTip(tip)
+        spin.setToolTip(i18n.tr(tip))
         spin.valueChanged.connect(lambda v: sec.qs.setValue(f"cleanup/{key}/days", v))
         sec.extra_days = spin
         return [(label, spin)]
@@ -203,7 +204,7 @@ def _appcompress_options(sec: ToolSection):
     explanation = ('Game updates replace compressed files with uncompressed ones. While Wick is open, it compresses '
                    'the new files once the update settles, with the same algorithm. Running games are skipped. Needs '
                    'local History on, which can also undo it.')
-    box = QCheckBox('Compress again after game updates')
+    box = QCheckBox(i18n.tr('Compress again after game updates'))
     box.setToolTip(explanation)
     box.setChecked(stored(sec.qs, 'appcompress/recompress', True))
     box.toggled.connect(lambda on: sec.qs.setValue('appcompress/recompress', on))
@@ -212,24 +213,24 @@ def _appcompress_options(sec: ToolSection):
     help_button.clicked.connect(lambda: inform(sec, 'Why compress again after updates?', explanation))
     watch = QWidget()
     watch.setLayout(hbox(box, help_button, None))
-    idle = QCheckBox('Wait for 5 minutes without input')
+    idle = QCheckBox(i18n.tr('Wait for 5 minutes without input'))
     idle.setChecked(stored(sec.qs, 'appcompress/idle_only', True))
     idle.setToolTip('Waits for 5 minutes without keyboard or mouse input to reduce interference with other work. '
                     'Running games and battery policy are checked too.')
     idle.toggled.connect(lambda on: sec.qs.setValue('appcompress/idle_only', on))
-    tray = QCheckBox('Keep watching in the tray after closing')
+    tray = QCheckBox(i18n.tr('Keep watching in the tray after closing'))
     tray.setChecked(stored(sec.qs, 'appcompress/tray', False))
     tray.setToolTip('Wick stays running in the notification area. Use Quit in the tray menu to stop watching.')
     tray.toggled.connect(lambda on: sec.qs.setValue('appcompress/tray', on))
     sec.app_algorithm, sec.app_skip = algorithm, skip
-    old = QCheckBox('Also suggest folders unchanged for 6 months')
+    old = QCheckBox(i18n.tr('Also suggest folders unchanged for 6 months'))
     old.setChecked(stored(sec.qs, 'appcompress/old_folders', False))
     old.setToolTip('Looks in Documents, Downloads and Desktop for folders of 1 GB or more that nothing has changed '
                    'in for 6 months, and that aren\'t mostly photos, videos or archives (those are compressed '
                    'already). Their files open as usual; Windows decompresses them as they\'re read.')
     old.toggled.connect(lambda on: sec.qs.setValue('appcompress/old_folders', on))
     sec.app_old = old
-    samples = QCheckBox('Test temporary samples for estimates (slower)')
+    samples = QCheckBox(i18n.tr('Test temporary samples for estimates (slower)'))
     samples.setChecked(stored(sec.qs, 'appcompress/sample', False))
     samples.setToolTip('Reads small portions of up to 8 files and compresses temporary copies using the chosen '
                        'algorithm. Originals are not changed. Sample files are deleted afterward.')
@@ -276,7 +277,7 @@ def _appcompress_options(sec: ToolSection):
         candidate = chosen[0]
         current = options(candidate.path)
         dialog = QDialog(sec)
-        dialog.setWindowTitle(f'Settings for {candidate.title}')
+        dialog.setWindowTitle(i18n.tr("Settings for") + f" {candidate.title}")
         layout = dialog_layout(dialog, f'Settings for {candidate.title}',
                                'Saved for this folder, and used again when it\'s recompressed after updates.')
         own_group, combo = algorithm_picker(current['algorithm'])
@@ -319,14 +320,14 @@ def _appcompress_options(sec: ToolSection):
 def _takeout_options(sec: ToolSection):
     albums = QComboBox()
     for label, value in (("As links, using no extra space", "link"), ("As copies", "copy"), ("Leave out", "skip")):
-        albums.addItem(label, value)
+        albums.addItem(i18n.tr(label), value)
     albums.setToolTip("Takeout puts a copy of every album photo in the year folders as well. Links keep your albums "
                       "as folders without storing each photo twice.")
     albums.setCurrentIndex(max(0, albums.findData(stored(sec.qs, "cleanup/takeout/albums", "link"))))
     albums.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/takeout/albums", albums.currentData()))
     edited = QComboBox()
     for label, value in (("Keep both", "both"), ("Only the edited one", "edited"), ("Only the original", "original")):
-        edited.addItem(label, value)
+        edited.addItem(i18n.tr(label), value)
     edited.setToolTip("Photos you edited in Google Photos come out twice, as the original and an \"-edited\" copy.")
     edited.setCurrentIndex(max(0, edited.findData(stored(sec.qs, "cleanup/takeout/edited", "both"))))
     edited.currentIndexChanged.connect(lambda: sec.qs.setValue("cleanup/takeout/edited", edited.currentData()))
@@ -401,7 +402,7 @@ def _kinds_button(sec: ToolSection):
         menu.clear()
         off = set(_dev_off(sec, "kinds"))
         for kind, label in devclean.KINDS.items():
-            a = menu.addAction(label)
+            a = menu.addAction(i18n.tr(label))
             a.setCheckable(True)
             a.setChecked(kind not in off)
             a.toggled.connect(lambda on, k=kind: toggle(k, on))
@@ -414,7 +415,7 @@ def _kinds_button(sec: ToolSection):
 
                 menu.addAction(f"Suggest {name} Folders Again", suggest_again)
         menu.addSeparator()
-        a = menu.addAction("Changes apply to the next scan.")
+        a = menu.addAction(i18n.tr("Changes apply to the next scan."))
         a.setEnabled(False)
 
     menu.aboutToShow.connect(fill)
@@ -438,7 +439,7 @@ def _dev_options(sec: ToolSection):
         menu.clear()
         ids = _protected(sec)
         if not ids:
-            a = menu.addAction("Nothing is protected yet. Right-click a result to protect its project.")
+            a = menu.addAction(i18n.tr("Nothing is protected yet. Right-click a result to protect its project."))
             a.setEnabled(False)
             return
         for pid in ids:
