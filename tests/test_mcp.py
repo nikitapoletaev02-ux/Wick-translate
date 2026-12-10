@@ -276,6 +276,8 @@ def test_extension_manifest():
         assert not errors, errors
     server_tools = Server([], out=None, forbidden=[]).tools()
     assert m["name"] == "wick-translate" and m["display_name"] == "Wick-translate"
+    assert m["homepage"] == "https://github.com/nikitapoletaev02-ux/Wick-translate"
+    assert m["support"].endswith("/issues") and "Lanntern" not in json.dumps(m)
     assert m["author"]["name"] == "Wick-translate contributors"
     assert m["repository"]["url"] == "https://github.com/nikitapoletaev02-ux/Wick-translate.git"
     assert m["tools"] == [{"name": t["name"], "description": t["description"]} for t in server_tools]
@@ -284,6 +286,22 @@ def test_extension_manifest():
     assert m["user_config"]["allowed_directories"]["required"] and "default" not in m["user_config"]["allowed_directories"]
     assert m["user_config"]["keep_originals"]["default"] is False
     assert any(u.endswith("PRIVACY.md") for u in m["privacy_policies"]) and m["support"] and m["documentation"]
+
+    # The bundle must not depend on the deleted upstream docs/icon.png; render our app icon into the MCPB.
+    launcher = Path(__file__).parent / "fake-wick-mcp.exe"
+    launcher.write_bytes(b"test launcher")
+    bundle = tmp_path / "Wick-translate.mcpb"
+    try:
+        make_mcpb.build(launcher, bundle)
+        from zipfile import ZipFile
+
+        with ZipFile(bundle) as z:
+            assert {"manifest.json", "server/wick-mcp.exe", "icon.png", "LICENSE"} <= set(z.namelist())
+            assert z.read("icon.png").startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+            packed = json.loads(z.read("manifest.json"))
+            assert packed["name"] == "wick-translate"
+    finally:
+        launcher.unlink(missing_ok=True)
     assert mcp_server.parse_args(["--keep-originals=false", "--max-files=1000", "--", "C:\\A B"]) == \
         (["C:\\A B"], False, 1000)
 
