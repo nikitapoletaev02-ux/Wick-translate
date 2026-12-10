@@ -1,5 +1,5 @@
 """A small "made by Wick-translate" mark in JPEG and PNG files, so a file Wick-translate already compressed is recognised wherever it
-goes (copied, moved, History cleared) and isn't done again. Videos and audio carry a WICK tag instead.
+goes (copied, moved, History cleared) and isn't done again. Videos and audio carry a WICK_TRANSLATE tag instead.
 
 JPEG: a comment segment ("Wick-translate 0.3.0") after the APPn segments. PNG: a tEXt chunk with the keyword "Wick-translate" right
 after the header. Neither changes a pixel or anything about how the picture is shown.
