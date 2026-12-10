@@ -1,5 +1,5 @@
 ; Wick-translate Windows installer (Inno Setup 6). Built by CI from the PyInstaller folder:
-;   iscc /DAppVersion=0.1.0 /DSourceDir=..\dist\Wick-translate /DIconFile=..\dist\Wick.ico packaging\installer.iss
+;   iscc /DAppVersion=0.1.0 /DSourceDir=..\dist\Wick-translate /DIconFile=..\build\Wick-translate.ico packaging\installer.iss
 ; Installs for everyone (recommended: Program Files is protected from other programs), or only for the current
 ; user without administrator rights. Optional: a Start menu shortcut (on by default: without one, Windows Search
 ; can't find the app or show its actions), and, off by default, a desktop shortcut, the Explorer right-click menu,
@@ -40,7 +40,7 @@ DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 ; For everyone (recommended): Program Files can only be changed by an administrator, so other programs can't
-; replace Wick or the encoders it runs. "Only for me" stays available on the same page (no admin needed).
+; replace Wick-translate or the encoders it runs. "Only for me" stays available on the same page (no admin needed).
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=commandline dialog
 ArchitecturesAllowed=x64compatible
