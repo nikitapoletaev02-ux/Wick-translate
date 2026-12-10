@@ -324,3 +324,29 @@ def test_find_cleanup_lists_but_never_changes(tmp_path):
     assert not err and apps_found["items"][0]["name"] == "Old App"
     tool = next(t for t in s.tools() if t["name"] == "find_cleanup")
     assert tool["annotations"]["readOnlyHint"] and not tool["annotations"]["destructiveHint"]
+
+def test_fork_specific_media_marks_and_legacy_recognition(tmp_path, monkeypatch):
+    """New outputs carry Wick-translate's own mark; files marked by upstream Wick remain recognised."""
+    from types import SimpleNamespace
+
+    from wick import audio, marker, video
+
+    assert marker.KEY == b"Wick-translate"
+    for ext, image_format in ((".jpg", "JPEG"), (".png", "PNG")):
+        path = tmp_path / f"new{ext}"
+        Image.new("RGB", (24, 16), (20, 80, 140)).save(path, format=image_format)
+        assert marker.add(path)
+        assert marker.has(path)
+        assert marker.KEY in path.read_bytes()
+
+        legacy = tmp_path / f"legacy{ext}"
+        Image.new("RGB", (24, 16), (80, 120, 20)).save(legacy, format=image_format)
+        monkeypatch.setattr(marker, "KEY", b"Wick")
+        assert marker.add(legacy)
+        monkeypatch.setattr(marker, "KEY", b"Wick-translate")
+        assert marker.has(legacy)
+
+    assert video.made_by_wick(SimpleNamespace(tags={"WICK_TRANSLATE": "0.3.0"})) == "0.3.0"
+    assert video.made_by_wick(SimpleNamespace(tags={"WICK": "0.2.0"})) == "0.2.0"
+    assert audio.made_by_wick(SimpleNamespace(tags={"WICK_TRANSLATE": "0.3.0"}))
+    assert audio.made_by_wick(SimpleNamespace(tags={"WICK": "0.2.0"}))
