@@ -11,8 +11,8 @@ Please **do not disclose vulnerabilities in a public issue**. Use GitHub's priva
 - how to reproduce it (a sample file helps; mention it before sending anything large),
 - the Wick-translate version (Settings → About → About Wick-translate → **Copy Versions**).
 
-I aim to reply within a week. Please give a reasonable time to fix it (normally up to 90 days) before
-disclosing it publicly; you'll be credited in the release notes unless you'd rather not be.
+Please give the maintainers a reasonable time to investigate and address a report (normally up to 90 days) before
+disclosing it publicly. A reporter may be credited in release notes, unless they prefer not to be.
 
 ## Supported versions
 
