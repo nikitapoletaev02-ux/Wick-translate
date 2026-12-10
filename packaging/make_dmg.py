@@ -1,7 +1,7 @@
-"""The Mac download: a disk image that opens to Wick.app next to a shortcut to Applications, the usual "drag it
+"""The Mac download: a disk image that opens to Wick-translate.app next to a shortcut to Applications, the usual "drag it
 over" install. Compressed (UDZO) and checked by hdiutil after it's made.
 
-Usage: python packaging/make_dmg.py dist/Wick.app Wick-macos-arm64.dmg
+Usage: python packaging/make_dmg.py dist/Wick-translate.app Wick-translate-macos-arm64.dmg
 """
 
 from __future__ import annotations
@@ -13,11 +13,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+from wick import APP_NAME
+
 
 def main(app: str, out: str) -> int:
     bundle, dmg = Path(app), Path(out)
     with tempfile.TemporaryDirectory(prefix="wick-dmg-") as tmp:
-        stage = Path(tmp) / "Wick"
+        stage = Path(tmp) / APP_NAME
         stage.mkdir()
         # ditto keeps the bundle exactly as it is (links, attributes, the signature)
         subprocess.run(["ditto", str(bundle), str(stage / bundle.name)], check=True)
@@ -26,7 +28,7 @@ def main(app: str, out: str) -> int:
         for name in ("README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"):
             shutil.copy2(root / name, stage / name)
         dmg.unlink(missing_ok=True)
-        subprocess.run(["hdiutil", "create", "-volname", "Wick", "-srcfolder", str(stage), "-fs", "HFS+",
+        subprocess.run(["hdiutil", "create", "-volname", APP_NAME, "-srcfolder", str(stage), "-fs", "HFS+",
                         "-format", "UDZO", "-imagekey", "zlib-level=9", "-ov", str(dmg)], check=True)
     subprocess.run(["hdiutil", "verify", str(dmg)], check=True)
     print(f"{dmg}: {dmg.stat().st_size / 1e6:.0f} MB")
@@ -34,4 +36,4 @@ def main(app: str, out: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(*(sys.argv[1:3] if len(sys.argv) > 2 else ("dist/Wick.app", "Wick-macos-arm64.dmg"))))
+    sys.exit(main(*(sys.argv[1:3] if len(sys.argv) > 2 else ("dist/Wick-translate.app", "Wick-translate-macos-arm64.dmg"))))
