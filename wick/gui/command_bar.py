@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout
 
+from .. import i18n
 from .style import Space, Type
 from .widgets import text
 
@@ -32,17 +33,17 @@ def matches(commands: list[Command], query: str) -> list[Command]:
 class CommandBar(QDialog):
     def __init__(self, commands: list[Command], parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Go to or run")
-        self.setAccessibleName("Command bar")
+        self.setWindowTitle(i18n.tr("Go to or run"))
+        self.setAccessibleName(i18n.tr("Command bar"))
         self.commands = commands
         lay = QVBoxLayout(self)
         lay.setContentsMargins(Space.M, Space.M, Space.M, Space.M)
         lay.setSpacing(Space.S)
         self.field = QLineEdit()
-        self.field.setPlaceholderText("Type a page, tool or action")
-        self.field.setAccessibleName("Search pages, tools and actions")
+        self.field.setPlaceholderText(i18n.tr("Type a page, tool or action"))
+        self.field.setAccessibleName(i18n.tr("Search pages, tools and actions"))
         self.list = QListWidget()
-        self.list.setAccessibleName("Matching pages, tools and actions")
+        self.list.setAccessibleName(i18n.tr("Matching pages, tools and actions"))
         self.empty = text("Nothing matches.", Type.FOOTNOTE, secondary=True)
         lay.addWidget(self.field)
         lay.addWidget(self.list, 1)
@@ -57,7 +58,7 @@ class CommandBar(QDialog):
     def _filter(self, query: str) -> None:
         self.list.clear()
         for c in matches(self.commands, query):
-            item = QListWidgetItem(f"{c.title}    ·  {c.where}")
+            item = QListWidgetItem(f"{i18n.tr(c.title)}    ·  {i18n.tr(c.where)}")
             item.setData(Qt.ItemDataRole.UserRole, c)
             self.list.addItem(item)
         self.empty.setVisible(self.list.count() == 0)
