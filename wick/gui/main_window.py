@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 from PySide6.QtCore import QEvent, QPointF, QRectF, QSettings, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -73,7 +73,7 @@ def carry_over_settings() -> int:
 
 
 def app_icon() -> QIcon:
-    """The app icon: arrows squeezing a frame, on the accent color."""
+    """A distinct translation mark: Latin A and Cyrillic Я linked by a two-way arrow."""
     icon = QIcon()
     for size in (16, 20, 24, 32, 48, 64, 128, 256):
         pm = QPixmap(size, size)
@@ -81,29 +81,36 @@ def app_icon() -> QIcon:
         p = QPainter(pm)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         s = size / 64
-        p.setBrush(QColor("#0A6CDB"))
         p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor("#3157B7"))
         p.drawRoundedRect(QRectF(2 * s, 2 * s, 60 * s, 60 * s), 15 * s, 15 * s)
-        p.setPen(
-            QPen(
-                QColor("white"),
-                max(1.5, 5 * s),
-                Qt.PenStyle.SolidLine,
-                Qt.PenCapStyle.RoundCap,
-                Qt.PenJoinStyle.RoundJoin,
-            )
-        )
+
+        p.setPen(QPen(QColor("white"), max(1.2, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+        font = QFont("Segoe UI")
+        font.setPixelSize(max(7, int(22 * s)))
+        font.setBold(True)
+        p.setFont(font)
+        p.drawText(QRectF(7 * s, 3 * s, 50 * s, 25 * s), Qt.AlignmentFlag.AlignCenter, "A")
+
+        p.setPen(QPen(QColor("#DCE7FF"), max(1.0, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
         path = QPainterPath()
-        for x0, x1 in ((12, 26), (52, 38)):
-            path.moveTo(x0 * s, 32 * s)
-            path.lineTo(x1 * s, 32 * s)
-            d = 6 if x1 > x0 else -6
-            path.moveTo((x1 - d) * s, 26 * s)
-            path.lineTo(x1 * s, 32 * s)
-            path.lineTo((x1 - d) * s, 38 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(43 * s, 32 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(27 * s, 27 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(27 * s, 37 * s)
+        path.moveTo(43 * s, 32 * s)
+        path.lineTo(37 * s, 27 * s)
+        path.moveTo(43 * s, 32 * s)
+        path.lineTo(37 * s, 37 * s)
         p.drawPath(path)
-        p.setPen(QPen(QColor("white"), max(1.0, 3 * s), Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-        p.drawLine(QPointF(32 * s, 18 * s), QPointF(32 * s, 46 * s))
+
+        p.setPen(QPen(QColor("white"), max(1.2, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+        p.drawText(QRectF(7 * s, 34 * s, 50 * s, 26 * s), Qt.AlignmentFlag.AlignCenter, "Я")
         p.end()
         icon.addPixmap(pm)
     return icon
