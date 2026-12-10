@@ -579,9 +579,9 @@ def test_windows_notifications():
     action = doc.getElementsByTagName("action")[0]
     assert action.getAttribute("arguments") == "wick-translate:open/history"
     assert doc.documentElement.getAttribute("launch") == "wick-translate:open/compress"
-    assert toasts.target_from_link('"wick:open/history/"') == "history" and toasts.target_from_link("http://x") == ""
+    assert toasts.target_from_link('"wick-translate:open/history/"') == "history" and toasts.target_from_link("http://x") == ""
     assert open_target(["--url", "wick-translate:open/cleanup"]) == "cleanup"
-    assert parse_args(["--url", "wick:open/cleanup"])[3] == []     # not taken for a file
+    assert parse_args(["--url", "wick-translate:open/cleanup"])[3] == []     # not taken for a file
     if os.name != "nt":
         assert toasts.show("t", "m") is False
         return
@@ -595,7 +595,7 @@ def test_windows_notifications():
         assert winreg.QueryValueEx(key, "DisplayName")[0] == "Wick-translate"
     toasts.unregister()
     with pytest.raises(OSError):
-        winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\Lanntern.Wick")
+        winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\WickTranslate.App")
     toasts._registered = False
 
 
