@@ -837,4 +837,358 @@ CATALOG: dict[str, str] = {
     "of": "из",
     "free": "свободно",
     "of the drive": "от объёма диска",
+    (
+        "Wick works entirely on this computer. It ha"
+        "s no accounts, ads or tracking, and never s"
+        "ends your files or anything about them anyw"
+        "here. It only goes online to check for a ne"
+        "wer version, weekly by default, and to down"
+        "load Pandoc if you ask it to convert a docu"
+        "ment."
+    ): (
+        "Wick работает полностью на этом компьютере."
+        " В программе нет учётных записей, рекламы и"
+        " отслеживания; она никогда не отправляет ва"
+        "ши файлы или сведения о них. Подключение к "
+        "интернету используется только для проверки "
+        "обновлений (по умолчанию раз в неделю) и за"
+        "грузки Pandoc, если вы попросите преобразов"
+        "ать документ."
+    ),
+    (
+        "Wick is free software by Lanntern, licensed"
+        " under the GNU GPL version 3 and provided w"
+        "ith NO WARRANTY. The encoders in the tools "
+        "folder are separate, unmodified programs, w"
+        "ith their license files next to them. THIRD"
+        "-PARTY-NOTICES.md lists where to get the so"
+        "urce code of every GPL component."
+    ): (
+        "Wick — бесплатная программа Lanntern под ли"
+        "цензией GNU GPL версии 3, предоставляется Б"
+        "ЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. Кодировщики в папке"
+        " tools — отдельные неизменённые программы; "
+        "рядом с ними находятся файлы лицензий. В TH"
+        "IRD-PARTY-NOTICES.md указано, где получить "
+        "исходный код каждого компонента под GPL."
+    ),
+    "Runs the app": "Обеспечивает работу приложения",
+    "User interface": "Пользовательский интерфейс",
+    "Reading and writing images": "Чтение и запись изображений",
+    "HEIC and HEIF photos": "Фотографии HEIC и HEIF",
+    "Lossless JPEG optimization (mozjpeg)": "Оптимизация JPEG без потерь (mozjpeg)",
+    "Lossy PNG (color quantisation)": "Сжатие PNG с потерями (квантование цветов)",
+    "Lossless PNG optimization": "Оптимизация PNG без потерь",
+    "Image quality measurement": "Оценка качества изображений",
+    "Checking 7-Zip archives": "Проверка архивов 7-Zip",
+    "Optimizing PDFs": "Оптимизация PDF",
+    "Rewriting PDFs losslessly (inside pikepdf)": (
+        "Перезапись PDF без потерь (в составе pikepd"
+        "f)"
+    ),
+    "Reading PDF metadata (used by pikepdf)": (
+        "Чтение метаданных PDF (используется pikepdf"
+        ")"
+    ),
+    "Moving files to the Recycle Bin": "Перемещение файлов в Корзину",
+    "Perceptual image quality (Smart quality)": (
+        "Перцептивная оценка качества изображений (у"
+        "мное качество)"
+    ),
+    (
+        "Video and audio: decoding, encoding, measur"
+        "ing"
+    ): (
+        "Видео и аудио: декодирование, кодирование и"
+        " измерение качества"
+    ),
+    (
+        "Encoders and VMAF inside FFmpeg (Gyan.dev \""
+        "full\" build)"
+    ): (
+        "Кодировщики и VMAF внутри FFmpeg (полная сб"
+        "орка Gyan.dev)"
+    ),
+    (
+        "JPEG XL, jpegli, SSIMULACRA2 and Butteraugl"
+        "i"
+    ): "JPEG XL, jpegli, SSIMULACRA2 и Butteraugli",
+    "GIF optimization": "Оптимизация GIF",
+    "Reading camera RAW photos": "Чтение фотографий в формате RAW",
+    "Converting documents": "Преобразование документов",
+    "Converting fonts (WOFF2, Latin-only)": (
+        "Преобразование шрифтов (WOFF2, только латин"
+        "ица)"
+    ),
+    "WOFF2 compression": "Сжатие WOFF2",
+    "Fast checksums for finding duplicates": (
+        "Быстрые контрольные суммы для поиска дублик"
+        "атов"
+    ),
+    (
+        "Denser compression for Office files and e-b"
+        "ooks"
+    ): (
+        "Более плотное сжатие файлов Office и электр"
+        "онных книг"
+    ),
+    (
+        "Audio and subtitle tracks in these language"
+        "s are kept, along with each video's main so"
+        "undtrack and tracks with no language set."
+    ): (
+        "Аудиодорожки и субтитры на выбранных языках"
+        " будут сохранены вместе с основной дорожкой"
+        " каждого видео и дорожками без указанного я"
+        "зыка."
+    ),
+    "Photos": "Фотографии",
+    "App caches": "Кэши приложений",
+    "Looking at your library…": "Анализ музыкальной библиотеки…",
+    "Keep copies inside this folder": "Сохранять копии в этой папке",
+    (
+        "Finds files with exactly the same contents,"
+        " whatever their names. Keep one copy and mo"
+        "ve the others to the Recycle Bin, or replac"
+        "e them with hard links so every copy keeps "
+        "working but the space is only used once."
+    ): (
+        "Находит файлы с полностью одинаковым содерж"
+        "имым, независимо от имён. Оставьте одну коп"
+        "ию, а остальные переместите в Корзину или з"
+        "амените жёсткими ссылками: все копии продол"
+        "жат работать, но место будет занято только "
+        "один раз."
+    ),
+    (
+        "Finds photos that look alike even when the "
+        "files are different, like re-saved, resized"
+        " or edited copies, and burst shots on Simil"
+        "ar. The best photo in each group stays. Onl"
+        "y obvious copies are selected for you, and "
+        "you can hover a row to see the photo."
+    ): (
+        "Находит похожие фотографии, даже если сами "
+        "файлы отличаются: повторно сохранённые, изм"
+        "енённые по размеру или отредактированные ко"
+        "пии, а также серии снимков. В каждой группе"
+        " останется лучший кадр. Автоматически отмеч"
+        "аются только очевидные копии; наведите курс"
+        "ор на строку, чтобы увидеть фотографию."
+    ),
+    (
+        "Finds the same video saved more than once, "
+        "like a smaller copy, another format or a se"
+        "cond download. The copy with the most pixel"
+        "s stays, and lower-resolution copies that l"
+        "ook the same are selected for you."
+    ): (
+        "Находит повторно сохранённые видео: уменьше"
+        "нные копии, другие форматы или повторные за"
+        "грузки. Останется копия с наибольшим разреш"
+        "ением; похожие копии с меньшим разрешением "
+        "будут отмечены автоматически."
+    ),
+    (
+        "Finds songs saved more than once, even as d"
+        "ifferent files, like an MP3 and a FLAC of t"
+        "he same recording. The best-quality copy st"
+        "ays. Only copies in the same format as that"
+        " one are selected for you."
+    ): (
+        "Находит повторные копии песен, даже если эт"
+        "о разные файлы, например MP3 и FLAC одной з"
+        "аписи. Останется копия лучшего качества. Ав"
+        "томатически отмечаются только копии в том ж"
+        "е формате."
+    ),
+    (
+        "The biggest files in these folders, like ol"
+        "d videos, disk images and forgotten downloa"
+        "ds. Nothing is selected for you."
+    ): (
+        "Самые большие файлы в выбранных папках: ста"
+        "рые видео, образы дисков и забытые загрузки"
+        ". Ничего не отмечается автоматически."
+    ),
+    (
+        "How much space each folder takes, biggest f"
+        "irst. Open a folder to see what's inside. F"
+        "olders that apps and Windows need can't be "
+        "selected."
+    ): (
+        "Сколько места занимает каждая папка, начина"
+        "я с самой большой. Откройте папку, чтобы по"
+        "смотреть её содержимое. Папки, необходимые "
+        "приложениям и Windows, нельзя выбрать."
+    ),
+    (
+        "Files whose contents are another type than "
+        "their name says, like a PNG called .jpg or "
+        "an iPhone photo (HEIC) called .jpg. Some ap"
+        "ps refuse to open them. Renaming fixes that"
+        ", and can be undone."
+    ): (
+        "Файлы, содержимое которых не соответствует "
+        "расширению имени, например PNG с расширение"
+        "м .jpg или фотография iPhone (HEIC), назван"
+        "ная .jpg. Некоторые приложения не могут их "
+        "открыть. Переименование исправляет это; его"
+        " можно отменить."
+    ),
+    (
+        "Photos, videos, music, archives and PDFs th"
+        "at can't be opened, or were cut short by an"
+        " interrupted download or copy. Files that w"
+        "on't open at all are selected for you. Dama"
+        "ged ones often still partly open, so those "
+        "are up to you."
+    ): (
+        "Фотографии, видео, музыка, архивы и PDF, ко"
+        "торые не открываются или были оборваны при "
+        "загрузке либо копировании. Файлы, которые с"
+        "овсем не открываются, отмечаются автоматиче"
+        "ски. Повреждённые файлы часто всё ещё откры"
+        "ваются частично — решать насчёт них вам."
+    ),
+    (
+        "Finds .zip, .7z and .tar archives that have"
+        " already been extracted next to themselves."
+        " An archive is only suggested when every fi"
+        "le in it is present and identical in the ex"
+        "tracted folder."
+    ): (
+        "Находит архивы .zip, .7z и .tar, которые уж"
+        "е распакованы рядом. Архив предлагается тол"
+        "ько в том случае, если каждый файл присутст"
+        "вует в распакованной папке и полностью совп"
+        "адает с оригиналом."
+    ),
+    (
+        "Installers and disk images you downloaded a"
+        " while ago. Installers for programs you see"
+        "m to have installed are marked."
+    ): (
+        "Установщики и образы дисков, загруженные не"
+        "которое время назад. Установщики программ, "
+        "которые, похоже, уже установлены, помечаютс"
+        "я отдельно."
+    ),
+    (
+        "Low-resolution copies and thumbnails that G"
+        "oPro, DJI and Insta360 cameras save next to"
+        " every video for their phone apps. A file i"
+        "s only listed when its full video is right "
+        "beside it."
+    ): (
+        "Копии с низким разрешением и миниатюры, кот"
+        "орые камеры GoPro, DJI и Insta360 сохраняют"
+        " рядом с видео для мобильных приложений. Фа"
+        "йл показывается только тогда, когда рядом н"
+        "аходится соответствующее полное видео."
+    ),
+    (
+        "Photos the camera saved twice, as RAW and a"
+        "s JPEG or HEIC. One of each pair is listed;"
+        " which one is up to you, and nothing is sel"
+        "ected for you."
+    ): (
+        "Фотографии, которые камера сохранила дважды"
+        ": в RAW и JPEG или HEIC. Для каждой пары бу"
+        "дет показан один файл. Какой именно — решат"
+        "ь вам; автоматически ничего не отмечается."
+    ),
+    (
+        "Empty folders and empty files. Files that m"
+        "atter even when empty, like .gitkeep, are l"
+        "eft alone."
+    ): (
+        "Пустые папки и файлы. Файлы, которые важны "
+        "даже будучи пустыми, например .gitkeep, не "
+        "затрагиваются."
+    ),
+    (
+        "Caches that browsers, chat apps, creative a"
+        "pps and games rebuild by themselves. Develo"
+        "per caches are on the Developer tab."
+    ): (
+        "Кэши браузеров, мессенджеров, творческих пр"
+        "иложений и игр, которые они могут создать з"
+        "аново. Кэши разработчиков находятся на вкла"
+        "дке «Для разработчиков»."
+    ),
+    (
+        "Folders in your code projects that tools ca"
+        "n rebuild, like node_modules, build output "
+        "and virtual environments, plus package cach"
+        "es like npm, Gradle and pip. Source code an"
+        "d anything in git is left alone."
+    ): (
+        "Папки в проектах с исходным кодом, которые "
+        "инструменты могут создать заново: node_modu"
+        "les, результаты сборки, виртуальные окружен"
+        "ия, а также кэши пакетов npm, Gradle и pip."
+        " Исходный код и содержимое git не затрагива"
+        "ются."
+    ),
+    (
+        "Files Windows leaves behind, like the previ"
+        "ous installation after a big update, update"
+        " downloads, error reports, memory dumps and"
+        " old temporary files."
+    ): (
+        "Файлы, оставшиеся после работы Windows: пре"
+        "дыдущая версия системы после крупного обнов"
+        "ления, загруженные обновления, отчёты об ош"
+        "ибках, дампы памяти и старые временные файл"
+        "ы."
+    ),
+    (
+        "What a Mac collects: Xcode's build data and"
+        " old device support, caches, Mail's copies "
+        "of opened attachments, iPhone update files "
+        "and old installers. Data left by removed ap"
+        "ps is in App Leftovers."
+    ): (
+        "Накопленные macOS данные: результаты сборки"
+        " Xcode, файлы поддержки старых устройств, к"
+        "эши, копии открытых вложений Mail, обновлен"
+        "ия iPhone и старые установщики. Данные удал"
+        "ённых приложений находятся в разделе «Остат"
+        "ки приложений»."
+    ),
+    (
+        "Compresses apps and games with APFS's own c"
+        "ompression. They keep working as usual, and"
+        " macOS decompresses files as they're read."
+    ): (
+        "Сжимает приложения и игры средствами APFS. "
+        "Они продолжают работать как обычно, а macOS"
+        " распаковывает файлы по мере чтения."
+    ),
+    (
+        "Compresses games and apps on NTFS drives. T"
+        "hey keep working as usual, and Windows deco"
+        "mpresses files as they're read."
+    ): (
+        "Сжимает игры и приложения на дисках NTFS. О"
+        "ни продолжают работать как обычно, а Window"
+        "s распаковывает файлы по мере чтения."
+    ),
+    (
+        "Turns a Google Photos Takeout into one fold"
+        "er of photos and videos, each with the date"
+        " it was taken. Google stores those dates in"
+        " separate files, so without this every phot"
+        "o shows the export date. If it's stopped, r"
+        "unning it again picks up where it left off."
+    ): (
+        "Собирает экспорт Google Photos Takeout в од"
+        "ну папку с фотографиями и видео, сохраняя д"
+        "ату съёмки. Google хранит эти даты в отдель"
+        "ных файлах, поэтому без обработки у фотогра"
+        "фий отображается дата экспорта. Если процес"
+        "с прервался, повторный запуск продолжит с т"
+        "ого же места."
+    ),
 }
