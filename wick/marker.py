@@ -1,7 +1,7 @@
-"""A small "made by Wick" mark in JPEG and PNG files, so a file Wick already compressed is recognised wherever it
+"""A small "made by Wick-translate" mark in JPEG and PNG files, so a file Wick-translate already compressed is recognised wherever it
 goes (copied, moved, History cleared) and isn't done again. Videos and audio carry a WICK tag instead.
 
-JPEG: a comment segment ("Wick 0.2.0") after the APPn segments. PNG: a tEXt chunk with the keyword "Wick" right
+JPEG: a comment segment ("Wick-translate 0.3.0") after the APPn segments. PNG: a tEXt chunk with the keyword "Wick-translate" right
 after the header. Neither changes a pixel or anything about how the picture is shown.
 """
 
@@ -10,9 +10,9 @@ from __future__ import annotations
 import struct
 import zlib
 from pathlib import Path
-from typing import cast
 
-KEY = b"Wick"
+KEY = b"Wick-translate"
+LEGACY_KEYS = (b"Wick",)  # Still recognise files made by the upstream app or older fork builds.
 
 
 def _text() -> bytes:
@@ -42,7 +42,9 @@ def _jpeg_has(f) -> bool:
             return False
         size = struct.unpack(">H", f.read(2))[0]
         if marker[1] == 0xFE:
-            return cast(bool, f.read(size - 2).startswith(KEY + b" "))
+            comment = f.read(size - 2)
+            if any(comment.startswith(key + b" ") for key in (KEY, *LEGACY_KEYS)):
+                return True
         f.seek(size - 2, 1)
     return False
 
@@ -57,7 +59,7 @@ def _png_has(f) -> bool:
             return False
         data = f.read(length)
         f.seek(4, 1)
-        if kind == b"tEXt" and data.split(b"\0", 1)[0] == KEY:
+        if kind == b"tEXt" and data.split(b"\0", 1)[0] in (KEY, *LEGACY_KEYS):
             return True
     return False
 
@@ -105,4 +107,4 @@ def _png_add(data: bytes) -> bytes | None:
     return data[:end] + chunk + data[end:]
 
 
-__all__ = ["has", "add", "KEY"]
+__all__ = ["has", "add", "KEY", "LEGACY_KEYS"]
