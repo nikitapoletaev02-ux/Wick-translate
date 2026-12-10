@@ -10,7 +10,7 @@ from PySide6.QtCore import QSettings, Qt, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QComboBox, QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
-from .. import APP_NAME, __version__, index, scanner, tools
+from .. import APP_NAME, __version__, i18n, index, scanner, tools
 from .. import log as applog
 from ..fileops import BIN_NAME
 from ..formats import human
@@ -65,7 +65,7 @@ def setting_row(title: str, description: str, control: QWidget, help_text: str =
         row.description.hide()
     h.addLayout(left, 1)
     h.addWidget(control, 0, Qt.AlignmentFlag.AlignVCenter)
-    control.setAccessibleName(title)
+    control.setAccessibleName(i18n.tr(title))
     if description:
         control.setAccessibleDescription(description)
     return row
@@ -96,9 +96,16 @@ class AppSettingsTab(Page):
         # appearance
         col.addWidget(text("Appearance", Type.HEADLINE, bold=True, name="sectionTitle"))
         card = Card()
+        self.language = QComboBox()
+        for code, label in i18n.LANGUAGE_CHOICES:
+            self.language.addItem(i18n.tr(label), code)
+        self.language.setCurrentIndex(max(0, self.language.findData(stored(self.qs, "language", "system"))))
+        self.language.activated.connect(self._language_chosen)
+        card.lay.addWidget(setting_row("Language", "Restart Wick to apply the language.", self.language))
+        card.lay.addWidget(separator())
         self.theme = QComboBox()
         for label, value in THEMES:
-            self.theme.addItem(label, value)
+            self.theme.addItem(i18n.tr(label), value)
         self.theme.setCurrentIndex(max(0, self.theme.findData(stored(self.qs, "theme", "system"))))
         self.theme.currentIndexChanged.connect(self._theme_changed)
         card.lay.addWidget(setting_row("Theme", "", self.theme))
@@ -133,7 +140,7 @@ class AppSettingsTab(Page):
         self.low_space = QComboBox()
         self.low_space.setAccessibleName("When a drive is almost full")
         for value, label in MainWindow.LOW_SPACE_CHOICES.items():
-            self.low_space.addItem(label, value)
+            self.low_space.addItem(i18n.tr(label), value)
         self.low_space.setCurrentIndex(max(0, self.low_space.findData(stored(self.qs, "low_space", "notify"))))
         self.low_space.activated.connect(lambda _i: self.qs.setValue("low_space", self.low_space.currentData()))
         card.lay.addWidget(setting_row(
@@ -266,7 +273,7 @@ class AppSettingsTab(Page):
         card.lay.addWidget(separator())
         self.history_keep = QComboBox()
         for label, days in HISTORY_CHOICES:
-            self.history_keep.addItem(label, days)
+            self.history_keep.addItem(i18n.tr(label), days)
         self.history_keep.setCurrentIndex(max(0, self.history_keep.findData(stored(self.qs, "history_days", 0))))
         self.history_keep.activated.connect(self._history_days_chosen)
         self.history_keep.setAccessibleName("Delete history older than")
@@ -330,7 +337,7 @@ class AppSettingsTab(Page):
 
         self.update_frequency = QComboBox()
         for key, (label, _days) in updates.FREQUENCIES.items():
-            self.update_frequency.addItem(label, key)
+            self.update_frequency.addItem(i18n.tr(label), key)
         self.update_frequency.setCurrentIndex(self.update_frequency.findData(updates.frequency(self.qs)))
         self.update_frequency.activated.connect(
             lambda _i: self.qs.setValue("updates/frequency", self.update_frequency.currentData()))
@@ -569,6 +576,10 @@ class AppSettingsTab(Page):
         self.qs.setValue("accent/system", on)
         _style.set_system_accent(on)
         self.win.apply_theme(stored(self.qs, "theme", "system"))
+
+    def _language_chosen(self, _index: int = 0) -> None:
+        self.qs.setValue("language", self.language.currentData())
+        inform(self.win, "Language saved", "Restart Wick to apply the language.")
 
     def _theme_changed(self) -> None:
         mode = self.theme.currentData()
