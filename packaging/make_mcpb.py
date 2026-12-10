@@ -103,7 +103,7 @@ def build(launcher: Path, out: Path) -> Path:
     buffer.open(QIODevice.WriteOnly)
     app_icon().pixmap(256, 256).save(buffer, "PNG")
     icon_png = bytes(buffer.data())
-    if not icon_png.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if not icon_png.startswith(b"\x89PNG\r\n\x1a\n"):
         raise RuntimeError("Could not render the Wick-translate extension icon")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("manifest.json", json.dumps(manifest(), indent=2, ensure_ascii=False) + "\n")
