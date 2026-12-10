@@ -106,7 +106,7 @@ class MusicCopyCard(Card):
         QTimer.singleShot(5 * 60 * 1000, self._auto)
 
     def _say(self, line: str) -> None:
-        self.status.setText(line)
+        self.status.setText(i18n.tr(line))
         self.status.setVisible(bool(line))     # (no empty line at the bottom of the card)
 
     def _folder(self, key: str) -> Path | None:
