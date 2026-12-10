@@ -6,14 +6,12 @@ on:
     tags: ["v*"]
     paths-ignore:   # (tag pushes always run)
       - "README.md"
-      - "CLA.md"
       - "CONTRIBUTING.md"
       - "SECURITY.md"
       - "docs/**"
       - ".gitignore"
       - ".github/FUNDING.yml"
       - ".github/workflows/updates.yml"
-      - ".github/workflows/cla.yml"
       - ".github/workflows/mac-retry.yml"
       - ".github/workflows/package-managers.yml"
       - ".github/ISSUE_TEMPLATE/**"
@@ -22,14 +20,12 @@ on:
   pull_request:
     paths-ignore:   # (the same list)
       - "README.md"
-      - "CLA.md"
       - "CONTRIBUTING.md"
       - "SECURITY.md"
       - "docs/**"
       - ".gitignore"
       - ".github/FUNDING.yml"
       - ".github/workflows/updates.yml"
-      - ".github/workflows/cla.yml"
       - ".github/workflows/mac-retry.yml"
       - ".github/workflows/package-managers.yml"
       - ".github/ISSUE_TEMPLATE/**"
