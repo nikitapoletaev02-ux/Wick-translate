@@ -147,7 +147,7 @@ class AboutDialog(QDialog):
         self.view_license = None
         if self.license_file.is_file():
             self.view_license = button(
-                i18n.tr("View GPL-3 License"), "", "file-text",
+                i18n.tr("License"), "", "file-text",
                 i18n.tr("Open the complete GPL-3-only license bundled with the app"),
             )
             self.view_license.clicked.connect(
