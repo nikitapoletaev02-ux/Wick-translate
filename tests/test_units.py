@@ -307,12 +307,12 @@ def test_desktop_integration_files(tmp_path, monkeypatch):
     assert not it.context_menu_installed()
     it.install_context_menu()
     assert it.context_menu_installed()
-    text = (tmp_path / "data" / "applications" / "wick.desktop").read_text()
-    assert "Exec=" in text and "%F" in text and "image/heic" in text
+    text = (tmp_path / "data" / "applications" / "wick-translate.desktop").read_text()
+    assert "Name=Wick-translate" in text and "Exec=" in text and "%F" in text and "image/heic" in text
     it.uninstall_context_menu()
     assert not it.context_menu_installed()
     it.set_autostart(True)
-    assert it.autostart_enabled() and "--background" in (tmp_path / "config" / "autostart" / "wick.desktop").read_text()
+    assert it.autostart_enabled() and "--background" in (tmp_path / "config" / "autostart" / "wick-translate.desktop").read_text()
     it.set_autostart(False)
     assert not it.autostart_enabled()
 
@@ -332,7 +332,7 @@ def test_explorer_menus_compress_and_convert():
             command = winreg.QueryValueEx(k, None)[0]
         assert "--convert" in command and "mp4_h264" in command and command.endswith('"%1"')
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, it._CONVERT_KEY.format(kind="image")) as k:
-            assert winreg.QueryValueEx(k, "MUIVerb")[0] == "Convert with Wick"
+            assert winreg.QueryValueEx(k, "MUIVerb")[0] == "Convert with Wick-translate"
         it.uninstall_context_menu()
         for kind in it.CONVERT_MENUS:
             with pytest.raises(OSError):
@@ -572,15 +572,15 @@ def test_windows_notifications():
     from wick.gui import toasts
     from wick.gui.app import open_target, parse_args
 
-    x = toasts.toast_xml("Wick", "Saved 3 GB <& more>", [("Show in History", "history")], launch="compress")
+    x = toasts.toast_xml("Wick-translate", "Saved 3 GB <& more>", [("Show in History", "history")], launch="compress")
     doc = xml.dom.minidom.parseString(x)                      # well-formed
     texts = [t.firstChild.data for t in doc.getElementsByTagName("text")]
-    assert texts == ["Wick", "Saved 3 GB <& more>"]
+    assert texts == ["Wick-translate", "Saved 3 GB <& more>"]
     action = doc.getElementsByTagName("action")[0]
-    assert action.getAttribute("arguments") == "wick:open/history"
-    assert doc.documentElement.getAttribute("launch") == "wick:open/compress"
+    assert action.getAttribute("arguments") == "wick-translate:open/history"
+    assert doc.documentElement.getAttribute("launch") == "wick-translate:open/compress"
     assert toasts.target_from_link('"wick:open/history/"') == "history" and toasts.target_from_link("http://x") == ""
-    assert open_target(["--url", "wick:open/cleanup"]) == "cleanup"
+    assert open_target(["--url", "wick-translate:open/cleanup"]) == "cleanup"
     assert parse_args(["--url", "wick:open/cleanup"])[3] == []     # not taken for a file
     if os.name != "nt":
         assert toasts.show("t", "m") is False
@@ -591,8 +591,8 @@ def test_windows_notifications():
 
     QApplication.instance() or QApplication([])               # (the icon file is drawn with Qt)
     assert toasts.register()
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\Lanntern.Wick") as key:
-        assert winreg.QueryValueEx(key, "DisplayName")[0] == "Wick"
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\WickTranslate.App") as key:
+        assert winreg.QueryValueEx(key, "DisplayName")[0] == "Wick-translate"
     toasts.unregister()
     with pytest.raises(OSError):
         winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\AppUserModelId\Lanntern.Wick")
@@ -645,8 +645,8 @@ def test_default_apps_and_open_with():
     try:
         assert integration.file_types_registered()
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\.mp4\OpenWithProgids") as k:
-            winreg.QueryValueEx(k, "Wick.Video")
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\Wick.Picture\shell\open\command") as k:
+            winreg.QueryValueEx(k, "WickTranslate.Video")
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\WickTranslate.Picture\shell\open\command") as k:
             assert winreg.QueryValueEx(k, "")[0] == f'"{exe}" "%1"'
     finally:
         integration.unregister_file_types("WickTest.exe")
@@ -657,11 +657,11 @@ def test_a_link_cannot_smuggle_in_files_or_options():
     """wick: links come from notifications but could come from any web page: they open a page, nothing more."""
     from wick.gui.app import open_target, parse_args
 
-    crafted = ["--url", 'wick:open/history" "C:\\Users\\me\\Pictures', "--preset", "Maximum savings",
+    crafted = ["--url", 'wick-translate:open/history" "C:\\Users\\me\\Pictures', "--preset", "Maximum savings",
                "C:\\Users\\me\\Videos"]
     assert parse_args(crafted) == (False, "", "", [])
     assert open_target(crafted) == ""                     # not a well-formed page name: ignored
-    assert open_target(["--url", "wick:open/compress-files"]) == "compress-files"
+    assert open_target(["--url", "wick-translate:open/compress-files"]) == "compress-files"
 
 
 def test_gpu_encoders_nvidia_intel_amd(monkeypatch):
@@ -816,7 +816,7 @@ def test_renamed_from_compressor_carries_history_and_settings_over(tmp_path, mon
     from wick.gui import main_window
 
     QApplication.instance() or QApplication([])
-    old, new = tmp_path / "Compressor", tmp_path / "Wick"
+    old, new = tmp_path / "Compressor", tmp_path / "Wick-translate"
     (old / "runs").mkdir(parents=True)
     (old / "runs" / "r1.jsonl").write_text("{}", "utf-8")
     journal._carry_over(new, [old])
@@ -831,7 +831,7 @@ def test_renamed_from_compressor_carries_history_and_settings_over(tmp_path, mon
     monkeypatch.setattr(main_window, "QSettings", lambda *a, **k: QSettings(QSettings.IniFormat,
                                                                           QSettings.UserScope, *a))
     assert main_window.carry_over_settings() == 2
-    wick_settings = QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick", "Wick")
+    wick_settings = QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick-translate", "Wick-translate")
     assert wick_settings.value("theme") == "dark" and wick_settings.value("updates/frequency") == "monthly"
     legacy.setValue("theme", "light")
     legacy.sync()
