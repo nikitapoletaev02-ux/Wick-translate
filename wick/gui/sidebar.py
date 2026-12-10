@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import i18n
 from ..formats import plural
 from .controls import ProgressBar
 from .style import Size, Space, Type, icon, ui_font
@@ -58,7 +59,7 @@ class Sidebar(QFrame):
         else:
             lay.addLayout(brand)
         self.list = QListWidget()
-        self.list.setAccessibleName("Navigation")
+        self.list.setAccessibleName(i18n.tr("Navigation"))
         self.list.setIconSize(QSize(Size.ICON_M, Size.ICON_M))
         self.list.setFont(ui_font(Type.BODY))
         self.list.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
@@ -66,9 +67,10 @@ class Sidebar(QFrame):
         self.list.setAttribute(Qt.WidgetAttribute.WA_MacShowFocusRect, False)
         self.compact = False
         for label, _icon, shortcut in items:
-            it = QListWidgetItem(label)
-            it.setData(Qt.ItemDataRole.AccessibleTextRole, label)
-            it.setToolTip(f"{label}  ({shortcut})")
+            translated = i18n.tr(label)
+            it = QListWidgetItem(translated)
+            it.setData(Qt.ItemDataRole.AccessibleTextRole, translated)
+            it.setToolTip(f"{translated}  ({shortcut})")
             it.setSizeHint(QSize(0, Size.SIDEBAR_ROW))
             self.list.addItem(it)
         self.list.currentRowChanged.connect(self.page_selected.emit)
@@ -76,13 +78,13 @@ class Sidebar(QFrame):
         self.activity_box = QWidget()
         activity = QVBoxLayout(self.activity_box)
         activity.setContentsMargins(Space.S, 0, Space.S, 0)
-        self.activity_btn = QPushButton("Running tasks")
-        self.activity_btn.setAccessibleName("Show running tasks")
+        self.activity_btn = QPushButton(i18n.tr("Running tasks"))
+        self.activity_btn.setAccessibleName(i18n.tr("Show running tasks"))
         self.activity_btn.clicked.connect(self.activity_requested)
         self.activity_bar = ProgressBar()
-        self.activity_bar.setAccessibleName("Overall task progress")
-        self.activity_bar.setToolTip("Average reported task progress, not a time estimate. "
-                                    "Moves without a percentage when any task's progress is unknown.")
+        self.activity_bar.setAccessibleName(i18n.tr("Overall task progress"))
+        self.activity_bar.setToolTip(i18n.tr("Average reported task progress, not a time estimate. "
+                                    "Moves without a percentage when any task's progress is unknown."))
         activity.addWidget(self.activity_btn)
         activity.addWidget(self.activity_bar)
         lay.addWidget(self.activity_box)
@@ -101,12 +103,12 @@ class Sidebar(QFrame):
         self.update_btn.hide()
         foot.addWidget(self.update_btn, 0, Qt.AlignmentFlag.AlignLeft)
         foot.addSpacing(Space.XS)
-        self.support_btn = QPushButton("Support Wick")
+        self.support_btn = QPushButton(i18n.tr("Support Wick"))
         self.support_btn.setObjectName("supportLink")
         self.support_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.support_btn.setFlat(True)
-        self.support_btn.setToolTip("Star Wick on GitHub or donate on Ko-fi")
-        self.support_btn.setAccessibleName("Support Wick")
+        self.support_btn.setToolTip(i18n.tr("Star Wick on GitHub or donate on Ko-fi"))
+        self.support_btn.setAccessibleName(i18n.tr("Support Wick"))
         foot.addWidget(self.support_btn, 0, Qt.AlignmentFlag.AlignLeft)
         lay.addLayout(foot)
         self._saved: str | None = None
@@ -128,12 +130,12 @@ class Sidebar(QFrame):
         self.compact = compact
         self.setFixedWidth(Size.SIDEBAR_COMPACT_W if compact else Size.SIDEBAR_W)
         self.brand_name.setVisible(not compact)
-        self.support_btn.setText("" if compact else "Support Wick")
+        self.support_btn.setText("" if compact else i18n.tr("Support Wick"))
         self.brand.setContentsMargins(*self._brand_margins(compact))
         self._update_foot()
         self.set_activity(self._tasks)          # ("3 tasks running" or just "3")
         for i, (label, _icon, _s) in enumerate(self.items):
-            self.list.item(i).setText("" if compact else label)
+            self.list.item(i).setText("" if compact else i18n.tr(label))
 
     def _brand_margins(self, compact: bool) -> tuple[int, int, int, int]:
         return (Space.L + (Space.XS if compact else 0), 0, Space.L, 0 if self._in_title_bar else Space.S)
@@ -143,9 +145,9 @@ class Sidebar(QFrame):
         if not version:
             self.update_btn.hide()
             return
-        short = "Security update available" if security else "Update available"
+        short = i18n.tr("Security update available" if security else "Update available")
         label = f"Version {version} is available" + (" with security fixes" if security else "")
-        self.update_btn.setText("Update" if self.compact else short)
+        self.update_btn.setText(i18n.tr("Update") if self.compact else short)
         self.update_btn.setToolTip(label + ". Click for details.")
         self.update_btn.setAccessibleName(label)
         self.update_btn.show()
