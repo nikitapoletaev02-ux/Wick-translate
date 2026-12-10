@@ -256,7 +256,7 @@ def test_arguments_from_the_mcpb_host():
     assert mcp_server.parse_args(["D:\\A"]) == (["D:\\A"], False, 1000)
 
 
-def test_extension_manifest():
+def test_extension_manifest(tmp_path):
     """The Claude Desktop extension's manifest follows the MCPB 0.3 schema (strict: no unknown fields), lists
     exactly the server's tools with the same descriptions, passes every setting to the server, and links the
     privacy policy."""
@@ -288,7 +288,7 @@ def test_extension_manifest():
     assert any(u.endswith("PRIVACY.md") for u in m["privacy_policies"]) and m["support"] and m["documentation"]
 
     # The bundle must not depend on the deleted upstream docs/icon.png; render our app icon into the MCPB.
-    launcher = Path(__file__).parent / "fake-wick-mcp.exe"
+    launcher = tmp_path / "fake-wick-mcp.exe"
     launcher.write_bytes(b"test launcher")
     bundle = tmp_path / "Wick-translate.mcpb"
     try:
@@ -297,7 +297,7 @@ def test_extension_manifest():
 
         with ZipFile(bundle) as z:
             assert {"manifest.json", "server/wick-mcp.exe", "icon.png", "LICENSE"} <= set(z.namelist())
-            assert z.read("icon.png").startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+            assert z.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n")
             packed = json.loads(z.read("manifest.json"))
             assert packed["name"] == "wick-translate"
     finally:
