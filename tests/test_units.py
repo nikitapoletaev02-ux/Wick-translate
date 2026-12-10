@@ -615,8 +615,11 @@ def test_windows11_menu_package_matches_the_dll():
 
     doc = xml.dom.minidom.parseString(pkg.manifest("1.2.3"))
     identity = doc.getElementsByTagName("Identity")[0]
-    assert identity.getAttribute("Name") == integration.MODERN_PACKAGE
+    assert identity.getAttribute("Name") == integration.MODERN_PACKAGE == "WickTranslate.ContextMenu"
     assert identity.getAttribute("Version") == "1.2.3.0"
+    app = doc.getElementsByTagName("Application")[0]
+    assert app.getAttribute("Id") == "WickTranslate"
+    assert app.getAttribute("Executable") == "Wick-translate.exe"
     assert "OID.2.25.311729368913984317654407730594956997722=1" in identity.getAttribute("Publisher")
     cpp = (root / "packaging" / "shell" / "WickShell.cpp").read_text()
     ids = {m.lower() for m in re.findall(r"// \{([0-9a-f-]{36})\}", cpp)}
