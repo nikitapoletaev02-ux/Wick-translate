@@ -84,7 +84,7 @@ def test_protocol_over_stdio(tmp_path):
     by_id = {m["id"]: m for m in lines if "id" in m}
     init = by_id[1]["result"]
     assert init["protocolVersion"] == "2025-06-18" and init["capabilities"]["tools"] == {"listChanged": False}
-    assert init["serverInfo"]["name"] == "wick"
+    assert init["serverInfo"]["name"] == "wick-translate"
     tools = by_id[2]["result"]["tools"]
     assert {t["name"] for t in tools} == {"list_allowed_folders", "plan_compression", "compress_planned_files",
                                           "list_history", "undo_run", "find_cleanup"}
@@ -275,6 +275,9 @@ def test_extension_manifest():
         errors = [e.message for e in jsonschema.Draft7Validator(schema).iter_errors(m)]
         assert not errors, errors
     server_tools = Server([], out=None, forbidden=[]).tools()
+    assert m["name"] == "wick-translate" and m["display_name"] == "Wick-translate"
+    assert m["author"]["name"] == "Wick-translate contributors"
+    assert m["repository"]["url"] == "https://github.com/nikitapoletaev02-ux/Wick-translate.git"
     assert m["tools"] == [{"name": t["name"], "description": t["description"]} for t in server_tools]
     passed = " ".join(m["server"]["mcp_config"]["args"]) + " " + json.dumps(m["server"]["mcp_config"]["env"])
     assert all(f"${{user_config.{k}}}" in passed for k in m["user_config"])
