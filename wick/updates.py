@@ -9,9 +9,7 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from dataclasses import dataclass
-from pathlib import Path
 
 from . import __version__
 from .tools import https_url
@@ -35,38 +33,13 @@ HELP = ("Wick-translate's bundled decoders regularly get security fixes, so it c
         "sees your IP address like any website. Nothing is downloaded or installed automatically.")
 
 
-# Installed by a package manager: it updates Wick, so the app says the command instead of offering the download.
-PACKAGE_MANAGERS: dict[str, tuple[str, str]] = {      # source -> (name, update command)
-    "scoop": ("Scoop", "scoop update wick"),
-    "winget": ("winget", "winget upgrade Lanntern.Wick"),
-    "homebrew": ("Homebrew", "brew upgrade --cask wick"),
-}
+# This fork has no independent Scoop, WinGet or Homebrew package feeds yet. In particular, never
+# detect an upstream Wick install and tell the user to update it as though it were Wick-translate.
+PACKAGE_MANAGERS: dict[str, tuple[str, str]] = {}
 
 
 def install_source(exe: str | None = None) -> str:
-    """"scoop", "winget", "homebrew" or "" (the installer, zip or disk image from the download page, or running from
-    source)."""
-
-    if exe is None:
-        if not getattr(sys, "frozen", False):
-            return ""
-        exe = sys.executable
-    folder = Path(exe).parent
-    try:
-        # Scoop: <scoop>/apps/wick/<version or "current">/Wick.exe, with <scoop>/shims beside apps.
-        apps = folder.parent.parent
-        if folder.parent.name.lower() == "wick" and apps.name.lower() == "apps" and (apps.parent / "shims").is_dir():
-            return "scoop"
-        # winget: its manifest passes /SOURCE=winget to the installer, which leaves this note.
-        note = folder / "installed-by.txt"
-        if note.is_file() and note.read_text(encoding="utf-8", errors="replace").strip().lower() == "winget":
-            return "winget"
-        # Homebrew (macOS): the cask's record of the installed version, in Homebrew's Caskroom.
-        if sys.platform == "darwin" and any((Path(prefix) / "Caskroom" / "wick").is_dir()
-                                            for prefix in ("/opt/homebrew", "/usr/local")):
-            return "homebrew"
-    except OSError:
-        pass
+    """No package-manager channel is published for this fork; use its own release page instead."""
     return ""
 
 
