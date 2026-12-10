@@ -139,7 +139,7 @@ class SpaceCard(Card):
     @staticmethod
     def _name(drive: str) -> str:
         if len(drive) == 2 and drive[1] == ":":
-            return f"{i18n.tr('Drive')} {drive}"
+            return f"{drive} {i18n.tr('drive')}"
         return i18n.tr("Main drive") if drive in ("/", "") else drive
 
     def show_drive(self, drive: str, total: int, free: int) -> None:
