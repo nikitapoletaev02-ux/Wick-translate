@@ -52,7 +52,7 @@ CREDITS: tuple[Credit, ...] = (
            "https://github.com/fonttools/py-zopfli"),
 )
 
-PRIVACY = ("Wick works entirely on this computer. It has no accounts, ads or tracking, and never sends your files "
+PRIVACY = ("Wick-translate works entirely on this computer. It has no accounts, ads or tracking, and never sends your files "
            "or anything about them anywhere. It only goes online to check for a newer version, weekly by default, "
            "and to download Pandoc if you ask it to convert a document.")
 
