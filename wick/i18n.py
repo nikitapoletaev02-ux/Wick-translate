@@ -7,8 +7,6 @@ require editing the UI code.
 
 from __future__ import annotations
 
-from importlib import import_module
-
 from PySide6.QtCore import QLocale
 
 LANGUAGE_CHOICES: tuple[tuple[str, str], ...] = (
@@ -40,14 +38,15 @@ def set_language(code: str | None) -> str:
         _active, _catalog = "en", {}
         return _active
 
-    try:
-        module = import_module(f".translations.{active}", package="wick")
-        catalog = getattr(module, "CATALOG")
-        if not isinstance(catalog, dict):
-            raise TypeError(f"{active} translation catalog must be a dictionary")
-    except (ImportError, AttributeError, TypeError):
+    # Keep imports explicit so PyInstaller includes each bundled catalog.
+    if active == "ru":
+        from .translations.ru import CATALOG as catalog
+    else:
         _active, _catalog = "en", {}
         return _active
+
+    if not isinstance(catalog, dict):
+        raise TypeError(f"{active} translation catalog must be a dictionary")
 
     _active = active
     _catalog = {str(source): str(target) for source, target in catalog.items()}
