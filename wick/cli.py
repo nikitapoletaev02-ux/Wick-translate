@@ -316,7 +316,7 @@ def _decoder_check(report: Path) -> int:
 
     from . import sandbox
 
-    folder = Path(tempfile.mkdtemp(prefix="wick-decoder-check-"))
+    folder = Path(tempfile.mkdtemp(prefix="wick-translate-decoder-check-"))
     Image.new("RGB", (64, 48), (90, 60, 30)).save(folder / "check.png")
     got = sandbox.rgba("thumbnail", str(folder / "check.png"), "png", 32, max_pixels=32 * 32, timeout=120)
     workers = list(sandbox._all)
