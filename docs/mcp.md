@@ -10,31 +10,31 @@ Everything happens on your computer.
 
 ## Set it up
 
-**Claude Desktop:** build or obtain \`Wick-translate.mcpb\` from a Wick-translate release and open the bundle.
+**Claude Desktop:** build or obtain `Wick-translate.mcpb` from a Wick-translate release and open the bundle.
 Choose the folders Wick-translate may use. The fork's own release page is:
 [Wick-translate releases](https://github.com/nikitapoletaev02-ux/Wick-translate/releases).
 
-**Claude Code, or another MCP client:** run the installed app with \`mcp\` and the folders it may use:
+**Claude Code, or another MCP client:** run the installed app with `mcp` and the folders it may use:
 
-\`\`\`powershell
+```powershell
 claude mcp add wick-translate -- "C:\\Program Files\\Wick-translate\\Wick-translate.exe" mcp "D:\\Photos" "D:\\Videos"
-\`\`\`
+```
 
-For a portable copy, point the command at \`Wick-translate.exe\` inside the extracted \`Wick-translate\` folder.
+For a portable copy, point the command at `Wick-translate.exe` inside the extracted `Wick-translate` folder.
 
-Options (before the folders): \`--keep-originals\` saves compressed copies next to the originals instead of moving
-the originals to the Recycle Bin; \`--max-files=N\` sets the largest run allowed (1000 by default).
+Options (before the folders): `--keep-originals` saves compressed copies next to the originals instead of moving
+the originals to the Recycle Bin; `--max-files=N` (the largest run allowed; 1000 by default).
 
 ## What the assistant can do
 
 | Tool | What it does | Changes files? |
 |---|---|---|
-| \`list_allowed_folders\` | The folders it may use, what happens to originals, the presets | No |
-| \`plan_compression\` | Finds what can be compressed in a folder and estimates the savings | No |
-| \`compress_planned_files\` | Compresses exactly the files in a plan, **after you approve it** | Yes |
-| \`list_history\` | Past runs in the allowed folders | No |
-| \`find_cleanup\` | Lists potential cleanup candidates in the allowed folders, or app caches, installed apps and app leftovers on the computer | No |
-| \`undo_run\` | Puts a run's originals back, **after you approve it** | Yes |
+| `list_allowed_folders` | The folders it may use, what happens to originals, the presets | No |
+| `plan_compression` | Finds what can be compressed in a folder and estimates the savings | No |
+| `compress_planned_files` | Compresses exactly the files in a plan, **after you approve it** | Yes |
+| `list_history` | Past runs in the allowed folders | No |
+| `find_cleanup` | Lists potential cleanup candidates in the allowed folders, or app caches, installed apps and app leftovers on the computer | No |
+| `undo_run` | Puts a run's originals back, **after you approve it** | Yes |
 
 ## Why it's safe
 
@@ -61,7 +61,7 @@ edited since.
 **Limits.** Runs are capped at 1000 files by default, calls are rate-limited, and only one run happens at a
 time. File names are passed on without hidden or control characters.
 
-**Looking, not removing.** \`find_cleanup\` only lists things, with sizes and reasons. Nothing here removes them:
+**Looking, not removing.** `find_cleanup` only lists things, with sizes and reasons. Nothing here removes them:
 you do that yourself on Wick-translate's Clean Up page. Its overviews of app caches, installed apps and app
 leftovers cover the whole computer, so the assistant sees their names and sizes.
 
@@ -70,16 +70,16 @@ was asked. See [Privacy](../PRIVACY.md).
 
 ## Examples
 
-1. *"How much space could I save in my Pictures folder?"*: the assistant plans \`Pictures\` and reports the
+1. *"How much space could I save in my Pictures folder?"*: the assistant plans `Pictures` and reports the
    estimated savings, by kind of file, without changing anything.
 2. *"Compress the screenshots in D:\\Photos\\Screenshots, losslessly."*: it plans the folder with the
    Screenshots preset, then asks to compress; you approve in Wick-translate's dialog; it reports what was
    saved and the run ID.
-3. *"Undo what you did to my screenshots yesterday."*: it finds the run with \`list_history\`, asks to undo it,
+3. *"Undo what you did to my screenshots yesterday."*: it finds the run with `list_history`, asks to undo it,
    and you approve; the originals come back from the Recycle Bin.
 
 To try it without your own files: make a folder, put a few large PNG screenshots in it (or run
-\`python packaging/mcp/check_extension.py <folder> -- <command>\`, which creates test pictures), and allow only
+`python packaging/mcp/check_extension.py <folder> -- <command>`, which creates test pictures), and allow only
 that folder.
 
 ## Troubleshooting
