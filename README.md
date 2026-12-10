@@ -96,6 +96,10 @@ open JPEG XL yet, so use WebP for pictures you send to people.
 `brew tap lanntern/wick https://github.com/Lanntern/Wick` then `brew install --cask wick`. It isn't signed by
 Apple yet; see [Wick on macOS](docs/macos.md).
 
+## Interface languages
+
+Choose **Settings → Appearance → Language** to use the system language, English or Russian. Restart Wick after changing the selection. The initial Russian translation covers shared controls, navigation, common dialogs and many settings; some less common messages may still be in English. See [translation notes](docs/translations.md) to add or improve a language.
+
 ## Privacy
 
 Wick has no accounts, ads or tracking, and your files are never uploaded. It only goes online to check GitHub
