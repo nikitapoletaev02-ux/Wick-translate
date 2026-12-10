@@ -1182,5 +1182,18 @@ CATALOG: dict[str, str] = {
         "с прервался, повторный запуск продолжит с т"
         "ого же места."
     ),
+    (
+        "Wick-translate is an unofficial derivative based on Wick by Lanntern and contributors. Copyright notices "
+        "for upstream code are preserved; modifications are made by Wick-translate contributors. Licensed under "
+        "GNU GPL version 3 only. This program is distributed WITHOUT ANY WARRANTY. The full license text is "
+        "available in the LICENSE file bundled with the application."
+    ): (
+        "Wick-translate — неофициальная производная версия на основе Wick от Lanntern и участников проекта. "
+        "Уведомления об авторских правах на исходный код сохранены; изменения внесены участниками Wick-translate. "
+        "Программа распространяется только по GNU GPL версии 3 и предоставляется БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ. "
+        "Полный текст лицензии находится в файле LICENSE в папке приложения."
+    ),
+    "View GPL-3 License": "Открыть лицензию GPL-3",
+    "Open the complete GPL-3-only license bundled with the app": "Открыть полный текст лицензии GPL-3-only, включённый в приложение",
     "Recycle Bin": "Корзина",
 }

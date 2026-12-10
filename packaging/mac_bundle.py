@@ -12,6 +12,7 @@ Usage: python packaging/mac_bundle.py dist/Wick.app
 from __future__ import annotations
 
 import plistlib
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +35,10 @@ def main(app: str) -> int:
     from wick import APP_NAME, __version__
 
     info.update({
+        "NSHumanReadableCopyright": (
+            "Original Wick copyright notices are retained; Wick-translate changes are copyright "
+            "(C) 2026 Wick-translate contributors."
+        ),
         "CFBundleName": APP_NAME,
         "CFBundleDisplayName": APP_NAME,
         "CFBundleShortVersionString": __version__,
@@ -48,6 +53,13 @@ def main(app: str) -> int:
     })
     with open(plist_path, "wb") as f:
         plistlib.dump(info, f)
+    # The About dialog resolves app_dir() beside the executable in Contents/MacOS.
+    # Keep provenance and license documents with the app, not just in the source tree.
+    app_exec_dir = bundle / "Contents" / "MacOS"
+    app_exec_dir.mkdir(parents=True, exist_ok=True)
+    root = Path(__file__).resolve().parent.parent
+    for name in ("LICENSE", "README.md", "FORK-NOTICE.md", "PRIVACY.md", "THIRD-PARTY-NOTICES.md"):
+        shutil.copy2(root / name, app_exec_dir / name)
     # Changing Info.plist breaks PyInstaller's signature; Apple silicon refuses to start unsigned code.
     subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(bundle)], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(bundle)], check=True)
@@ -56,4 +68,4 @@ def main(app: str) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "dist/Wick.app"))
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "dist/Wick-translate.app"))

@@ -111,7 +111,8 @@ def build(launcher: Path, out: Path) -> Path:
         z.writestr("manifest.json", json.dumps(manifest(), indent=2, ensure_ascii=False) + "\n")
         z.write(launcher, "server/wick-mcp.exe")
         z.writestr("icon.png", icon_png)
-        z.write(ROOT / "LICENSE", "LICENSE")
+        for name in ("LICENSE", "FORK-NOTICE.md", "THIRD-PARTY-NOTICES.md", "PRIVACY.md"):
+            z.write(ROOT / name, name)
     return out
 
 

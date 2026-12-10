@@ -838,8 +838,41 @@ def test_renamed_from_compressor_carries_history_and_settings_over(tmp_path, mon
     assert wick_settings.value("theme") == "dark" and wick_settings.value("updates/frequency") == "monthly"
     legacy.setValue("theme", "light")
     legacy.sync()
-    assert main_window.carry_over_settings() == 0                # once only: Wick's own settings stay
-    assert QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick", "Wick").value("theme") == "dark"
+    assert main_window.carry_over_settings() == 0                # once only: the new settings stay unchanged
+    assert QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick-translate", "Wick-translate").value("theme") == "dark"
+
+
+def test_renamed_from_wick_carries_history_and_settings_over(tmp_path, monkeypatch):
+    """The fork takes over the old Wick data and settings once, without overwriting its own settings."""
+    from PySide6.QtCore import QSettings
+    from PySide6.QtWidgets import QApplication
+
+    from wick import journal
+    from wick.gui import main_window
+
+    QApplication.instance() or QApplication([])
+    data_root = tmp_path / "data"
+    old_data, new_data = data_root / "Wick", data_root / "Wick-translate"
+    (old_data / "runs").mkdir(parents=True)
+    (old_data / "runs" / "legacy.jsonl").write_text("{}", "utf-8")
+    journal._carry_over(new_data, [old_data])
+    assert (new_data / "runs" / "legacy.jsonl").is_file() and not old_data.exists()
+
+    monkeypatch.delenv("WICK_SETTINGS_FILE", raising=False)
+    QSettings.setPath(QSettings.IniFormat, QSettings.UserScope, str(tmp_path / "settings"))
+    legacy = QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick", "Wick")
+    legacy.setValue("theme", "dark")
+    legacy.setValue("updates/frequency", "monthly")
+    legacy.sync()
+    monkeypatch.setattr(main_window, "QSettings", lambda *a, **k: QSettings(QSettings.IniFormat,
+                                                                          QSettings.UserScope, *a))
+    assert main_window.carry_over_settings() == 2
+    current = QSettings(QSettings.IniFormat, QSettings.UserScope, "Wick-translate", "Wick-translate")
+    assert current.value("theme") == "dark" and current.value("updates/frequency") == "monthly"
+    legacy.setValue("theme", "light")
+    legacy.sync()
+    assert main_window.carry_over_settings() == 0
+    assert current.value("theme") == "dark"
 
 
 def test_controlled_folder_access_is_recognized(monkeypatch, tmp_path):

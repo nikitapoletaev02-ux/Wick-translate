@@ -583,7 +583,7 @@ jobs:
       - name: Add docs and licenses, and zip
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE, THIRD-PARTY-NOTICES.md dist/Wick-translate/
+          Copy-Item README.md, LICENSE, FORK-NOTICE.md, PRIVACY.md, THIRD-PARTY-NOTICES.md dist/Wick-translate/
           foreach ($f in "LICENSE-ffmpeg.txt", "LICENSE-libjxl.txt", "LICENSE-gifsicle.txt") {
             if (-not (Test-Path "dist/Wick-translate/tools/$f")) { throw "tools/$f is missing from the build" }
           }

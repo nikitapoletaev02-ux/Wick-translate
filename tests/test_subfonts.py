@@ -180,7 +180,8 @@ def test_the_settings_tag_says_what_made_the_file(tmp_path, monkeypatch):
     monkeypatch.setattr(video.tools, "require", lambda name: name)
     args = video.build_args(tmp_path / "x.mp4", tmp_path / "y.mp4", info, Settings(audio_bitrate=96), "libx265", 24)
     tag = args[args.index("-metadata", args.index("-c:v:0")) + 1]
-    assert tag.startswith(f"WICK={__version__}; libx265 24; preset ") and "audio 96k" in tag
+    assert tag.startswith(f"{video.TAG}={__version__}; libx265 24; preset ") and "audio 96k" in tag
     assert "+faststart+use_metadata_tags" in args
+    assert video.made_by_wick(VideoInfo("av1", 1, 1, "", 1, 1, 1, 0, tags={"WICK_TRANSLATE": "0.3.0"})) == "0.3.0"
     assert video.made_by_wick(VideoInfo("av1", 1, 1, "", 1, 1, 1, 0, tags={"WICK": "0.2.0"})) == "0.2.0"
     assert video.made_by_wick(info) == ""
