@@ -1194,6 +1194,8 @@ CATALOG: dict[str, str] = {
         "Полный текст лицензии находится в файле LICENSE в папке приложения."
     ),
     "View GPL-3 License": "Открыть лицензию GPL-3",
-    "Open the complete GPL-3-only license bundled with the app": "Открыть полный текст лицензии GPL-3-only, включённый в приложение",
+    "Open the complete GPL-3-only license bundled with the app": (
+        "Открыть полный текст лицензии GPL-3-only, включённый в приложение"
+    ),
     "Recycle Bin": "Корзина",
 }
