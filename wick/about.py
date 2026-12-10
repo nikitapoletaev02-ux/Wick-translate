@@ -56,14 +56,13 @@ PRIVACY = ("Wick works entirely on this computer. It has no accounts, ads or tra
            "or anything about them anywhere. It only goes online to check for a newer version, weekly by default, "
            "and to download Pandoc if you ask it to convert a document.")
 
-LICENSE_NOTE = ("Wick is free software by Lanntern, licensed under the GNU GPL version 3 and provided with NO "
+LICENSE_NOTE = ("Wick-translate is an unofficial derivative of Wick by Lanntern, licensed under the GNU GPL version 3 only and provided with NO "
                 "WARRANTY. The encoders in the tools folder are separate, unmodified programs, with their license "
                 "files next to them. THIRD-PARTY-NOTICES.md lists where to get the source code of every GPL "
                 "component.")
 
 
-PRIVACY_URL = "https://github.com/Lanntern/Wick/blob/main/PRIVACY.md"
-DONATE_URL = "https://ko-fi.com/lanntern"     # Wick is free; donations are welcome, never required
+PRIVACY_URL = "https://github.com/nikitapoletaev02-ux/Wick-translate/blob/main/PRIVACY.md"
 
 
-__all__ = ["Credit", "CREDITS", "PRIVACY", "PRIVACY_URL", "LICENSE_NOTE", "DONATE_URL"]
+__all__ = ["Credit", "CREDITS", "PRIVACY", "PRIVACY_URL", "LICENSE_NOTE"]
