@@ -11,13 +11,12 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QVBoxLayout
 
 from .. import APP_NAME
-from ..about import DONATE_URL
 from ..formats import human
 from .prefs import stored
 from .style import Space, Type
 from .widgets import button, text
 
-GITHUB_URL = "https://github.com/Lanntern/Wick"
+GITHUB_URL = "https://github.com/nikitapoletaev02-ux/Wick-translate"
 MIN_AGE = 24 * 3600            # seconds since Wick first ran
 MIN_SAVED = 10 * 1024 ** 3     # bytes saved: "10 GB" as the app shows sizes (formats.human counts in 1024s)
 
@@ -65,21 +64,18 @@ class SupportDialog(QDialog):
                    else f"Enjoying {APP_NAME}?")
         lay.addWidget(text(heading, Type.TITLE3, bold=True, wrap=True))
         lay.addWidget(text(
-            f"{APP_NAME} is free and open source. If you'd like to support it, a star on GitHub or a tip on Ko-fi "
-            "helps.", Type.BODY, wrap=True))
+            f"{APP_NAME} is free and open source. You can support this independent project by starring the repository "
+            "or contributing improvements.", Type.BODY, wrap=True))
         if asked:
             lay.addWidget(text(f"This won't show again. It's under “Support {APP_NAME}” in the sidebar.",
                                Type.FOOTNOTE, secondary=True, wrap=True))
         row = QHBoxLayout()
         row.setSpacing(Space.S)
-        self.star = button("Star on GitHub", "", "star", "Open Wick's GitHub page")
+        self.star = button("Star on GitHub", "", "star", "Open the Wick-translate GitHub repository")
         self.star.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(GITHUB_URL)))
-        self.donate = button("Ko-fi", "", "heart", "Open Wick's Ko-fi page")
-        self.donate.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(DONATE_URL)))
         self.close_btn = button("Close", "", None, "", "Esc")
         self.close_btn.clicked.connect(self.close)
         row.addWidget(self.star)
-        row.addWidget(self.donate)
         row.addStretch(1)
         row.addWidget(self.close_btn)
         lay.addLayout(row)
