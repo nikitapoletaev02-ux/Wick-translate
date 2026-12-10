@@ -48,12 +48,19 @@ def test_jump_list_and_tray_open_pages(win):
     assert win.pages.currentWidget() is win.compress
 
 
-def test_support_link_and_one_time_prompt(win):
+def test_support_link_and_one_time_prompt(win, monkeypatch):
+    from PySide6.QtGui import QDesktopServices
+
     from wick.gui import support
 
+    opened = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url))
     win.sidebar.support_btn.click()                                         # any time, from the sidebar
     dlg = win._support_dialog
-    assert dlg.isVisible() and not dlg.isModal() and dlg.star.text() and dlg.donate.text()
+    assert dlg.isVisible() and not dlg.isModal() and dlg.star.text() == "Star on GitHub"
+    assert not hasattr(dlg, "donate")                                      # no upstream maintainer donation link
+    dlg.star.click()
+    assert opened and opened[-1].toString() == support.GITHUB_URL
     dlg.close()
     qs = win.qsettings
     qs.setValue(support.FIRST_SEEN, 0.0)
@@ -120,9 +127,9 @@ def test_tray_menu(win):
     if win.tray is None:
         pytest.skip("no system tray here")
     actions = {a.text(): a for a in win._tray_menu.actions() if a.text()}
-    assert win._tray_menu.defaultAction() is actions["Open Wick"]
+    assert win._tray_menu.defaultAction() is actions["Open Wick-translate"]
     assert {"Compress Files…", "Convert Files…", "Clean Up", "History", "Watch Folders", "Check for Updates",
-            "About Wick", "Quit"} <= set(actions)
+            "About Wick-translate", "Quit"} <= set(actions)
     actions["History"].trigger()
     assert win.pages.currentWidget() is win.history
 
@@ -186,18 +193,25 @@ def test_keyboard_basics(win, tmp_path, monkeypatch):
     assert opened and "Copy Path" in opened[0]
 
 
-def test_about_dialog(win):
+def test_about_dialog(win, monkeypatch):
+    from pathlib import Path
+
     from PySide6.QtCore import Qt
+    from PySide6.QtGui import QDesktopServices, QKeyEvent
 
     from wick.about import CREDITS
     from wick.gui.about_dialog import AboutDialog
 
+    opened = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url))
     d = AboutDialog(win)
     d.show()
     assert d.tree.topLevelItemCount() == len(CREDITS)
     assert any("FFmpeg" in d.tree.topLevelItem(i).text(0) for i in range(len(CREDITS)))
+    assert d.view_license is not None and d.license_file.is_file()
+    d.view_license.click()
+    assert opened and Path(opened[-1].toLocalFile()).resolve() == d.license_file.resolve()
     # Deliver Esc to the dialog itself (window activation isn't reliable on CI desktops).
-    from PySide6.QtGui import QKeyEvent
     from PySide6.QtWidgets import QApplication
 
     # (As in the app, where the modal dialog has the focus: leftover focus in the main window from earlier
@@ -543,27 +557,22 @@ def test_the_running_tasks_button_follows_the_sidebar_width(win):
     assert side.activity_box.isHidden()
 
 
-def test_update_notice_for_a_package_manager_install(win, monkeypatch):
-    """Installed with Scoop: the notice gives the update command (copied on request), not the download page."""
-    from PySide6.QtGui import QDesktopServices, QGuiApplication
+def test_update_notice_uses_the_fork_release_page(win, monkeypatch):
+    """The fork never offers commands that update the original Wick package."""
+    from PySide6.QtGui import QDesktopServices
 
     from wick import updates
     from wick.gui import dialogs
 
     asked = []
     opened = []
-    monkeypatch.setattr(updates, "install_source", lambda exe=None: "scoop")
     monkeypatch.setattr(dialogs, "choose", lambda parent, title, info, cancel, ok: asked.append((info, ok)) or True)
     monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url))
+    assert updates.install_source() == "" and updates.PACKAGE_MANAGERS == {}
     win._release = updates.Release("9.9.9", updates.PAGE, False, "")
     win._show_update()
-    assert asked and "scoop update wick" in asked[0][0] and asked[0][1] == "Copy Command"
-    assert QGuiApplication.clipboard().text() == "scoop update wick" and not opened
-
-    monkeypatch.setattr(updates, "install_source", lambda exe=None: "")
-    asked.clear()
-    win._show_update()
-    assert asked[0][1] == "Open Download Page" and opened
+    assert asked and asked[0][1] == "Open Download Page"
+    assert opened and opened[-1].toString() == updates.PAGE
 
 
 def test_qt_warnings_reach_the_log_without_flooding_it(win, caplog):

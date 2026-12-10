@@ -17,6 +17,7 @@ from PySide6.QtCore import QEvent, QObject, QPoint, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QMenu, QTreeWidget, QTreeWidgetItem, QWidget
 
+from .. import i18n
 from .header import Header, header_of
 from .style import Space, Type, safe_filter, tokens, ui_font
 
@@ -304,12 +305,12 @@ class ListPlaceholder(QWidget):
         self.hide()
 
     def show_loading(self, message: str) -> None:
-        self.loading, self.message = True, message
+        self.loading, self.message = True, i18n.tr(message)
         self.timer.start()
         self._place()
 
     def show_message(self, message: str) -> None:
-        self.loading, self.message = False, message
+        self.loading, self.message = False, i18n.tr(message)
         self.timer.stop()
         self._place()
 
@@ -576,8 +577,8 @@ def file_tree(name: str, columns: list[str], *, flat: bool = True, fixed_rows: b
     from .style import Size
 
     tree = QTreeWidget()
-    tree.setAccessibleName(name)
-    tree.setHeaderLabels(columns)
+    tree.setAccessibleName(i18n.tr(name))
+    tree.setHeaderLabels([i18n.tr(column) for column in columns])
     if flat:
         tree.setRootIsDecorated(False)
     tree.setFrameShape(QFrame.Shape.NoFrame)
@@ -623,12 +624,12 @@ def file_menu(parent: QWidget, paths: list[Path], extra: Iterable[MenuEntry] = (
     m = QMenu(parent)
     existing = [p for p in paths if p.exists()]
     if len(paths) == 1:
-        a = m.addAction("Open", lambda: open_file(paths[0]))
+        a = m.addAction(i18n.tr("Open"), lambda: open_file(paths[0]))
         a.setEnabled(bool(existing))
     if paths:  # none: rows that aren't files (Docker images...) get only the page's own actions
-        a = m.addAction(SHOW_IN_FOLDER, lambda: open_in_file_manager_many(existing))
+        a = m.addAction(i18n.tr(SHOW_IN_FOLDER), lambda: open_in_file_manager_many(existing))
         a.setEnabled(bool(existing))
-        m.addAction("Copy Path" if len(paths) == 1 else f"Copy {len(paths)} Paths", lambda: copy_paths(paths))
+        m.addAction(i18n.tr("Copy Path") if len(paths) == 1 else i18n.tr(f"Copy {len(paths)} Paths"), lambda: copy_paths(paths))
     extra = list(extra)
     while extra and extra[0] is None:
         extra.pop(0)
@@ -639,14 +640,14 @@ def file_menu(parent: QWidget, paths: list[Path], extra: Iterable[MenuEntry] = (
             if e is None:
                 m.addSeparator()
             elif isinstance(e[1], list):  # a submenu: (title, [(label, action) or None...])
-                sub = m.addMenu(e[0])
+                sub = m.addMenu(i18n.tr(e[0]))
                 for x in e[1]:
                     if x is None:
                         sub.addSeparator()
                     else:
-                        sub.addAction(x[0], x[1])
+                        sub.addAction(i18n.tr(x[0]), x[1])
             else:
-                m.addAction(e[0], e[1])
+                m.addAction(i18n.tr(e[0]), e[1])
     return m
 
 

@@ -10,7 +10,7 @@ import threading
 import time
 from typing import cast
 
-from .. import APP_NAME
+from .. import APP_NAME, i18n
 from ..log import log_file
 from ..log import setup as setup_log
 from . import devmode, style
@@ -52,7 +52,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1  # another instance holds the lock but doesn't answer
 
 
-    carry_over_settings()                 # (renamed from Compressor: its settings come along, once)
+    carry_over_settings()                 # (renamed from Wick / Compressor: settings come along, once)
+    i18n.set_language(str(open_qsettings().value("language", "system", str)))
 
     setup_log()
     _report_unexpected_errors()
@@ -144,7 +145,7 @@ def _mention_crash(win) -> None:
     the crash record)."""
     from .dialogs import choose, report_problem
 
-    if choose(win, "Wick closed unexpectedly last time",
+    if choose(win, f"{APP_NAME} closed unexpectedly last time",
               "Anything you'd finished is safe, and a job that was running can be resumed from its page. If this "
               "keeps happening, a bug report with the details helps find the cause.",
               "OK", "Report a Problem"):
@@ -188,7 +189,7 @@ def parse_args(argv: list[str]) -> tuple[bool, str, str, list[str]]:
     background, preset, convert_to = False, "", ""
     paths: list[str] = []
     if "--url" in argv:
-        # A wick: link (a notification's button, or any web page) only ever opens a page (open_target):
+        # A wick-translate: link (a notification's button, or any web page) only ever opens a page (open_target):
         # nothing else from its command line is used, so a crafted link can't slip in files or options.
         return background, preset, convert_to, paths
     it = iter(argv)

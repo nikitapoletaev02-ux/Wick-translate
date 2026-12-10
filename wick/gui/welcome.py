@@ -5,7 +5,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QDialog, QGridLayout, QHBoxLayout, QLabel, QVBoxLayout
 
-from .. import APP_NAME
+from .. import APP_NAME, i18n
 from .main_window import app_icon
 from .settings_panel import BIN_NAME
 from .style import Size, Space, Type, icon_pixmap, tokens
@@ -27,7 +27,7 @@ class WelcomeDialog(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(f"Welcome to {APP_NAME}")
+        self.setWindowTitle(f"{i18n.tr('Welcome to')} {APP_NAME}")
         self.setMinimumWidth(Space.XXL * 16)
         tk = tokens()
         lay = self._lay = QVBoxLayout(self)

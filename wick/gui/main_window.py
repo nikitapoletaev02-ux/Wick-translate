@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from PySide6.QtCore import QEvent, QPointF, QRectF, QSettings, Qt, QTimer, Signal
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtCore import QEvent, QRectF, QSettings, Qt, QTimer, Signal
+from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, FORMER_NAMES, __version__, tools, tradeoff
+from .. import APP_NAME, FORMER_NAMES, __version__, i18n, tools, tradeoff
 from ..settings import Settings
 from . import style
 from .background import BackgroundMixin
@@ -53,8 +53,7 @@ def open_qsettings() -> QSettings:
 
 
 def carry_over_settings() -> int:
-    """The app was renamed: copy the settings saved under its former name, once (only while there are none
-    under the new name). Returns how many were copied."""
+    """Copy settings from the original or earlier app name once, without overwriting current settings."""
 
     if os.environ.get("WICK_SETTINGS_FILE"):
         return 0
@@ -73,7 +72,7 @@ def carry_over_settings() -> int:
 
 
 def app_icon() -> QIcon:
-    """The app icon: arrows squeezing a frame, on the accent color."""
+    """A distinct translation mark: Latin A and Cyrillic Я linked by a two-way arrow."""
     icon = QIcon()
     for size in (16, 20, 24, 32, 48, 64, 128, 256):
         pm = QPixmap(size, size)
@@ -81,29 +80,36 @@ def app_icon() -> QIcon:
         p = QPainter(pm)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         s = size / 64
-        p.setBrush(QColor("#0A6CDB"))
         p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor("#3157B7"))
         p.drawRoundedRect(QRectF(2 * s, 2 * s, 60 * s, 60 * s), 15 * s, 15 * s)
-        p.setPen(
-            QPen(
-                QColor("white"),
-                max(1.5, 5 * s),
-                Qt.PenStyle.SolidLine,
-                Qt.PenCapStyle.RoundCap,
-                Qt.PenJoinStyle.RoundJoin,
-            )
-        )
+
+        p.setPen(QPen(QColor("white"), max(1.2, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+        font = QFont("Segoe UI")
+        font.setPixelSize(max(7, int(22 * s)))
+        font.setBold(True)
+        p.setFont(font)
+        p.drawText(QRectF(7 * s, 3 * s, 50 * s, 25 * s), Qt.AlignmentFlag.AlignCenter, "A")
+
+        p.setPen(QPen(QColor("#DCE7FF"), max(1.0, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
         path = QPainterPath()
-        for x0, x1 in ((12, 26), (52, 38)):
-            path.moveTo(x0 * s, 32 * s)
-            path.lineTo(x1 * s, 32 * s)
-            d = 6 if x1 > x0 else -6
-            path.moveTo((x1 - d) * s, 26 * s)
-            path.lineTo(x1 * s, 32 * s)
-            path.lineTo((x1 - d) * s, 38 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(43 * s, 32 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(27 * s, 27 * s)
+        path.moveTo(21 * s, 32 * s)
+        path.lineTo(27 * s, 37 * s)
+        path.moveTo(43 * s, 32 * s)
+        path.lineTo(37 * s, 27 * s)
+        path.moveTo(43 * s, 32 * s)
+        path.lineTo(37 * s, 37 * s)
         p.drawPath(path)
-        p.setPen(QPen(QColor("white"), max(1.0, 3 * s), Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-        p.drawLine(QPointF(32 * s, 18 * s), QPointF(32 * s, 46 * s))
+
+        p.setPen(QPen(QColor("white"), max(1.2, 2.5 * s), Qt.PenStyle.SolidLine,
+                      Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin))
+        p.drawText(QRectF(7 * s, 34 * s, 50 * s, 26 * s), Qt.AlignmentFlag.AlignCenter, "Я")
         p.end()
         icon.addPixmap(pm)
     return icon
@@ -301,7 +307,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         page.focusNextChild()
 
     def show_support(self, asked: bool = False) -> None:
-        """The "star on GitHub / donate" window (the sidebar's Support link, or the one-time prompt)."""
+        """The fork's GitHub support window (the sidebar link, or the one-time prompt)."""
         from . import support
 
         dlg = support.SupportDialog(stored(self.qsettings, support.SAVED_MOST, 0), self, asked=asked)
@@ -570,7 +576,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         self._app_folder_queue = []
         sec.save_folders()
         sec._show_folders()
-        sec.summary.setText("Folders added from Explorer. Choose an algorithm, then Scan to review before compressing.")
+        sec.summary.setText(i18n.tr("Folders added from Explorer. Choose an algorithm, then Scan to review before compressing."))
 
     def showEvent(self, e) -> None:
         super().showEvent(e)
@@ -636,23 +642,23 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
             return
         self.tray = QSystemTrayIcon(app_icon(), self)
         menu = QMenu()
-        open_app = menu.addAction(f"Open {APP_NAME}", self.show_window)
+        open_app = menu.addAction(f"{i18n.tr('Open')} {APP_NAME}", self.show_window)
         menu.setDefaultAction(open_app)  # (bold: what clicking the icon does)
         menu.addSeparator()
         # The same shortcuts as the taskbar's jump list (jumplist.TASKS).
-        menu.addAction("Compress Files…", lambda: self.open_target("compress-files"))
-        menu.addAction("Convert Files…", lambda: self.open_target("convert-files"))
-        menu.addAction("Clean Up", lambda: self.open_target("cleanup"))
-        menu.addAction("History", lambda: self.open_target("history"))
+        menu.addAction(i18n.tr("Compress Files…"), lambda: self.open_target("compress-files"))
+        menu.addAction(i18n.tr("Convert Files…"), lambda: self.open_target("convert-files"))
+        menu.addAction(i18n.tr("Clean Up"), lambda: self.open_target("cleanup"))
+        menu.addAction(i18n.tr("History"), lambda: self.open_target("history"))
         menu.addSeparator()
-        self.tray_watch = QAction("Watch Folders", menu, checkable=True)
-        self.tray_watch.setToolTip("Compress new files in your watched folders automatically")
+        self.tray_watch = QAction(i18n.tr("Watch Folders"), menu, checkable=True)
+        self.tray_watch.setToolTip(i18n.tr("Compress new files in your watched folders automatically"))
         self.tray_watch.toggled.connect(lambda on: self.watch.switch.setChecked(on))
         menu.addAction(self.tray_watch)
-        menu.addAction("Check for Updates", lambda: (self.open_target("settings"), self.check_for_updates(manual=True)))
-        menu.addAction(f"About {APP_NAME}", lambda: (self.show_window(), self.show_about()))
+        menu.addAction(i18n.tr("Check for Updates"), lambda: (self.open_target("settings"), self.check_for_updates(manual=True)))
+        menu.addAction(f"{i18n.tr('About')} {APP_NAME}", lambda: (self.show_window(), self.show_about()))
         menu.addSeparator()
-        menu.addAction("Quit", self.quit)
+        menu.addAction(i18n.tr("Quit"), self.quit)
         self.tray.setContextMenu(menu)
         self.tray.activated.connect(
             lambda reason: self.show_window() if reason == QSystemTrayIcon.ActivationReason.Trigger else None
@@ -667,7 +673,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         self.tray_watch.blockSignals(True)
         self.tray_watch.setChecked(watching)
         self.tray_watch.blockSignals(False)
-        self.tray.setToolTip(f"{APP_NAME}: {'watching folders' if watching else 'idle'}")
+        self.tray.setToolTip(f"{APP_NAME}: {i18n.tr('watching folders' if watching else 'idle')}")
         self.tray.setVisible(watching or not self.isVisible())
 
     def tray_message(self, message: str, force: bool = False, actions=(), launch: str = "") -> None:

@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import i18n
 from .cleanup_section import ScanWorker, ToolSection
 from .cleanup_tools import tools
 from .dialogs import dialog_buttons, dialog_layout, inform
@@ -35,7 +36,7 @@ class CleanupTab(Page):
         self.tabs.setObjectName("segmented")
         self.tabs.setExpanding(False)
         self.tabs.setDrawBase(False)
-        self.tabs.setAccessibleName("Clean-up tools")
+        self.tabs.setAccessibleName(i18n.tr("Clean-up tools"))
         self.tabs.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)   # its tabs' full height, never squeezed
         self.stack = QStackedWidget()
         # Each tool is built the first time it's shown (building all ten up front made opening the page hitch).
@@ -43,7 +44,7 @@ class CleanupTab(Page):
         self._built: dict[int, ToolSection] = {}
         self._hover: bool | None = None
         for tool in self._tools:
-            self.tabs.addTab(tool.tab)
+            self.tabs.addTab(i18n.tr(tool.tab))
             self.stack.addWidget(QWidget())               # (a placeholder until the tool is first shown)
         self.tabs.currentChanged.connect(self._show_tool)
         self._show_tool(0)
@@ -55,9 +56,9 @@ class CleanupTab(Page):
             lambda i: self.win.qsettings.setValue("cleanup/last_tool", self._tools[i].key) if 0 <= i < len(self._tools) else None)
         # Too narrow for every tab: the same choice as a drop-down (no scroll arrows, nothing cut off).
         self.picker = QComboBox()
-        self.picker.setAccessibleName("Clean-up tool")
+        self.picker.setAccessibleName(i18n.tr("Clean-up tool"))
         for tool in self._tools:
-            self.picker.addItem(tool.tab)
+            self.picker.addItem(i18n.tr(tool.tab))
         # Tools for another system (Windows' on a Mac, and so on) aren't offered: they could never run here.
         # They stay in the list, hidden, so a link to one still opens it with its explanation.
         view, model = self.picker.view(), self.picker.model()
@@ -199,7 +200,7 @@ class CleanupTab(Page):
             inform(self, "Add folders or drives in a file tool first.")
             return
         dialog = QDialog(self)
-        dialog.setWindowTitle("Scan Several Tools")
+        dialog.setWindowTitle(i18n.tr("Scan Several Tools"))
         layout = dialog_layout(dialog, "Scan Several Tools", "Runs the chosen tools on these folders in one go. "
                                                              "Each tool's results show in its own tab, and nothing "
                                                              "is changed until you choose.")
@@ -207,7 +208,7 @@ class CleanupTab(Page):
         keys = {"extensions", "large", "empty", "installers", "broken", "duplicates", "archives"}
         for i, tool in enumerate(self._tools):
             if tool.key in keys:
-                box = QCheckBox(tool.tab)
+                box = QCheckBox(i18n.tr(tool.tab))
                 box.setChecked(tool.key in ("extensions", "large", "empty"))
                 layout.addWidget(box)
                 choices.append((i, box))

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QButtonGroup, QDialog, QRadioButton
 
-from .. import tradeoff
+from .. import i18n, tradeoff
 from .dialogs import dialog_buttons, dialog_layout
 from .style import Space, Type
 from .widgets import text
@@ -15,15 +15,15 @@ class TradeoffDialog(QDialog):
 
     def __init__(self, parent=None, suggested: tuple[str, str] | None = None):
         super().__init__(parent)
-        self.setWindowTitle("Smaller files, or faster?")
+        self.setWindowTitle(i18n.tr("Smaller files, or faster?"))
         self.suggested, why = suggested or tradeoff.suggest()
         lay = dialog_layout(self, "Smaller files, or faster?",
                             "Wick can work harder to make files a little smaller. You can change this later in the "
                             "compression options.")
         self.group = QButtonGroup(self)
         for c in tradeoff.CHOICES:
-            radio = QRadioButton(c.title)
-            radio.setAccessibleDescription(c.about)
+            radio = QRadioButton(i18n.tr(c.title))
+            radio.setAccessibleDescription(i18n.tr(c.about))
             radio.setProperty("choice", c.key)
             self.group.addButton(radio)
             lay.addWidget(radio)

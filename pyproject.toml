@@ -3,13 +3,13 @@ requires = ["setuptools>=77"]   # (77: SPDX license expressions)
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wick"
+name = "wick-translate"
 dynamic = ["version"]          # from wick/__init__.py: the one place a release bumps it
-description = "One-click, verified, undoable image and video compression (JPEG XL, WebP, AV1, HEVC)."
+description = "Unofficial Russian-localized edition of Wick, an open-source file compression utility."
 readme = "README.md"
 license = "GPL-3.0-only"
 license-files = ["LICENSE", "THIRD-PARTY-NOTICES.md"]
-authors = [{ name = "Lanntern" }]
+authors = [{ name = "Wick-translate contributors" }]
 requires-python = ">=3.11"   # 3.10 is end of life; Pillow 13 (security fixes) needs 3.11
 dependencies = [
     "PySide6>=6.8",
@@ -30,15 +30,15 @@ dependencies = [
 ]
 
 [project.urls]
-Source = "https://github.com/Lanntern/Wick"
-Issues = "https://github.com/Lanntern/Wick/issues"
-Funding = "https://ko-fi.com/lanntern"
+Source = "https://github.com/nikitapoletaev02-ux/Wick-translate"
+Issues = "https://github.com/nikitapoletaev02-ux/Wick-translate/issues"
+Upstream = "https://github.com/Lanntern/Wick"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pyinstaller>=6"]
 
 [project.scripts]
-wick = "wick.cli:main"
+wick-translate = "wick.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["wick*"]

@@ -15,7 +15,7 @@ import sys
 from ..log import log
 from .com import GUID, Com, create_instance
 
-APP_ID = "Lanntern.Wick"   # also the installer's shortcuts (packaging/installer.iss, AppUserModelID)
+APP_ID = "WickTranslate.App"   # also the installer's shortcuts (packaging/installer.iss, AppUserModelID)
 
 # (title, --open target, description shown as its tooltip). Targets: gui/app.py open_target.
 TASKS = (

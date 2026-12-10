@@ -1,4 +1,4 @@
-"""Lay out the sparse package that puts Wick in Windows 11's main right-click menu (not only under "Show
+"""Lay out the sparse package that puts Wick-translate in Windows 11's main right-click menu (not only under "Show
 more options"): an AppxManifest.xml plus the logos Windows asks for. CI packs it with makeappx into
 shell/WickShell.msix next to shell/WickShell.dll (packaging/shell/WickShell.cpp).
 
@@ -22,11 +22,11 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from wick import APP_NAME, DESCRIPTION, __version__
 
-PACKAGE_NAME = "Lanntern.Wick.ContextMenu"        # (also wick/gui/integration.py)
+PACKAGE_NAME = "WickTranslate.ContextMenu"        # (also wick/gui/integration.py)
 # The publisher of an unsigned package must include this OID (Microsoft's rule for -AllowUnsigned).
-PUBLISHER = "CN=Lanntern, OID.2.25.311729368913984317654407730594956997722=1"
-CLSID_COMPRESS = "1d665955-37b6-4802-8cd4-d4b9024f0109"  # (also WickShell.cpp)
-CLSID_CONVERT = "36e690c8-a96c-4c6d-ab35-eb80038888aa"
+PUBLISHER = "CN=Wick-translate, OID.2.25.311729368913984317654407730594956997722=1"
+CLSID_COMPRESS = "4ea52b91-17c3-4b15-92de-9b0d11d52f01"  # (also WickShell.cpp)
+CLSID_CONVERT = "a1f8c302-4c5d-43aa-8f17-62f3d7ab2c44"
 
 
 def package_version(version: str = __version__) -> str:
@@ -48,7 +48,7 @@ def manifest(version: str = __version__) -> str:
             ProcessorArchitecture="x64"/>
   <Properties>
     <DisplayName>{APP_NAME}</DisplayName>
-    <PublisherDisplayName>Lanntern</PublisherDisplayName>
+    <PublisherDisplayName>Wick-translate</PublisherDisplayName>
     <Logo>Assets\\StoreLogo.png</Logo>
     <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
   </Properties>
@@ -63,7 +63,7 @@ def manifest(version: str = __version__) -> str:
     <rescap:Capability Name="unvirtualizedResources"/>
   </Capabilities>
   <Applications>
-    <Application Id="{APP_NAME}" Executable="{APP_NAME}.exe" uap10:TrustLevel="mediumIL"
+    <Application Id="WickTranslate" Executable="{APP_NAME}.exe" uap10:TrustLevel="mediumIL"
                  uap10:RuntimeBehavior="win32App">
       <uap:VisualElements AppListEntry="none" DisplayName="{APP_NAME}" Description="{DESCRIPTION}"
                           BackgroundColor="transparent" Square150x150Logo="Assets\\Square150x150Logo.png"
@@ -72,11 +72,11 @@ def manifest(version: str = __version__) -> str:
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop5:ItemType Type="*">
-              <desktop5:Verb Id="WickCompress" Clsid="{CLSID_COMPRESS}"/>
-              <desktop5:Verb Id="WickConvert" Clsid="{CLSID_CONVERT}"/>
+              <desktop5:Verb Id="WickTranslateCompress" Clsid="{CLSID_COMPRESS}"/>
+              <desktop5:Verb Id="WickTranslateConvert" Clsid="{CLSID_CONVERT}"/>
             </desktop5:ItemType>
             <desktop5:ItemType Type="Directory">
-              <desktop5:Verb Id="WickCompressFolder" Clsid="{CLSID_COMPRESS}"/>
+              <desktop5:Verb Id="WickTranslateCompressFolder" Clsid="{CLSID_COMPRESS}"/>
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>

@@ -39,7 +39,7 @@ def test_check_reads_github_release(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", fake)
     rel = updates.check()
     assert rel.version == "99.0.0" and rel.security and rel.url == "https://example.invalid/r"
-    assert sent["ua"].startswith("Wick/")          # no other identifying information
+    assert sent["ua"].startswith("Wick-translate/")          # no other identifying information
     monkeypatch.setattr(urllib.request, "urlopen",
                         lambda req, timeout, context=None: _Answer(json.dumps({"tag_name": "v0.0.1", "body": ""}).encode()))
     assert updates.check() is None                         # already newer than that
@@ -62,11 +62,11 @@ def test_check_failures_are_explained(monkeypatch):
 
 
 def test_component_versions():
-    from wick import components
+    from wick import APP_NAME, components
 
     v = components.versions()
     assert v["Pillow"].split(".")[0].isdigit() and "Qt" in v
-    assert components.report().startswith("Wick ")
+    assert components.report().startswith(f"{APP_NAME} ")
 
 
 def test_tool_downloads_are_checked(monkeypatch):
@@ -137,62 +137,20 @@ def test_a_tool_built_by_someone_else_is_compared_with_their_builds(monkeypatch)
     assert check_updates.latest(url, pattern) == "1.97"     # the newest Windows build, not the newest source
 
 
-def test_the_scoop_manifest_follows_a_release(tmp_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-    import update_scoop
-
-    real = update_scoop.MANIFEST
-    m = json.loads(real.read_text(encoding="utf-8"))
-    assert m["version"] in m["architecture"]["64bit"]["url"] and m["extract_dir"] == "Wick"
-    assert m["autoupdate"]["architecture"]["64bit"]["hash"]["url"] == "$baseurl/SHA256SUMS.txt"
-
-    copy = tmp_path / "wick.json"
-    copy.write_text(real.read_text(encoding="utf-8"), encoding="utf-8")
-    sums = "11" * 32 + "  Wick-setup.exe\n" + "ab" * 32 + "  Wick-windows.zip\n"
-    update_scoop.update("0.2.0", sums, copy)
-    got = json.loads(copy.read_text(encoding="utf-8"))
-    assert got["version"] == "0.2.0"
-    assert got["architecture"]["64bit"] == {
-        "url": "https://github.com/Lanntern/Wick/releases/download/v0.2.0/Wick-windows.zip", "hash": "ab" * 32}
-    assert got["bin"] == m["bin"] and got["autoupdate"] == m["autoupdate"]       # everything else kept
-    with pytest.raises(SystemExit):
-        update_scoop.update("0.2.0", "11" * 32 + "  Wick-setup.exe\n", copy)  # no zip listed
-    with pytest.raises(SystemExit):
-        update_scoop.update("0.2; rm", sums, copy)
-
-
-def test_package_manager_installs_are_recognised(tmp_path):
+def test_upstream_package_manager_installs_are_not_misidentified(tmp_path):
+    """Until Wick-translate publishes its own feeds, never treat upstream package installs as this fork."""
     scoop = tmp_path / "scoop"
     (scoop / "shims").mkdir(parents=True)
     exe = scoop / "apps" / "wick" / "current" / "Wick.exe"
     exe.parent.mkdir(parents=True)
-    assert updates.install_source(str(exe)) == "scoop"
+    assert updates.install_source(str(exe)) == ""
     assert updates.install_source(str(scoop / "apps" / "other" / "1.0" / "Wick.exe")) == ""
-
     installed = tmp_path / "Program Files" / "Wick"
     installed.mkdir(parents=True)
-    assert updates.install_source(str(installed / "Wick.exe")) == ""          # the download page's installer
-    (installed / "installed-by.txt").write_text("winget\r\n", encoding="utf-8")
-    assert updates.install_source(str(installed / "Wick.exe")) == "winget"
-    assert updates.PACKAGE_MANAGERS["winget"][1] == "winget upgrade Lanntern.Wick"
-    assert updates.install_source() == ""                                       # running from source
-
-
-def test_the_homebrew_cask_follows_a_release(tmp_path):
-    import shutil
-
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-    import update_cask
-
-    cask = tmp_path / "wick.rb"
-    shutil.copy(update_cask.CASK, cask)
-    digest = "ab" * 32
-    sums = f"{'cd' * 32}  Wick-windows.zip\n{digest}  Wick-macos-arm64.dmg\n"
-    assert update_cask.update("v0.3.1", sums, cask)
-    text = cask.read_text()
-    assert 'version "0.3.1"' in text and f'sha256 "{digest}"' in text and "#{version}" in text
-    assert not update_cask.update("0.3.2", f"{'cd' * 32}  Wick-windows.zip\n", cask)   # (no Mac image: unchanged)
-    assert 'version "0.3.1"' in cask.read_text()
+    (installed / "installed-by.txt").write_text("winget\\r\\n", encoding="utf-8")
+    assert updates.install_source(str(installed / "Wick.exe")) == ""
+    assert updates.install_source() == ""
+    assert updates.PACKAGE_MANAGERS == {}
 
 
 def test_a_mac_checks_certificates_against_the_system_roots(monkeypatch):

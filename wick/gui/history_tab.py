@@ -12,7 +12,7 @@ from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QMenu, QTreeWidget
 
-from .. import journal, pending, report, trash_restore
+from .. import i18n, journal, pending, report, trash_restore
 from .. import log as applog
 from ..engine import cannot_undo
 from ..formats import human, plural
@@ -100,17 +100,17 @@ class HistoryTab(Page):
         self.refresh_btn = button("Refresh", "", "refresh", "Read the history again and check what can still be "
                                                             "undone", "F5")
         set_compact(self.refresh_btn, True)
-        self.refresh_btn.setAccessibleName("Refresh")
+        self.refresh_btn.setAccessibleName(i18n.tr("Refresh"))
         self.refresh_btn.clicked.connect(self.reload)
         self.action_bar.insertWidget(0, self.refresh_btn)
         self.delete_btn = button("Delete", "", "trash", "Remove runs from the history, including file names. Your "
                                                         "files don't change.")
         menu = QMenu(self.delete_btn)
-        self.delete_selected_action = menu.addAction("Delete Selected", self.delete_selected)
+        self.delete_selected_action = menu.addAction(i18n.tr("Delete Selected"), self.delete_selected)
         self.delete_selected_action.setShortcut(QKeySequence.StandardKey.Delete)  # (shown in the menu; the key works in the list)
         self.delete_selected_action.setShortcutContext(Qt.ShortcutContext.WidgetShortcut)
         menu.addSeparator()
-        menu.addAction("Delete All History and Logs…", self.delete_everything)
+        menu.addAction(i18n.tr("Delete All History and Logs…"), self.delete_everything)
         menu.aboutToShow.connect(lambda: self.delete_selected_action.setEnabled(bool(self.tree.selectedItems())))
         self.delete_btn.setMenu(menu)
         self.action_bar.addWidget(self.delete_btn)

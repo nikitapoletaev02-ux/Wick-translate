@@ -24,7 +24,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import APP_NAME, cfa
+from .. import APP_NAME, cfa, i18n
 from ..cleanup import actions, appcompress, duplicates
 from ..cleanup.common import Candidate, ScanResult, known_folder
 from ..formats import classify, human, plural
@@ -306,8 +306,8 @@ class ToolSection(QWidget):
         self.summary = text("", Type.BODY, secondary=True, wrap=True)
         self.summary.setContentsMargins(Space.L, Space.M, Space.L, Space.S)
         self.summary.hide()              # (until there are results: the empty list says what to do)
-        self.hide_unsuggested = QCheckBox("Hide not suggested")
-        self.hide_unsuggested.setToolTip("Hide items that aren't suggested. Each item shows why it isn't.")
+        self.hide_unsuggested = QCheckBox(i18n.tr("Hide not suggested"))
+        self.hide_unsuggested.setToolTip(i18n.tr("Hide items that aren't suggested. Each item shows why it isn't."))
         self.hide_unsuggested.setChecked(stored(self.qs, "cleanup/hide_not_suggested", True))
         self.hide_unsuggested.toggled.connect(self._hide_toggled)
         self.hide_unsuggested.hide()                   # (only when something isn't suggested)
@@ -450,7 +450,7 @@ class ToolSection(QWidget):
         from ..cleanup.common import available_drives
 
         dialog = QDialog(self)
-        dialog.setWindowTitle("Drives to Scan")
+        dialog.setWindowTitle(i18n.tr("Drives to Scan"))
         layout = dialog_layout(dialog, "Drives to Scan", "Choose the drives to add. System folders, links and "
                                                          "cloud-only files are skipped.")
         choices = []

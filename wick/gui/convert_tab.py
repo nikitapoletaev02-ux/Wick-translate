@@ -13,7 +13,7 @@ from typing import Any, cast
 from PySide6.QtCore import Qt, QThread
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFileDialog, QHBoxLayout, QLineEdit, QSpinBox, QWidget
 
-from .. import addons, convert, icons, tools
+from .. import addons, convert, i18n, icons, tools
 from ..compat import jxl_note
 from ..engine import process_convert, unique_path
 from ..fileops import IS_WINDOWS, move_to_trash, remove_quietly, temp_name
@@ -64,11 +64,11 @@ def _same_format(src_ext: str, target_ext: str) -> bool:
 def _combo(items, current, tip=""):
     c = QComboBox()
     for label, value in items:
-        c.addItem(label, value)
+        c.addItem(i18n.tr(label), value)
     i = c.findData(current)
     c.setCurrentIndex(max(0, i))
     if tip:
-        c.setToolTip(tip)
+        c.setToolTip(i18n.tr(tip))
     return c
 
 
@@ -121,10 +121,10 @@ class ConvertTab(FileJobPage):
         self.quality = QSpinBox()
         self.quality.setRange(1, 100)
         self.quality.setValue(stored(qs, "convert/quality", 90))
-        self.quality.setToolTip("For lossy formats (JPEG, WebP, AVIF, JPEG XL, HEIC)")
-        self.lossless = QCheckBox("Lossless")
+        self.quality.setToolTip(i18n.tr("For lossy formats (JPEG, WebP, AVIF, JPEG XL, HEIC)"))
+        self.lossless = QCheckBox(i18n.tr("Lossless"))
         self.lossless.setChecked(stored(qs, "convert/lossless", False))
-        self.lossless.setToolTip("WebP and JPEG XL can store images losslessly")
+        self.lossless.setToolTip(i18n.tr("WebP and JPEG XL can store images losslessly"))
         more = button("More Settings…", "", None, "Image size, video resolution and frame rate, audio bitrate, "
                                                   "sample rate and channels")
         more.clicked.connect(self._page_settings)
@@ -140,7 +140,7 @@ class ConvertTab(FileJobPage):
         self.suffix.setToolTip(NAME_TIP)
         self.suffix.setAccessibleName("New name")
         self.folder = QLineEdit(stored(qs, "convert/folder", ""))
-        self.folder.setPlaceholderText("Output folder")
+        self.folder.setPlaceholderText(i18n.tr("Output folder"))
         self.folder.setAccessibleName("Output folder")
         pick = button("…", "", None, "Choose the output folder")
         pick.clicked.connect(self._pick_folder)
@@ -150,7 +150,7 @@ class ConvertTab(FileJobPage):
                                 "After converting, each original can go into a folder of your choosing (History "
                                 "can put it back)")
         self.originals_dir = QLineEdit(stored(qs, "convert/originals_dir", ""))
-        self.originals_dir.setPlaceholderText("Folder for the originals")
+        self.originals_dir.setPlaceholderText(i18n.tr("Folder for the originals"))
         self.originals_dir.setAccessibleName("Folder for the originals")
         pick_orig = button("…", "", None, "Choose the folder the originals go into")
         pick_orig.clicked.connect(self._pick_originals)
@@ -158,7 +158,7 @@ class ConvertTab(FileJobPage):
         card.lay.addLayout(option_row(("Save", self.output), ("Name", self.suffix), ("", (self.folder, pick)),
                                       ("Originals", self.originals), ("", (self.originals_dir, pick_orig)),
                                       ("Metadata", self.metadata)))
-        self.dates = QCheckBox("Keep original file dates")
+        self.dates = QCheckBox(i18n.tr("Keep original file dates"))
         self.dates.setChecked(stored(qs, "convert/dates", True))
         self.smaller = QCheckBox("Only keep a result if it's smaller")
         self.smaller.setChecked(stored(qs, "convert/smaller", True))
@@ -473,7 +473,7 @@ class ConvertTab(FileJobPage):
             a.setToolTip(convert_presets.describe(preset))
         if presets:
             menu.addSeparator()
-        menu.addAction("Save as Preset…", self._save_preset)
+        menu.addAction(i18n.tr("Save as Preset…"), self._save_preset)
         if presets:
             delete = menu.addMenu("Delete Preset")
             for name in sorted(presets, key=str.lower):
@@ -702,7 +702,7 @@ class ConvertTab(FileJobPage):
 
 
         dlg = QDialog(self)
-        dlg.setWindowTitle(title)
+        dlg.setWindowTitle(i18n.tr(title))
         lay = dialog_layout(dlg, title, text_)
         form = QFormLayout()
         first, again = QLineEdit(), QLineEdit()

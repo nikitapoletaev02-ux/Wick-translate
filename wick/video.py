@@ -645,7 +645,8 @@ def _video_filters(info: VideoInfo, s: VideoSettings, fit, segment) -> list[str]
     return filters
 
 
-TAG = "WICK"        # container tag: the Wick version and settings that made the file (a remux or re-encode)
+TAG = "WICK_TRANSLATE"   # fork-specific container tag; LEGACY_TAG is read for existing upstream files
+LEGACY_TAG = "WICK"
 LIVE_PHOTO_KEY = "com.apple.quicktime.content.identifier"    # (the same in a Live Photo's photo and clip)
 
 
@@ -656,7 +657,7 @@ def is_mp4(ext: str) -> bool:
 
 def settings_tag(s: VideoSettings, video: str, grain: int = 0, fonts=None) -> str:
     """What made this file, in short: "0.2.0; libsvtav1 30; preset 4; grain 6; audio 128k; fonts cut". Read
-    back by the plan, so a file Wick already made isn't done again."""
+    back by the plan, so a file Wick-translate already made isn't done again."""
     from . import __version__
 
     parts = [__version__, video]
@@ -679,8 +680,8 @@ def live_photo_id(info: VideoInfo) -> str:
 
 
 def made_by_wick(info: VideoInfo) -> str:
-    """The settings tag Wick left in this file ("" if none)."""
-    return next((str(v) for k, v in info.tags.items() if k.upper() == TAG), "")
+    """The settings tag Wick-translate left in this file ("" if none)."""
+    return next((str(v) for k, v in info.tags.items() if k.upper() in (TAG, LEGACY_TAG)), "")
 
 
 @detected
@@ -1055,7 +1056,7 @@ def preview_video(src: Path, info: VideoInfo, s: VideoSettings, cancel: threadin
         tone = show.replace("bwdif=mode=send_frame,", "").replace("bwdif=mode=send_frame", "")  # sample: progressive
         before = _frame_png(src, start + mid, f"0:{info.main_video_index}", show)
         after = _frame_png(sample, mid, "0:v:0", tone)
-        folder = Path(tempfile.mkdtemp(prefix="wick-preview-"))
+        folder = Path(tempfile.mkdtemp(prefix="wick-translate-preview-"))
         frames, times = [], []
         try:
             a = _frame_sequence(src, f"0:{info.main_video_index}", folder, "a", frame_count, length, start, show)
@@ -1092,7 +1093,7 @@ def convert_video(
     if plan.route != "video_remux" or s.video_drop_silent or s.video_dup_audio:
         steps.report("Listening to the soundtracks")
         analyse_audio(src, info, s, is_mp4(plan.target_ext))
-    with tempfile.TemporaryDirectory(prefix="wick-fonts-") as folder:
+    with tempfile.TemporaryDirectory(prefix="wick-translate-fonts-") as folder:
         fonts = _font_plan(src, info, s, plan.target_ext, Path(folder))
         return _convert(src, info, plan, s, fonts, on_progress, cancel)
 

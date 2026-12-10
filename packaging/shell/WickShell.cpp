@@ -1,11 +1,11 @@
-// Wick's entries in Windows 11's main right-click menu (not just "Show more options").
+// Wick-translate's entries in Windows 11's main right-click menu (not just "Show more options").
 //
 // Windows 11 only puts IExplorerCommand handlers from a package with identity in its main menu, so this DLL is
 // registered by a small sparse package (packaging/shell/AppxManifest.xml) that points at the installed app.
 // It has no menu of its own: it shows exactly what the classic menu has, read from the same registry keys
-// (wick/gui/integration.py writes them): "Compress with Wick" with the current options and each
-// preset, and "Convert with Wick" for pictures, videos and music. Turning the menu off in Settings removes
-// those keys, which hides these too. Choosing an item starts Wick once with all the selected paths.
+// (wick/gui/integration.py writes them): "Compress with Wick-translate" with the current options and each
+// preset, and "Convert with Wick-translate" for pictures, videos and music. Turning the menu off in Settings removes
+// those keys, which hides these too. Choosing an item starts Wick-translate once with all the selected paths.
 //
 // Plain COM, no WRL/ATL, so it builds with MSVC (CI) or MinGW.
 
@@ -20,10 +20,10 @@
 #include <vector>
 #include <algorithm>
 
-// {1d665955-37b6-4802-8cd4-d4b9024f0109}: "Compress with Wick"
-static const CLSID CLSID_Compress = {0xc0dc2a7f, 0x2eb1, 0x46b8, {0x8c, 0xd3, 0x54, 0x9d, 0x97, 0x98, 0x95, 0x47}};
-// {36e690c8-a96c-4c6d-ab35-eb80038888aa}: "Convert with Wick"
-static const CLSID CLSID_Convert = {0xab141279, 0x6699, 0x40e3, {0x9a, 0xfc, 0xae, 0x9f, 0x9f, 0x43, 0x73, 0xdc}};
+// {4ea52b91-17c3-4b15-92de-9b0d11d52f01}: "Compress with Wick-translate"
+static const CLSID CLSID_Compress = {0x4ea52b91, 0x17c3, 0x4b15, {0x92, 0xde, 0x9b, 0x0d, 0x11, 0xd5, 0x2f, 0x01}};
+// {a1f8c302-4c5d-43aa-8f17-62f3d7ab2c44}: "Convert with Wick-translate"
+static const CLSID CLSID_Convert = {0xa1f8c302, 0x4c5d, 0x43aa, {0x8f, 0x17, 0x62, 0xf3, 0xd7, 0xab, 0x2c, 0x44}};
 
 static LONG g_objects = 0;
 static LONG g_locks = 0;
@@ -94,7 +94,7 @@ static std::vector<std::wstring> SelectedPaths(IShellItemArray* items) {
 // The classic menu's key for this command and selection ("" = nothing to show).
 static std::wstring MenuKey(bool convert, IShellItemArray* items) {
     if (!convert) {
-        std::wstring key = L"Software\\Classes\\*\\shell\\Wick";
+        std::wstring key = L"Software\\Classes\\*\\shell\\WickTranslate";
         return KeyExists(key) ? key : L"";
     }
     std::vector<std::wstring> paths = SelectedPaths(items);
@@ -103,7 +103,7 @@ static std::wstring MenuKey(bool convert, IShellItemArray* items) {
     if (kind != L"image" && kind != L"video" && kind != L"audio") return L"";
     for (const auto& p : paths)
         if (PerceivedType(p) != kind) return L"";          // a mix of kinds: no single list of formats fits
-    std::wstring key = L"Software\\Classes\\SystemFileAssociations\\" + kind + L"\\shell\\WickConvert";
+    std::wstring key = L"Software\\Classes\\SystemFileAssociations\\" + kind + L"\\shell\\WickTranslateConvert";
     return KeyExists(key) ? key : L"";
 }
 
@@ -115,7 +115,7 @@ static HRESULT RunCommand(const std::wstring& command, const std::vector<std::ws
     size_t at = base.rfind(L"\"%1\"");
     if (at != std::wstring::npos) base.erase(at);
     // Windows allows 32767 characters on a command line: start more processes for very large selections (the
-    // running Wick collects them, as it does for the classic menu).
+    // running Wick-translate collects them, as it does for the classic menu).
     std::wstring line = base;
     size_t added = 0;
     auto launch = [](std::wstring cmd) {
@@ -147,7 +147,7 @@ static HRESULT RunCommand(const std::wstring& command, const std::vector<std::ws
 
 class Command : public IExplorerCommand {
 public:
-    // A root ("Compress with Wick") when key is empty and convert says which; else one item of a submenu.
+    // A root ("Compress with Wick-translate") when key is empty and convert says which; else one item of a submenu.
     Command(bool convert, std::wstring itemKey = L"", bool separator = false)
         : m_ref(1), m_convert(convert), m_itemKey(std::move(itemKey)), m_separator(separator) {
         InterlockedIncrement(&g_objects);
@@ -174,7 +174,7 @@ public:
     IFACEMETHODIMP GetTitle(IShellItemArray* items, LPWSTR* name) override {
         std::wstring title;
         if (m_itemKey.empty())
-            title = m_convert ? L"Convert with Wick" : L"Compress with Wick";
+            title = m_convert ? L"Convert with Wick-translate" : L"Compress with Wick-translate";
         else
             title = ReadString(HKEY_CURRENT_USER, m_itemKey, L"MUIVerb");
         return SHStrDupW(title.c_str(), name);

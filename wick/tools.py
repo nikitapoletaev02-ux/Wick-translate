@@ -21,6 +21,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Literal, cast, overload
 
+from . import APP_NAME
 from .detected import detected
 from .log import log
 
@@ -169,7 +170,7 @@ class ToolMissing(RuntimeError):
     def __init__(self, name: str):
         super().__init__(
             f"'{name}' was not found. Put it in the 'tools' folder next to "
-            f"Wick or on your PATH (see README)."
+            f"{APP_NAME} or on your PATH (see README)."
         )
         self.name = name
 

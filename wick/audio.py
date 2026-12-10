@@ -48,7 +48,8 @@ MP3_VBR = {"high": "0", "balanced": "2", "small": "5"}
 SPEECH_KBPS = {"opus": {"high": 64, "balanced": 48, "small": 32}, "aac": {"high": 96, "balanced": 80, "small": 64},
                "mp3": {"high": 96, "balanced": 80, "small": 64}}
 SPEECH_MIN_SECONDS = 600       # shorter files are nearly always songs: not worth the check
-TAG = "WICK"
+TAG = "WICK_TRANSLATE"
+LEGACY_TAG = "WICK"
 _CODEC_LABEL = {"mp3": "MP3", "aac": "AAC", "vorbis": "Vorbis", "opus": "Opus", "wmav1": "WMA", "wmav2": "WMA",
                 "wmapro": "WMA", "flac": "FLAC", "alac": "ALAC", "ape": "APE", "wavpack": "WavPack", "tta": "TTA",
                 "ac3": "AC-3", "eac3": "E-AC-3", "dts": "DTS"}
@@ -274,7 +275,7 @@ def build_args(src: Path, dst: Path, info: AudioInfo, s: AudioSettings, fmt: str
 
 
 def made_by_wick(info: AudioInfo) -> bool:
-    return any(k.upper() == TAG for k in info.tags)
+    return any(k.upper() in (TAG, LEGACY_TAG) for k in info.tags)
 
 
 def is_speech(src: Path, info: AudioInfo) -> bool:

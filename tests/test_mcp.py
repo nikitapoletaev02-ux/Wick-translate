@@ -84,7 +84,7 @@ def test_protocol_over_stdio(tmp_path):
     by_id = {m["id"]: m for m in lines if "id" in m}
     init = by_id[1]["result"]
     assert init["protocolVersion"] == "2025-06-18" and init["capabilities"]["tools"] == {"listChanged": False}
-    assert init["serverInfo"]["name"] == "wick"
+    assert init["serverInfo"]["name"] == "wick-translate"
     tools = by_id[2]["result"]["tools"]
     assert {t["name"] for t in tools} == {"list_allowed_folders", "plan_compression", "compress_planned_files",
                                           "list_history", "undo_run", "find_cleanup"}
@@ -256,7 +256,7 @@ def test_arguments_from_the_mcpb_host():
     assert mcp_server.parse_args(["D:\\A"]) == (["D:\\A"], False, 1000)
 
 
-def test_extension_manifest():
+def test_extension_manifest(tmp_path):
     """The Claude Desktop extension's manifest follows the MCPB 0.3 schema (strict: no unknown fields), lists
     exactly the server's tools with the same descriptions, passes every setting to the server, and links the
     privacy policy."""
@@ -275,12 +275,33 @@ def test_extension_manifest():
         errors = [e.message for e in jsonschema.Draft7Validator(schema).iter_errors(m)]
         assert not errors, errors
     server_tools = Server([], out=None, forbidden=[]).tools()
+    assert m["name"] == "wick-translate" and m["display_name"] == "Wick-translate"
+    assert m["homepage"] == "https://github.com/nikitapoletaev02-ux/Wick-translate"
+    assert m["support"].endswith("/issues") and "Lanntern" not in json.dumps(m)
+    assert m["author"]["name"] == "Wick-translate contributors"
+    assert m["repository"]["url"] == "https://github.com/nikitapoletaev02-ux/Wick-translate.git"
     assert m["tools"] == [{"name": t["name"], "description": t["description"]} for t in server_tools]
     passed = " ".join(m["server"]["mcp_config"]["args"]) + " " + json.dumps(m["server"]["mcp_config"]["env"])
     assert all(f"${{user_config.{k}}}" in passed for k in m["user_config"])
     assert m["user_config"]["allowed_directories"]["required"] and "default" not in m["user_config"]["allowed_directories"]
     assert m["user_config"]["keep_originals"]["default"] is False
     assert any(u.endswith("PRIVACY.md") for u in m["privacy_policies"]) and m["support"] and m["documentation"]
+
+    # The bundle must not depend on the deleted upstream docs/icon.png; render our app icon into the MCPB.
+    launcher = tmp_path / "fake-wick-mcp.exe"
+    launcher.write_bytes(b"test launcher")
+    bundle = tmp_path / "Wick-translate.mcpb"
+    try:
+        make_mcpb.build(launcher, bundle)
+        from zipfile import ZipFile
+
+        with ZipFile(bundle) as z:
+            assert {"manifest.json", "server/wick-mcp.exe", "icon.png", "LICENSE"} <= set(z.namelist())
+            assert z.read("icon.png").startswith(b"\x89PNG\r\n\x1a\n")
+            packed = json.loads(z.read("manifest.json"))
+            assert packed["name"] == "wick-translate"
+    finally:
+        launcher.unlink(missing_ok=True)
     assert mcp_server.parse_args(["--keep-originals=false", "--max-files=1000", "--", "C:\\A B"]) == \
         (["C:\\A B"], False, 1000)
 
@@ -321,3 +342,38 @@ def test_find_cleanup_lists_but_never_changes(tmp_path):
     assert not err and apps_found["items"][0]["name"] == "Old App"
     tool = next(t for t in s.tools() if t["name"] == "find_cleanup")
     assert tool["annotations"]["readOnlyHint"] and not tool["annotations"]["destructiveHint"]
+
+def test_cli_entrypoint_is_fork_specific():
+    from wick import cli
+
+    project = (Path(__file__).parent.parent / "pyproject.toml").read_text("utf-8")
+    assert cli.build_parser().prog == "wick-translate"
+    assert 'wick-translate = "wick.cli:main"' in project
+    assert '\nwick = "wick.cli:main"' not in project
+
+
+def test_fork_specific_media_marks_and_legacy_recognition(tmp_path, monkeypatch):
+    """New outputs carry Wick-translate's own mark; files marked by upstream Wick remain recognised."""
+    from types import SimpleNamespace
+
+    from wick import audio, marker, video
+
+    assert marker.KEY == b"Wick-translate"
+    for ext, image_format in ((".jpg", "JPEG"), (".png", "PNG")):
+        path = tmp_path / f"new{ext}"
+        Image.new("RGB", (24, 16), (20, 80, 140)).save(path, format=image_format)
+        assert marker.add(path)
+        assert marker.has(path)
+        assert marker.KEY in path.read_bytes()
+
+        legacy = tmp_path / f"legacy{ext}"
+        Image.new("RGB", (24, 16), (80, 120, 20)).save(legacy, format=image_format)
+        monkeypatch.setattr(marker, "KEY", b"Wick")
+        assert marker.add(legacy)
+        monkeypatch.setattr(marker, "KEY", b"Wick-translate")
+        assert marker.has(legacy)
+
+    assert video.made_by_wick(SimpleNamespace(tags={"WICK_TRANSLATE": "0.3.0"})) == "0.3.0"
+    assert video.made_by_wick(SimpleNamespace(tags={"WICK": "0.2.0"})) == "0.2.0"
+    assert audio.made_by_wick(SimpleNamespace(tags={"WICK_TRANSLATE": "0.3.0"}))
+    assert audio.made_by_wick(SimpleNamespace(tags={"WICK": "0.2.0"}))

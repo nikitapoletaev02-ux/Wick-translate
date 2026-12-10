@@ -1,4 +1,4 @@
-"""Wick: one place for real disk savings.
+"""Wick-translate: unofficial Russian-language edition of the Wick file utility.
 
 Copyright (C) 2026 Lanntern. Licensed under the GNU General Public License, version 3 only (see LICENSE).
 
@@ -9,6 +9,6 @@ undone).
 """
 
 __version__ = "0.3.0"
-APP_NAME = "Wick"
-FORMER_NAMES = ("Compressor",)   # earlier names: settings and History are carried over from them once
-DESCRIPTION = "Shrink photos, videos and music safely: every result verified, every change undoable."
+APP_NAME = "Wick-translate"
+FORMER_NAMES = ("Wick", "Compressor")   # carry settings and History over from the original app and its earlier name once
+DESCRIPTION = "Unofficial Russian-language edition of Wick, based on the GPL-3.0-only project by Lanntern."

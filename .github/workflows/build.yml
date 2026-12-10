@@ -6,14 +6,12 @@ on:
     tags: ["v*"]
     paths-ignore:   # (tag pushes always run)
       - "README.md"
-      - "CLA.md"
       - "CONTRIBUTING.md"
       - "SECURITY.md"
       - "docs/**"
       - ".gitignore"
       - ".github/FUNDING.yml"
       - ".github/workflows/updates.yml"
-      - ".github/workflows/cla.yml"
       - ".github/workflows/mac-retry.yml"
       - ".github/workflows/package-managers.yml"
       - ".github/ISSUE_TEMPLATE/**"
@@ -22,14 +20,12 @@ on:
   pull_request:
     paths-ignore:   # (the same list)
       - "README.md"
-      - "CLA.md"
       - "CONTRIBUTING.md"
       - "SECURITY.md"
       - "docs/**"
       - ".gitignore"
       - ".github/FUNDING.yml"
       - ".github/workflows/updates.yml"
-      - ".github/workflows/cla.yml"
       - ".github/workflows/mac-retry.yml"
       - ".github/workflows/package-managers.yml"
       - ".github/ISSUE_TEMPLATE/**"
@@ -474,9 +470,10 @@ jobs:
   package:
     # (The Mac disk image joins the release when the macOS job made one; its failures don't hold Windows back.)
     if: >-
-      github.event_name != 'pull_request' && !cancelled() && needs.lint.result == 'success'
+      !cancelled() && needs.lint.result == 'success'
       && needs.linux.result == 'success' && needs.windows.result == 'success'
       && needs.windows-gui.result == 'success'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     needs: [lint, linux, windows, windows-gui, macos]
     runs-on: windows-latest
     timeout-minutes: 45
@@ -527,11 +524,11 @@ jobs:
       - name: Draw the app icon (.ico) and write the version details (file Properties, Task Manager)
         run: |
           New-Item -ItemType Directory -Force build | Out-Null
-          python packaging/make_icon.py build/Wick.ico
+          python packaging/make_icon.py build/Wick-translate.ico
           python packaging/make_version_file.py build/version.txt
-      - name: Build Wick.exe
+      - name: Build Wick-translate.exe
         run: >
-          pyinstaller --noconfirm --windowed --name Wick --icon build/Wick.ico --version-file build/version.txt
+          pyinstaller --noconfirm --windowed --name Wick-translate --icon build/Wick-translate.ico --version-file build/version.txt
           --collect-submodules wick --hidden-import wick_mft
           --collect-all pillow_heif --collect-all imagequant
           --collect-all mozjpeg_lossless_optimization --collect-all oxipng --collect-all py7zr
@@ -541,14 +538,14 @@ jobs:
         shell: pwsh
         run: |
           # (maturin installs it as a package, so it's wick_mft/wick_mft.pyd: the check missed it from 0.3.0's prep on.)
-          if (-not (Get-ChildItem dist/Wick/_internal -Recurse -Filter "wick_mft*.pyd")) { throw "wick_mft isn't in the app" }
+          if (-not (Get-ChildItem dist/Wick-translate/_internal -Recurse -Filter "wick_mft*.pyd")) { throw "wick_mft isn't in the app" }
       - name: Trim parts of Qt the app doesn't use
         shell: pwsh
         run: |
           # Software OpenGL fallback and Qt Quick/QML: a Widgets app never loads them. (Qt PDF stays: Convert
           # draws PDF pages with it.)
           # The smoke test below opens the real window, so a needed file removed here fails the build.
-          $root = "dist/Wick/_internal/PySide6"
+          $root = "dist/Wick-translate/_internal/PySide6"
           $gone = Get-ChildItem $root -Recurse -File | Where-Object {
             $_.Name -match '^(opengl32sw\.dll|Qt6Quick.*\.dll|Qt6Qml.*\.dll|Qt6VirtualKeyboard.*\.dll)$' }
           "{0} files, {1:N0} MB removed" -f $gone.Count, (($gone | Measure-Object Length -Sum).Sum / 1MB)
@@ -559,47 +556,47 @@ jobs:
           # The DLL (static runtime: nothing extra to install) with the Visual Studio on the runner.
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * `
             -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          New-Item -ItemType Directory -Force dist/Wick/shell | Out-Null
-          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && cl /nologo /O2 /MT /EHsc /std:c++17 /W4 /LD packaging\shell\WickShell.cpp /Fo:build\ /link /DEF:packaging\shell\WickShell.def shlwapi.lib ole32.lib uuid.lib advapi32.lib /OUT:dist\Wick\shell\WickShell.dll"
+          New-Item -ItemType Directory -Force dist/Wick-translate/shell | Out-Null
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && cl /nologo /O2 /MT /EHsc /std:c++17 /W4 /LD packaging\shell\WickShell.cpp /Fo:build\ /link /DEF:packaging\shell\WickShell.def shlwapi.lib ole32.lib uuid.lib advapi32.lib /OUT:dist\Wick-translate\shell\WickShell.dll"
           if ($LASTEXITCODE -ne 0) { throw "Building WickShell.dll failed" }
-          Remove-Item dist/Wick/shell/*.exp, dist/Wick/shell/*.lib -ErrorAction SilentlyContinue
+          Remove-Item dist/Wick-translate/shell/*.exp, dist/Wick-translate/shell/*.lib -ErrorAction SilentlyContinue
           # The package that gives it an identity (unsigned; the app registers it per user).
           python packaging/make_shell_package.py build/shell-package
           $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" |
             Sort-Object FullName -Descending | Select-Object -First 1
-          & $makeappx.FullName pack /d build\shell-package /p dist\Wick\shell\WickShell.msix /nv /o
+          & $makeappx.FullName pack /d build\shell-package /p dist\Wick-translate\shell\WickShell.msix /nv /o
           if ($LASTEXITCODE -ne 0) { throw "makeappx failed" }
-          Get-ChildItem dist/Wick/shell | Select-Object Name, Length
+          Get-ChildItem dist/Wick-translate/shell | Select-Object Name, Length
       - name: Report bundle size (what a cold start has to load)
         shell: pwsh
         run: |
-          $files = Get-ChildItem -Recurse -File dist/Wick
+          $files = Get-ChildItem -Recurse -File dist/Wick-translate
           "{0} files, {1:N0} MB" -f $files.Count, (($files | Measure-Object Length -Sum).Sum / 1MB)
           $files | Sort-Object Length -Descending | Select-Object -First 30 `
-            @{n='MB';e={[math]::Round($_.Length/1MB,1)}}, @{n='File';e={$_.FullName.Substring((Resolve-Path dist/Wick).Path.Length)}} `
+            @{n='MB';e={[math]::Round($_.Length/1MB,1)}}, @{n='File';e={$_.FullName.Substring((Resolve-Path dist/Wick-translate).Path.Length)}} `
             | Format-Table -AutoSize | Out-String -Width 220
       - name: Smoke-test the built app
         shell: pwsh
         run: |
-          Copy-Item -Recurse tools dist/Wick/tools
-          python packaging/smoke_test.py dist/Wick
+          Copy-Item -Recurse tools dist/Wick-translate/tools
+          python packaging/smoke_test.py dist/Wick-translate
       - name: Add docs and licenses, and zip
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE, THIRD-PARTY-NOTICES.md dist/Wick/
+          Copy-Item README.md, LICENSE, FORK-NOTICE.md, PRIVACY.md, THIRD-PARTY-NOTICES.md dist/Wick-translate/
           foreach ($f in "LICENSE-ffmpeg.txt", "LICENSE-libjxl.txt", "LICENSE-gifsicle.txt") {
-            if (-not (Test-Path "dist/Wick/tools/$f")) { throw "tools/$f is missing from the build" }
+            if (-not (Test-Path "dist/Wick-translate/tools/$f")) { throw "tools/$f is missing from the build" }
           }
-          Compress-Archive -Path dist/Wick -DestinationPath Wick-windows.zip
+          Compress-Archive -Path dist/Wick-translate -DestinationPath Wick-translate-windows.zip
       - name: Build the installer (Inno Setup)
         shell: pwsh
         run: |
           choco install innosetup --no-progress -y | Out-Null
           $version = python -c "import wick; print(wick.__version__)"
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$version" `
-            "/DSourceDir=..\dist\Wick" "/DIconFile=..\build\Wick.ico" packaging\installer.iss
+            "/DSourceDir=..\dist\Wick-translate" "/DIconFile=..\build\Wick-translate.ico" packaging\installer.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
-          Get-Item dist\Wick-setup.exe | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}
+          Get-Item dist\Wick-translate-setup.exe | Select-Object Name, @{n='MB';e={[math]::Round($_.Length/1MB,1)}}
       - name: "Claude Desktop extension (MCP): build, and test it against the installed app"
         shell: pwsh
         run: |
@@ -610,122 +607,122 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Building wick-mcp.exe failed" }
           # The installed app, found through its App Paths entry (as the extension does on people's PCs): proves the
           # windowed app serves MCP over the pipes it's handed.
-          $dir = Join-Path $env:RUNNER_TEMP "WickMcp"
-          Start-Process dist\Wick-setup.exe -Wait -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=$dir"
+          $dir = Join-Path $env:RUNNER_TEMP "WickTranslateMcp"
+          Start-Process dist\Wick-translate-setup.exe -Wait -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=$dir"
           python packaging\mcp\check_extension.py "$env:RUNNER_TEMP\mcp-check\installed" -- build\mcp\wick-mcp.exe
           if ($LASTEXITCODE -ne 0) { throw "The extension didn't work with the installed app" }
           Start-Process "$dir\unins000.exe" -Wait -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
-          for ($i = 0; $i -lt 60 -and (Test-Path "$dir\Wick.exe"); $i++) { Start-Sleep 1 }
-          # The portable zip: "Wick.exe location" set in the extension's settings.
-          $env:WICK_EXE = (Resolve-Path dist\Wick\Wick.exe).Path
+          for ($i = 0; $i -lt 60 -and (Test-Path "$dir\Wick-translate.exe"); $i++) { Start-Sleep 1 }
+          # The portable zip: "Wick-translate.exe location" set in the extension's settings.
+          $env:WICK_EXE = (Resolve-Path dist\Wick-translate\Wick-translate.exe).Path
           python packaging\mcp\check_extension.py "$env:RUNNER_TEMP\mcp-check\portable" -- build\mcp\wick-mcp.exe
           if ($LASTEXITCODE -ne 0) { throw "The extension didn't work with the portable app" }
           Remove-Item Env:WICK_EXE
-          python packaging\make_mcpb.py build\mcp\wick-mcp.exe dist\Wick.mcpb
+          python packaging\make_mcpb.py build\mcp\wick-mcp.exe dist\Wick-translate.mcpb
           # (The manifest's own test runs with the other tests; here: the bundle holds what it should.)
-          python -c "import json, zipfile; z = zipfile.ZipFile('dist/Wick.mcpb'); m = json.loads(z.read('manifest.json')); assert set(z.namelist()) >= {'manifest.json', 'server/wick-mcp.exe', 'icon.png'}, z.namelist(); assert len(m['tools']) == 6 and m['server']['entry_point'] == 'server/wick-mcp.exe', m; print('Wick.mcpb', m['version'], len(m['tools']), 'tools')"
-          if ($LASTEXITCODE -ne 0) { throw "Wick.mcpb is incomplete" }
+          python -c "import json, zipfile; z = zipfile.ZipFile('dist/Wick-translate.mcpb'); m = json.loads(z.read('manifest.json')); assert set(z.namelist()) >= {'manifest.json', 'server/wick-mcp.exe', 'icon.png'}, z.namelist(); assert len(m['tools']) == 6 and m['server']['entry_point'] == 'server/wick-mcp.exe', m; print('Wick-translate.mcpb', m['version'], len(m['tools']), 'tools')"
+          if ($LASTEXITCODE -ne 0) { throw "Wick-translate.mcpb is incomplete" }
       - name: Install, check, and uninstall (silently, for this user)
         shell: pwsh
         run: |
-          $dir = Join-Path $env:RUNNER_TEMP "WickInstalled"
-          $menu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Wick.lnk"
+          $dir = Join-Path $env:RUNNER_TEMP "WickTranslateInstalled"
+          $menu = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Wick-translate.lnk"
           $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
           function Uninstall {
             Start-Process "$dir\unins000.exe" -Wait -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
-            for ($i = 0; $i -lt 60 -and (Test-Path "$dir\Wick.exe"); $i++) { Start-Sleep 1 }  # (it finishes in a copy)
-            if (Test-Path "$dir\Wick.exe") { throw "Uninstall left Wick.exe behind" }
+            for ($i = 0; $i -lt 60 -and (Test-Path "$dir\Wick-translate.exe"); $i++) { Start-Sleep 1 }  # (it finishes in a copy)
+            if (Test-Path "$dir\Wick-translate.exe") { throw "Uninstall left Wick-translate.exe behind" }
           }
           # 1. Every option ticked: each one takes effect, and uninstalling takes each one away again.
-          Start-Process dist\Wick-setup.exe -Wait -ArgumentList `
+          Start-Process dist\Wick-translate-setup.exe -Wait -ArgumentList `
             "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=$dir", `
             "/TASKS=startmenu,contextmenu,autostart", "/UPDATES=monthly"
-          if (-not (Test-Path "$dir\Wick.exe")) { throw "Wick.exe wasn't installed" }
+          if (-not (Test-Path "$dir\Wick-translate.exe")) { throw "Wick-translate.exe wasn't installed" }
           if (-not (Test-Path $menu)) { throw "No Start menu entry" }
           $uninst = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" |
-            Where-Object DisplayName -eq "Wick"
+            Where-Object DisplayName -eq "Wick-translate"
           if (-not $uninst) { throw "Not listed in Apps & features" }
           python -c "from wick.gui import integration; assert integration.context_menu_installed(), 'no context menu'"
           # Win+R "wick", the Modify item in Installed apps, Default apps / Open with.
-          if (-not (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Wick.exe")) { throw "No App Paths entry" }
+          if (-not (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe")) { throw "No App Paths entry" }
           if ($uninst.NoModify -ne 0 -or -not $uninst.ModifyPath) { throw "No Modify entry in Installed apps" }
-          if ((Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name Wick -ErrorAction SilentlyContinue).Wick -ne "Software\Lanntern\Wick\Capabilities") { throw "Not in Default apps" }
-          if (-not (Get-ItemProperty "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name Wick.Picture -ErrorAction SilentlyContinue)) { throw "Not in Open with for .jpg" }
-          for ($i = 0; $i -lt 30 -and -not (Get-AppxPackage -Name Lanntern.Wick.ContextMenu); $i++) { Start-Sleep 1 }
-          "Windows 11 menu package registered: " + [bool](Get-AppxPackage -Name Lanntern.Wick.ContextMenu)
-          if (-not (Get-ItemProperty $run -Name Wick -ErrorAction SilentlyContinue)) { throw "Not started at sign-in" }
-          python -c "from PySide6.QtCore import QSettings; assert QSettings('Wick', 'Wick').value('updates/frequency') == 'monthly', 'update check frequency not saved'"
+          if ((Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name "Wick-translate" -ErrorAction SilentlyContinue).'Wick-translate' -ne "Software\WickTranslate\Capabilities") { throw "Not in Default apps" }
+          if (-not (Get-ItemProperty "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name WickTranslate.Picture -ErrorAction SilentlyContinue)) { throw "Not in Open with for .jpg" }
+          for ($i = 0; $i -lt 30 -and -not (Get-AppxPackage -Name WickTranslate.ContextMenu); $i++) { Start-Sleep 1 }
+          "Windows 11 menu package registered: " + [bool](Get-AppxPackage -Name WickTranslate.ContextMenu)
+          if (-not (Get-ItemProperty $run -Name "Wick-translate" -ErrorAction SilentlyContinue)) { throw "Not started at sign-in" }
+          python -c "from PySide6.QtCore import QSettings; assert QSettings('Wick-translate', 'Wick-translate').value('updates/frequency') == 'monthly', 'update check frequency not saved'"
           Uninstall
           if (Test-Path $menu) { throw "Uninstall left the Start menu entry" }
           python -c "from wick.gui import integration; assert not integration.context_menu_installed(), 'context menu left behind'"
-          if (Get-ItemProperty $run -Name Wick -ErrorAction SilentlyContinue) { throw "Start at sign-in left behind" }
-          if (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Wick.exe") { throw "App Paths entry left behind" }
-          if (Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name Wick -ErrorAction SilentlyContinue) { throw "Default apps entry left behind" }
+          if (Get-ItemProperty $run -Name "Wick-translate" -ErrorAction SilentlyContinue) { throw "Start at sign-in left behind" }
+          if (Test-Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe") { throw "App Paths entry left behind" }
+          if (Get-ItemProperty "HKCU:\Software\RegisteredApplications" -Name "Wick-translate" -ErrorAction SilentlyContinue) { throw "Default apps entry left behind" }
           # (Windows 11's main menu: the package is registered in the background; reported, not required, since the
           # runner is Windows Server, whose Explorer may not take unsigned sparse packages.)
-          "Windows 11 menu package after uninstall: " + [bool](Get-AppxPackage -Name Lanntern.Wick.ContextMenu)
+          "Windows 11 menu package after uninstall: " + [bool](Get-AppxPackage -Name WickTranslate.ContextMenu)
           # 2. The defaults: a Start menu shortcut, and nothing else optional.
-          Start-Process dist\Wick-setup.exe -Wait -ArgumentList `
+          Start-Process dist\Wick-translate-setup.exe -Wait -ArgumentList `
             "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=$dir"
-          if (-not (Test-Path "$dir\Wick.exe")) { throw "Wick.exe wasn't installed (defaults)" }
+          if (-not (Test-Path "$dir\Wick-translate.exe")) { throw "Wick-translate.exe wasn't installed (defaults)" }
           if (-not (Test-Path $menu)) { throw "No Start menu entry by default" }
           python -c "from wick.gui import integration; assert not integration.context_menu_installed(), 'context menu without asking'"
-          if (Get-ItemProperty $run -Name Wick -ErrorAction SilentlyContinue) { throw "Starts at sign-in without asking" }
+          if (Get-ItemProperty $run -Name "Wick-translate" -ErrorAction SilentlyContinue) { throw "Starts at sign-in without asking" }
           Uninstall
           if (Test-Path $menu) { throw "Uninstall left the default Start menu entry" }
           # 3. For everyone (the recommended mode; the runner is an administrator): into a protected folder.
-          $all = Join-Path $env:ProgramFiles "WickCI"
-          Start-Process dist\Wick-setup.exe -Wait -ArgumentList `
+          $all = Join-Path $env:ProgramFiles "WickTranslateCI"
+          Start-Process dist\Wick-translate-setup.exe -Wait -ArgumentList `
             "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/ALLUSERS", "/DIR=`"$all`""   # (quoted: it has a space)
-          if (-not (Test-Path "$all\Wick.exe")) { throw "Wick.exe wasn't installed for everyone" }
+          if (-not (Test-Path "$all\Wick-translate.exe")) { throw "Wick-translate.exe wasn't installed for everyone" }
           $machine = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" |
-            Where-Object DisplayName -eq "Wick"
+            Where-Object DisplayName -eq "Wick-translate"
           if (-not $machine) { throw "Not listed in Apps & features (for everyone)" }
           Start-Process "$all\unins000.exe" -Wait -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
-          for ($i = 0; $i -lt 60 -and (Test-Path "$all\Wick.exe"); $i++) { Start-Sleep 1 }
-          if (Test-Path "$all\Wick.exe") { throw "Uninstall (for everyone) left Wick.exe behind" }
+          for ($i = 0; $i -lt 60 -and (Test-Path "$all\Wick-translate.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$all\Wick-translate.exe") { throw "Uninstall (for everyone) left Wick-translate.exe behind" }
           # Other users' leftovers: Active Setup runs the clean-up once per user at their next sign-in. Simulate one
           # user's leftovers here and run the registered command as Windows would.
-          $setup = Get-ItemProperty "HKLM:\Software\Microsoft\Active Setup\Installed Components\{221A5C66-2C65-4E55-B016-44533EACAE8C}"
+          $setup = Get-ItemProperty "HKLM:\Software\Microsoft\Active Setup\Installed Components\{4A4C89F5-14B4-4C36-BF66-A5AE1B817A33}"
           if (-not $setup.StubPath) { throw "No clean-up registered for other users" }
-          New-Item -Force "HKCU:\Software\Classes\Wick.Picture\shell\open\command" | Out-Null
+          New-Item -Force "HKCU:\Software\Classes\WickTranslate.Picture\shell\open\command" | Out-Null
           New-Item -Force "HKCU:\Software\Classes\.jpg\OpenWithProgids" | Out-Null
-          New-ItemProperty -Force "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name Wick.Picture -Value "" | Out-Null
-          New-ItemProperty -Force $run -Name Wick -Value "x" | Out-Null
+          New-ItemProperty -Force "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name WickTranslate.Picture -Value "" | Out-Null
+          New-ItemProperty -Force $run -Name "Wick-translate" -Value "x" | Out-Null
           $exe, $rest = $setup.StubPath -split ' ', 2              # (Windows starts it the same way: program + arguments)
           Start-Process -Wait -WindowStyle Hidden -FilePath $exe -ArgumentList $rest
-          if (Test-Path "HKCU:\Software\Classes\Wick.Picture") { throw "Clean-up left the ProgID" }
-          if (Get-ItemProperty "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name Wick.Picture -ErrorAction SilentlyContinue) { throw "Clean-up left Open with" }
-          if (Get-ItemProperty $run -Name Wick -ErrorAction SilentlyContinue) { throw "Clean-up left start at sign-in" }
+          if (Test-Path "HKCU:\Software\Classes\WickTranslate.Picture") { throw "Clean-up left the ProgID" }
+          if (Get-ItemProperty "HKCU:\Software\Classes\.jpg\OpenWithProgids" -Name WickTranslate.Picture -ErrorAction SilentlyContinue) { throw "Clean-up left Open with" }
+          if (Get-ItemProperty $run -Name "Wick-translate" -ErrorAction SilentlyContinue) { throw "Clean-up left start at sign-in" }
           "Other users' clean-up: version $($setup.Version), works."
           "Installed, checked and uninstalled cleanly (all options, the defaults, and for everyone)."
       - uses: actions/upload-artifact@v7
         with:
-          name: Wick-windows
-          path: dist/Wick
+          name: Wick-translate-windows
+          path: dist/Wick-translate
           retention-days: 30
       - uses: actions/upload-artifact@v7
         with:
-          name: Wick-setup
-          path: dist/Wick-setup.exe
+          name: Wick-translate-setup
+          path: dist/Wick-translate-setup.exe
           retention-days: 30
       - uses: actions/upload-artifact@v7
         with:
-          name: Wick-mcpb
-          path: dist/Wick.mcpb
+          name: Wick-translate-mcpb
+          path: dist/Wick-translate.mcpb
           retention-days: 30
       - name: The Mac disk image (when the macOS job made one)
         if: startsWith(github.ref, 'refs/tags/v')
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: Wick-macos-arm64
+          name: Wick-translate-macos-arm64
       - name: Checksums for the release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
-          Copy-Item dist/Wick-setup.exe, dist/Wick.mcpb .
-          $files = @("Wick-setup.exe", "Wick-windows.zip", "Wick.mcpb") + @(Get-ChildItem Wick-macos-arm64.dmg -ErrorAction SilentlyContinue | ForEach-Object Name)
+          Copy-Item dist/Wick-translate-setup.exe, dist/Wick-translate.mcpb .
+          $files = @("Wick-translate-setup.exe", "Wick-translate-windows.zip", "Wick-translate.mcpb") + @(Get-ChildItem Wick-translate-macos-arm64.dmg -ErrorAction SilentlyContinue | ForEach-Object Name)
           Get-FileHash $files -Algorithm SHA256 |
             ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) } |
             Set-Content -Encoding ascii SHA256SUMS.txt
@@ -735,9 +732,9 @@ jobs:
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
-            Wick-setup.exe
-            Wick-windows.zip
-            Wick.mcpb
+            Wick-translate-setup.exe
+            Wick-translate-windows.zip
+            Wick-translate.mcpb
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/v')
         # (Pinned to a commit: a third-party action with write access. Dependabot proposes updates.)
@@ -745,13 +742,13 @@ jobs:
         with:
           # A draft: checked, given its notes and published by hand (nobody sees it until then).
           draft: true
-          name: Wick ${{ github.ref_name }}
+          name: Wick-translate ${{ github.ref_name }}
           # Notes from docs/releases/<tag>.md when there is one (else written on the draft by hand).
           body_path: ${{ hashFiles(format('docs/releases/{0}.md', github.ref_name)) != '' && format('docs/releases/{0}.md', github.ref_name) || '' }}
           files: |
-            Wick-windows.zip
-            Wick-setup.exe
-            Wick.mcpb
-            Wick-macos-arm64.dmg
+            Wick-translate-windows.zip
+            Wick-translate-setup.exe
+            Wick-translate.mcpb
+            Wick-translate-macos-arm64.dmg
             SHA256SUMS.txt
 

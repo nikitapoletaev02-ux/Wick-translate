@@ -659,11 +659,11 @@ class Server:
                 self.client_caps = params.get("capabilities") or {}
                 self.reply(rid, {"protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                                  "capabilities": {"tools": {"listChanged": False}},
-                                 "serverInfo": {"name": "wick", "title": APP_NAME, "version": __version__},
+                                 "serverInfo": {"name": "wick-translate", "title": APP_NAME, "version": __version__},
                                  "instructions": (
-                                     "Wick shrinks photos, videos, music and documents on this computer. Plan first "
+                                     "Wick-translate shrinks photos, videos, music and documents on this computer. Plan first "
                                      "(plan_compression, which changes nothing), tell the user what it found, and only "
-                                     "compress or undo when they ask; they confirm every change in Wick.")})
+                                     "compress or undo when they ask; they confirm every change in Wick-translate.")})
             elif method == "ping":
                 self.reply(rid, {})
             elif method == "tools/list":

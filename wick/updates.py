@@ -1,4 +1,4 @@
-"""Is a newer Wick available? (Its bundled decoders get security fixes; a new build carries them.)
+"""Is a newer Wick-translate release available? (Its bundled decoders get security fixes; a new build carries them.)
 
 One anonymous HTTPS request to GitHub's list of releases: no account, no identifier, nothing about the
 user or their files. GitHub sees the IP address, like any website. Nothing is downloaded or installed:
@@ -9,14 +9,12 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from dataclasses import dataclass
-from pathlib import Path
 
 from . import __version__
 from .tools import https_url
 
-REPO = "Lanntern/Wick"
+REPO = "nikitapoletaev02-ux/Wick-translate"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 PAGE = f"https://github.com/{REPO}/releases/latest"
 EVERY_DAYS = 7      # (the default: weekly)
@@ -24,49 +22,25 @@ EVERY_DAYS = 7      # (the default: weekly)
 # How often to check: the choice in Settings and in the installer ("updates/frequency"). Days between checks;
 # 0 = every time the app opens, None = never.
 FREQUENCIES: dict[str, tuple[str, int | None]] = {
-    "launch": ("Whenever I open Wick", 0),
+    "launch": ("Whenever I open Wick-translate", 0),
     "weekly": ("Weekly (recommended)", 7),
     "monthly": ("Monthly", 30),
     "never": ("Never", None),
 }
 DEFAULT_FREQUENCY = "weekly"
-HELP = ("Wick's bundled decoders regularly get security fixes, so it checks GitHub for a newer version, weekly by "
+HELP = ("Wick-translate's bundled decoders regularly get security fixes, so it checks GitHub for a newer version, weekly by "
         "default. Only the version number is fetched, and nothing about you or your files is sent, though GitHub "
         "sees your IP address like any website. Nothing is downloaded or installed automatically.")
 
 
-# Installed by a package manager: it updates Wick, so the app says the command instead of offering the download.
-PACKAGE_MANAGERS: dict[str, tuple[str, str]] = {      # source -> (name, update command)
-    "scoop": ("Scoop", "scoop update wick"),
-    "winget": ("winget", "winget upgrade Lanntern.Wick"),
-    "homebrew": ("Homebrew", "brew upgrade --cask wick"),
-}
+# This fork has no independent Scoop, WinGet or Homebrew package feeds yet. In particular, never
+# detect an upstream Wick install and tell the user to update it as though it were Wick-translate.
+PACKAGE_MANAGERS: dict[str, tuple[str, str]] = {}
 
 
 def install_source(exe: str | None = None) -> str:
-    """"scoop", "winget", "homebrew" or "" (the installer, zip or disk image from the download page, or running from
-    source)."""
-
-    if exe is None:
-        if not getattr(sys, "frozen", False):
-            return ""
-        exe = sys.executable
-    folder = Path(exe).parent
-    try:
-        # Scoop: <scoop>/apps/wick/<version or "current">/Wick.exe, with <scoop>/shims beside apps.
-        apps = folder.parent.parent
-        if folder.parent.name.lower() == "wick" and apps.name.lower() == "apps" and (apps.parent / "shims").is_dir():
-            return "scoop"
-        # winget: its manifest passes /SOURCE=winget to the installer, which leaves this note.
-        note = folder / "installed-by.txt"
-        if note.is_file() and note.read_text(encoding="utf-8", errors="replace").strip().lower() == "winget":
-            return "winget"
-        # Homebrew (macOS): the cask's record of the installed version, in Homebrew's Caskroom.
-        if sys.platform == "darwin" and any((Path(prefix) / "Caskroom" / "wick").is_dir()
-                                            for prefix in ("/opt/homebrew", "/usr/local")):
-            return "homebrew"
-    except OSError:
-        pass
+    """No package-manager channel is published for this fork; use its own release page instead."""
+    del exe  # Keep the legacy call signature; do not identify upstream package-manager installs as this fork.
     return ""
 
 
@@ -101,7 +75,7 @@ def latest(timeout: float = 15) -> Release:
     from . import https
 
     req = urllib.request.Request(https_url(API), headers={"Accept": "application/vnd.github+json",  # noqa: S310 - https only (https_url)
-                                               "User-Agent": f"Wick/{__version__}"})
+                                               "User-Agent": f"Wick-translate/{__version__}"})
     try:
         with https.open_url(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8", "replace"))

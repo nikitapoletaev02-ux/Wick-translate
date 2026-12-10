@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QWidgetItem,
 )
 
+from ..i18n import tr
 from .style import Size, Space, Type, icon, tokens, ui_font
 
 QWIDGETSIZE_MAX = (1 << 24) - 1      # (Qt's "no maximum")
@@ -36,6 +37,17 @@ def _might_be_rich(value: str) -> bool:
     from PySide6 import QtGui
 
     return bool(QtGui.Qt.mightBeRichText(value))
+
+
+class TranslatedLabel(QLabel):
+    """A regular one-line label whose changing text follows the active language."""
+
+    def __init__(self, content: str = "", parent=None):
+        super().__init__("", parent)
+        self.setText(content)
+
+    def setText(self, value: str) -> None:
+        super().setText(tr(value))
 
 
 class WrapLabel(QLabel):
@@ -113,7 +125,7 @@ class WrapLabel(QLabel):
         self._keep_lines()
 
     def setText(self, value: str) -> None:
-        super().setText(value)
+        super().setText(tr(value))
         self._keep_lines()
 
 
@@ -125,7 +137,8 @@ def text(
     wrap: bool = False,
     name: str | None = None,
 ) -> QLabel:
-    lab = WrapLabel(content) if wrap else QLabel(content)
+    content = tr(content)
+    lab = WrapLabel(content) if wrap else TranslatedLabel(content)
     lab.setFont(ui_font(role, QFont.Weight.DemiBold if bold else QFont.Weight.Normal))
     if secondary:
         lab.setObjectName("secondary")
@@ -227,6 +240,8 @@ def keys(text: str) -> str:
 def button(
     label: str, kind: str = "", icon_name: str | None = None, tip: str = "", shortcut_hint: str = ""
 ) -> QPushButton:
+    label = tr(label)
+    tip = tr(tip)
     b = QPushButton(label)
     if kind:
         b.setObjectName(kind)
@@ -422,7 +437,7 @@ class _StatusLine(QLabel):
     """The line under a page title: only there when it has something to say (e.g. "media · 4 files")."""
 
     def setText(self, value: str) -> None:
-        super().setText(value)
+        super().setText(tr(value))
         self.setVisible(bool(value))
 
 
@@ -461,7 +476,7 @@ class Page(QWidget):
         if edge_to_edge:
             head.setContentsMargins(Space.XXL, 0, Space.XXL, 0)
         self.title = text(title, Type.TITLE1, bold=True, name="pageTitle")
-        self.title.setAccessibleName(title)
+        self.title.setAccessibleName(tr(title))
         # (as tall as a header button: a page with none, like Settings, has its title in the same place)
         self.title.setMinimumHeight(Size.CONTROL)
         head.addWidget(self.title, 1, Qt.AlignmentFlag.AlignVCenter)
@@ -476,7 +491,7 @@ class Page(QWidget):
         self.subtitle.setWordWrap(True)
         if edge_to_edge:
             self.subtitle.setContentsMargins(Space.XXL, 0, Space.XXL, 0)
-        self.subtitle.setText(subtitle)
+        self.subtitle.setText(tr(subtitle))
         outer.addWidget(self.subtitle)
         self.body = QVBoxLayout()
         self.body.setSpacing(Space.L)
@@ -606,14 +621,14 @@ class Section(QWidget):
         lay.setSpacing(Space.XS)
         self.toggle = QToolButton()
         self.toggle.setObjectName("sectionToggle")
-        self.toggle.setText(title)
+        self.toggle.setText(tr(title))
         self.toggle.setFont(ui_font(Type.HEADLINE, QFont.Weight.DemiBold))
         self.toggle.setCheckable(True)
         self.toggle.setChecked(expanded)
         self.toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.toggle.setIconSize(QSize(Size.ICON_S - 4, Size.ICON_S - 4))
         self.toggle.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.toggle.setAccessibleName(f"{title} section")
+        self.toggle.setAccessibleName(f"{tr(title)} section")
         self.toggle.toggled.connect(self._set)
         self.content = content
         self.clip = _Clip(content)
@@ -669,7 +684,7 @@ class StatTile(QFrame):
         for w in (self.label, self.value, self.detail):
             lay.addWidget(w)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setAccessibleName(label)
+        self.setAccessibleName(tr(label))
 
     def set(self, value: str, detail: str = "") -> None:
         self.value.setText(value)

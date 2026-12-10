@@ -1,4 +1,4 @@
-"""Write the Windows version resource for Wick.exe (PyInstaller --version-file): the name, company,
+"""Write the Windows version resource for Wick-translate.exe (PyInstaller --version-file): the name, company,
 description, version and copyright that File Properties → Details, Task Manager and uninstallers show.
 Usage: python packaging/make_version_file.py OUT.txt"""
 
@@ -18,11 +18,12 @@ def version_tuple(version: str) -> tuple[int, int, int, int]:
 def text(version: str = __version__) -> str:
     v = version_tuple(version)
     strings = {
-        "CompanyName": "Lanntern",
+        "CompanyName": "Wick-translate contributors",
         "FileDescription": APP_NAME,            # Task Manager's name for the process
         "FileVersion": version,
         "InternalName": APP_NAME,
-        "LegalCopyright": "Copyright (C) 2026 Lanntern. GNU GPL version 3.",
+        "LegalCopyright": ("Original Wick copyright (C) Lanntern and contributors; "
+                           "Wick-translate changes copyright (C) 2026 Wick-translate contributors. GPL-3.0-only."),
         "OriginalFilename": f"{APP_NAME}.exe",
         "ProductName": APP_NAME,
         "ProductVersion": version,

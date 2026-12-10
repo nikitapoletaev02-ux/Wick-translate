@@ -2,7 +2,7 @@
 Disturb, and can have buttons ("Show in History").
 
 No new dependency: the app registers itself once under HKCU (an AppUserModelId entry with its name and icon,
-which also works for the portable zip) and a ``wick:`` link that the buttons open (handled by
+which also works for the portable zip) and a ``wick-translate:`` link that the buttons open (handled by
 app.open_target). Each toast goes straight to Windows' notification API (WinRT, through ctypes: see winrt.py).
 Off in Settings, off Windows, or if anything fails, the caller falls back to the tray balloon.
 """
@@ -18,7 +18,7 @@ from .. import APP_NAME
 from ..log import log
 from .jumplist import APP_ID
 
-SCHEME = "wick"            # wick:open/history  ->  --open=history
+SCHEME = "wick-translate"  # wick-translate:open/history  ->  --open=history
 IS_WINDOWS = sys.platform == "win32"
 _registered = False
 
@@ -29,7 +29,7 @@ def link(target: str) -> str:
 
 
 def target_from_link(url: str) -> str:
-    """``wick:open/history`` -> ``history`` ("" for anything else)."""
+    """``wick-translate:open/history`` -> ``history`` ("" for anything else)."""
 
     prefix = f"{SCHEME}:open/"
     url = url.strip().strip('"')
@@ -49,7 +49,7 @@ def toast_xml(title: str, message: str, actions=(), launch: str = "") -> str:
 
 
 def register() -> bool:
-    """Make Windows show this app's toasts with its name and icon, and send wick: links to it (per user,
+    """Make Windows show this app's toasts with its name and icon, and send wick-translate: links to it (per user,
     idempotent; links only for the installed/portable .exe, not when run from source)."""
     global _registered
     if _registered or not IS_WINDOWS:

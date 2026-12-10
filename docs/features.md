@@ -1,6 +1,6 @@
-# Wick features
+# Wick-translate features
 
-The full list of what Wick can do, and how. For an overview, see the [README](../README.md).
+The full list of what Wick-translate can do, and how. For an overview, see the [README](../README.md).
 
 - [Photos and pictures](#photos-and-pictures)
 - [Videos](#videos)
@@ -117,8 +117,8 @@ Options:
 - **Limits:** maximum resolution (never upscales), maximum frame rate, and an audio bitrate. The audio bitrate is
   for stereo: mono gets 60% of it, 5.1 twice and 7.1 about 2.7 times (at most 512 kbps). Tracks already at or
   under it are copied as they are, since re-encoding would make them bigger.
-- **Made by Wick:** every video and audio file Wick makes carries a short tag with the version and settings used
-  (for example "0.2.0; libsvtav1 30; preset 4; audio 128k; fonts cut"), and JPEGs and PNGs a "Wick 0.2.0"
+- **Made by Wick-translate:** every video and audio file Wick-translate makes carries a short tag with the version and settings used
+  (for example "0.2.0; libsvtav1 30; preset 4; audio 128k; fonts cut"), and JPEGs and PNGs a "Wick-translate 0.3.0"
   comment, so they aren't compressed again, even after being moved or copied.
 - **Format details:** AV1 is 10-bit. HEVC stays 8-bit unless the source is 10-bit, and is tagged so Windows and
   Apple players open it. MP4 and MOV stay MP4; MKV keeps every track, subtitle and attachment. HDR10 and HLG
@@ -190,7 +190,7 @@ files and PDFs over 300 pages keep their fonts. Fonts whose licence doesn't allo
 | Keep compatible | Same file types, visually identical |
 
 Save your own from the options panel. Presets work on the Compress page, per watched folder, from the
-**Compress with Wick** menu in File Explorer, and with `--preset` on the command line.
+**Compress with Wick-translate** menu in File Explorer, and with `--preset` on the command line.
 
 **Smart quality** tries several settings per file and keeps the smallest result that still measures as
 visually identical, high or good. Pictures are measured with SSIMULACRA2 and videos with VMAF. It's slower,
@@ -198,7 +198,7 @@ because each file is encoded several times. The chosen setting and score are sho
 
 ### Speed or size
 
-The first time Wick starts, it asks whether a few percent smaller is worth taking about twice as long, and
+The first time Wick-translate starts, it asks whether a few percent smaller is worth taking about twice as long, and
 suggests an answer for the computer: Smallest files with 12 or more processor threads and 16 GB of memory,
 Faster with 4 threads or fewer. The answer sets two options, both changeable later:
 
@@ -226,7 +226,7 @@ VBR with pre-analysis and adaptive quantization, matched to the size its constan
 - Time left for the whole job, from how fast this job has gone, and the space saved so far.
 - A recently compressed photo, before and after, every few seconds.
 - Failed files come with what usually fixes them: close the app that has the file open, free up space, allow
-  Wick in Controlled folder access, or install the missing encoder.
+  Wick-translate in Controlled folder access, or install the missing encoder.
 - Notifications have Undo and Show Files buttons.
 - **Compress right away** (Settings › Integration): files sent from File Explorer's menu are compressed without
   opening the window.
@@ -238,7 +238,7 @@ VBR with pre-analysis and adaptive quantization, matched to the size its constan
   you don't spend time on it. Its storage overview explains *Everything else* too: the hibernation file, page
   file, restore points and WSL or Docker disks on Windows, and the system journal, package caches, Flatpak
   runtimes and old Snap versions on Linux, each with what can safely be done about it.
-- **When a drive is almost full** (under 10% free, or 20 GB on large drives), Wick lets you know, at most once a
+- **When a drive is almost full** (under 10% free, or 20 GB on large drives), Wick-translate lets you know, at most once a
   day. Optionally it also clears the app caches Clean Up marks as safe. Those are deleted for good, since moving
   them to the Recycle Bin on the same drive wouldn't free anything.
 - **Convert** changes formats regardless of size. Pictures: PNG, JPEG, WebP, AVIF, JPEG XL, HEIC, TIFF, BMP or GIF.
@@ -283,7 +283,7 @@ contents and paths, and Windows expands them as they're read, so programs and ga
 
 The algorithm and the file types to skip (already-compressed media and archives by default) can be set for
 everything or for one folder, and later runs keep them. Folders with signs of DirectStorage aren't preselected,
-and folders of running programs are skipped. Wick can't predict frame rates or loading times; to check a game, time the
+and folders of running programs are skipped. Wick-translate can't predict frame rates or loading times; to check a game, time the
 same loading screen before and after. Undo in History decompresses a folder, including ones compressed by other
 tools.
 
@@ -291,7 +291,7 @@ Savings for Steam games can come from [CompactGUI](https://github.com/IridiumIO/
 once you download them (matched on your PC; nothing is uploaded). Other folders can be sampled: a few small
 parts are compressed as temporary copies and deleted. Without either, the estimate is marked as rough.
 
-While Wick runs (in the tray, if you turn that on), folders it compressed are compressed again after a game
+While Wick-translate runs (in the tray, if you turn that on), folders it compressed are compressed again after a game
 updates, once changes have settled and the PC has been idle for five minutes (and not on battery, with
 Settings › Pause on battery power).
 
@@ -311,7 +311,7 @@ Before an original is replaced:
 | FLAC | Decoded and compared sample for sample |
 | Videos | Codec, length, resolution and audio tracks checked; start and end test-decoded |
 
-Wick skips:
+Wick-translate skips:
 
 - files in program and game folders (`Program Files`, `AppData`, `steamapps`, any folder with `.dll` files);
 - drives without a Recycle Bin (USB sticks, network drives), unless you allow permanent deletion;
@@ -324,23 +324,23 @@ Size estimates learn from your actual results.
 ## Command line
 
 ```bash
-wick scan "D:\Photos"                                   # what would happen (changes nothing)
-wick run "D:\Photos" --video hevc                       # compress (asks first; -y to skip)
-wick run "D:\Photos" --images keep --jpeg lossy --quality 85 --resize-long-edge 2560 --metadata strip_gps
-wick run a.png b.gif --images webp --output folder --output-dir "D:\Small"
-wick run "D:\Videos" --preset "For sharing" --output suffix
-wick run "D:\Photos" --images jxl --jpeg lossy --smart high
-wick run "D:\Videos" --max-height 1080 --max-fps 30 --audio-bitrate 128
-wick run "D:\Music" --audio-lossless flac --cd-quality
-wick run "D:\Music" --audio-lossy reencode --audio-format opus
-wick presets                          # list presets
-wick history -v                       # past runs
-wick undo 20261104-123011-023         # restore a run's originals
-wick tools                            # available encoders and GPUs
-wick speedtest                        # time compression on generated samples
+wick-translate scan "D:\Photos"                                   # what would happen (changes nothing)
+wick-translate run "D:\Photos" --video hevc                       # compress (asks first; -y to skip)
+wick-translate run "D:\Photos" --images keep --jpeg lossy --quality 85 --resize-long-edge 2560 --metadata strip_gps
+wick-translate run a.png b.gif --images webp --output folder --output-dir "D:\Small"
+wick-translate run "D:\Videos" --preset "For sharing" --output suffix
+wick-translate run "D:\Photos" --images jxl --jpeg lossy --smart high
+wick-translate run "D:\Videos" --max-height 1080 --max-fps 30 --audio-bitrate 128
+wick-translate run "D:\Music" --audio-lossless flac --cd-quality
+wick-translate run "D:\Music" --audio-lossy reencode --audio-format opus
+wick-translate presets                          # list presets
+wick-translate history -v                       # past runs
+wick-translate undo 20261104-123011-023         # restore a run's originals
+wick-translate tools                            # available encoders and GPUs
+wick-translate speedtest                        # time compression on generated samples
 ```
 
-`wick run --help` lists every option.
+`wick-translate run --help` lists every option.
 
 ## Keyboard
 
@@ -358,9 +358,9 @@ wick speedtest                        # time compression on generated samples
 
 ## Updates and verifying a release
 
-Wick checks GitHub for a new version weekly by default. Change this (on every launch, weekly, monthly or never)
+Wick-translate checks GitHub for a new version weekly by default. Change this (on every launch, weekly, monthly or never)
 in Settings → About. The bundled decoders (FFmpeg, libjxl, Pillow, libheif, qpdf) are pinned, checksum-verified
-versions, checked weekly for new releases and security advisories. Settings → About → About Wick lists each
+versions, checked weekly for new releases and security advisories. Settings → About → About Wick-translate lists each
 component's version.
 
 ### Verifying a release
@@ -368,11 +368,11 @@ component's version.
 Each release lists SHA-256 checksums in `SHA256SUMS.txt`. Compare with:
 
 ```powershell
-Get-FileHash Wick-setup.exe
+Get-FileHash Wick-translate-setup.exe
 ```
 
 Releases also carry GitHub build provenance. This confirms a file was built by this repository's workflow:
 
 ```bash
-gh attestation verify Wick-setup.exe -R Lanntern/Wick
+gh attestation verify Wick-translate-setup.exe -R nikitapoletaev02-ux/Wick-translate
 ```

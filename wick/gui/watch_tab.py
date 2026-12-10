@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
     QListWidgetItem,
 )
 
-from .. import presets
+from .. import i18n, presets
 from ..engine import DONE, FAILED, run_job
 from ..formats import human, plural
 from ..plan import plan_entry
@@ -95,7 +95,7 @@ class WatchJobThread(QThread):
 def _list(name: str) -> QListWidget:
     lw = QListWidget()
     lw.setObjectName("plainList")
-    lw.setAccessibleName(name)
+    lw.setAccessibleName(i18n.tr(name))
     lw.setFrameShape(QFrame.Shape.NoFrame)
     lw.setIconSize(QSize(Size.ICON_M, Size.ICON_M))
     lw.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
@@ -136,7 +136,7 @@ class WatchTab(Page):
         self.folders.setMinimumHeight(Size.ROW * 3)
         folders_card.lay.addWidget(self.folders, 1)
         self.folders_empty = ListPlaceholder(self.folders)
-        self.recursive = QCheckBox("Include subfolders")
+        self.recursive = QCheckBox(i18n.tr("Include subfolders"))
         self.recursive.setChecked(stored(self.qs, "watch_recursive", True))
         self.recursive.toggled.connect(lambda v: (self.qs.setValue("watch_recursive", v), self._restart()))
         self.remove_btn = button("Remove", "", "minus", "Stop watching the selected folders", "Delete")
@@ -144,10 +144,10 @@ class WatchTab(Page):
         self.preset = QComboBox()
         self.preset.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)   # long preset names
         self.preset.setMinimumContentsLength(14)                                          # don't widen the page
-        self.preset.setAccessibleName("Options for the selected folder")
-        self.preset.setToolTip("Which options new files in the selected folder are compressed with")
+        self.preset.setAccessibleName(i18n.tr("Options for the selected folder"))
+        self.preset.setToolTip(i18n.tr("Which options new files in the selected folder are compressed with"))
         self.preset.activated.connect(self._preset_chosen)
-        self.preset_label = QLabel("Options")
+        self.preset_label = QLabel(i18n.tr("Options"))
         self.preset_label.setBuddy(self.preset)
         options = FlowLayout()          # wraps instead of widening the page (large text, a narrow window)
         options.add_group(self.recursive)
@@ -177,7 +177,7 @@ class WatchTab(Page):
         self.logw.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
         activity.lay.addWidget(self.logw, 1)
         self.log_empty = ListPlaceholder(self.logw)
-        self.log_empty.show_message("Nothing listed yet. Files compressed while watching appear here.")
+        self.log_empty.show_message(i18n.tr("Nothing listed yet. Files compressed while watching appear here."))
         self.body.addWidget(activity, 3)
 
         try:
@@ -230,7 +230,7 @@ class WatchTab(Page):
         """Rebuild the preset list (after presets are saved or deleted elsewhere)."""
         self.preset.blockSignals(True)
         self.preset.clear()
-        self.preset.addItem("Compress page options", "")
+        self.preset.addItem(i18n.tr("Compress page options"), "")
         for name in presets.names():
             self.preset.addItem(name, name)
             self.preset.setItemData(self.preset.count() - 1, presets.description(name), Qt.ItemDataRole.ToolTipRole)
@@ -314,7 +314,7 @@ class WatchTab(Page):
             self.status.setText("Add a folder first")
             return
         self.qs.setValue("watch_enabled", on)
-        self.switch_label.setText("On" if on else "Off")
+        self.switch_label.setText(i18n.tr("On" if on else "Off"))
         self.switch.setAccessibleDescription("on" if on else "off")
         if on:
             self.watcher.start(self.folder_paths(), self.recursive.isChecked())

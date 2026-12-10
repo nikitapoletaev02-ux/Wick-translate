@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from .. import i18n
 from .style import Radius, Size, Space, Type, hide_tip, icon_pixmap, keyboard_focus, text_scale, tokens, ui_font
 from .widgets import (
     button,
@@ -288,8 +289,8 @@ class ToggleSwitch(QAbstractButton):
         self.setCheckable(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setAccessibleName(accessible_name)
-        self.setToolTip(accessible_name)
+        self.setAccessibleName(i18n.tr(accessible_name))
+        self.setToolTip(i18n.tr(accessible_name))
 
     def sizeHint(self) -> QSize:
         return QSize(Space.XL * 2 - Space.S, Space.XL + 2)

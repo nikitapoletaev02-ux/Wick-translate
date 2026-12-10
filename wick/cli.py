@@ -1,4 +1,4 @@
-"""Command-line interface. ``wick`` with no arguments opens the GUI."""
+"""Command-line interface. ``wick-translate`` with no arguments opens the GUI."""
 
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ def _add_settings_args(p: argparse.ArgumentParser) -> None:
                    help="Smart quality: per file, the smallest result that measures at least "
                         "identical / high / good (slower)")
     g.add_argument("--preset", metavar="NAME",
-                   help="use a preset's compression options (see `wick presets`); "
+                   help="use a preset's compression options (see `wick-translate presets`); "
                         "output and rule flags still apply")
     g = p.add_argument_group("output")
     g.add_argument("--output", choices=OUTPUT_MODES, default="replace",
@@ -262,7 +262,7 @@ def cmd_run(a: argparse.Namespace) -> int:
     failed = sum(r.status == FAILED for r in results)
     print(f"\nDone: {sum(r.status == DONE for r in results)} converted, {failed} failed, saved {human(saved)}.")
     if run_id:
-        print(f"Undo with: wick undo {run_id}")
+        print(f"Undo with: wick-translate undo {run_id}")
         print("Space is freed once you empty the Recycle Bin/Trash.")
     return 1 if failed else 0
 
@@ -316,7 +316,7 @@ def _decoder_check(report: Path) -> int:
 
     from . import sandbox
 
-    folder = Path(tempfile.mkdtemp(prefix="wick-decoder-check-"))
+    folder = Path(tempfile.mkdtemp(prefix="wick-translate-decoder-check-"))
     Image.new("RGB", (64, 48), (90, 60, 30)).save(folder / "check.png")
     got = sandbox.rgba("thumbnail", str(folder / "check.png"), "png", 32, max_pixels=32 * 32, timeout=120)
     workers = list(sandbox._all)
@@ -390,7 +390,7 @@ def main(argv: list[str] | None = None) -> int:
         from .gui import integration, jumplist, toasts
 
         def old_temp_files() -> None:          # (versions before 0.2.0 kept their UI images in %TEMP%)
-            shutil.rmtree(os.path.join(tempfile.gettempdir(), "wick-ui"), ignore_errors=True)
+            shutil.rmtree(os.path.join(tempfile.gettempdir(), "wick-translate-ui"), ignore_errors=True)
 
         for undo in (lambda: integration.uninstall_context_menu(wait=True), lambda: integration.set_autostart(False),
                      toasts.unregister, integration.unregister_file_types, jumplist.clear, old_temp_files):
@@ -429,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     """The command line's commands and options (also checked against the documented examples)."""
-    ap = argparse.ArgumentParser(prog="wick", description="Compress images, videos and audio safely.")
+    ap = argparse.ArgumentParser(prog="wick-translate", description="Compress images, videos and audio safely.")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

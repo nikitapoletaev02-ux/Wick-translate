@@ -1,60 +1,34 @@
-# Releasing
+# Releasing Wick-translate
 
-1. Write the notes in a new `docs/releases/vX.Y.Z.md` (the tag's name, e.g. `v0.3.0.md`). A published version's
-   notes stay as they were: what's changed since goes into the next version's file. Bump `__version__` in
-   `wick/__init__.py`, merge, and push a tag: `git tag v0.3.0 && git push origin v0.3.0`.
-2. The build attaches `Wick-setup.exe`, `Wick-windows.zip`, `Wick.mcpb`, the Mac `Wick-macos-arm64.dmg` (when the
-   macOS job made one) and `SHA256SUMS.txt` to a **draft** release, with the notes from step 1. Check it and
-   publish it.
-3. Publishing runs `.github/workflows/package-managers.yml`:
-   - **Scoop and Homebrew:** a pull request points `bucket/wick.json` and `Casks/wick.rb` at the new files
-     (checksums from `SHA256SUMS.txt`). A pull request opened by a workflow starts no checks, so merge it as an
-     admin, bypassing the required ones. Then `scoop update wick` and `brew upgrade wick` get it. (The repository
-     needs Settings › Actions › General › **Allow GitHub Actions to create and approve pull requests** on.)
-   - **winget:** a pull request with the new version is opened on
-     [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs); Microsoft's checks and a moderator merge
-     it, usually within a day or two.
+This repository is an independent fork of Lanntern/Wick. Release artifacts must use Wick-translate's own name,
+identifiers, repository URLs and source bundle. Do not reuse the original Wick Scoop, WinGet or Homebrew package
+identifiers or publish an update feed under the original maintainer's account.
 
-   If either fails, fix the cause and run the workflow by hand (Actions › package managers › Run workflow, with
-   the tag).
+## Before a release
 
-## Scoop
+1. Update `__version__` in `wick/__init__.py`.
+2. Add release notes in `docs/releases/vX.Y.Z.md`. Label the changes as Wick-translate changes, not as an
+   official Wick release.
+3. Run the checks listed in [CONTRIBUTING.md](../CONTRIBUTING.md), then open a pull request to `main`.
+4. Confirm that Linux, Windows, Windows GUI, lint and macOS checks pass. Verify that the Windows installer installs
+   and uninstalls cleanly, and that it only removes Wick-translate's registry keys and data.
 
-The bucket is this repository (Scoop reads manifests from `bucket/`):
+## Building and publishing
 
-```
-scoop bucket add wick https://github.com/Lanntern/Wick
-scoop install wick
-```
+After the change is merged to `main`:
 
-`scoop install wick` puts `wick` (the command line) on the PATH and a Start menu shortcut in "Scoop Apps".
-Settings and History live in the user profile, not the app folder, so updates keep them.
+1. Create and push a version tag, for example `git tag v1.0.0 && git push origin v1.0.0`.
+2. The **Test and build** workflow builds the Windows portable app, Windows installer and MCP package. The macOS
+   job builds the Apple-silicon app when a Mac runner is available.
+3. Review the generated draft release and its checksums. Confirm that the source tag and corresponding source
+   for bundled GPL/LGPL components are available before publishing.
+4. Publish the release only after verifying the artifacts on clean Windows and macOS systems.
 
-If `main` requires pull requests for every change, allow `github-actions[bot]` to push, or the Scoop step fails
-(the manifest can then be updated by hand: `python scripts/update_scoop.py 0.2.0 SHA256SUMS.txt`).
+Windows artifacts are named `Wick-translate-windows.zip`, `Wick-translate-setup.exe` and
+`Wick-translate.mcpb`. The macOS disk image is `Wick-translate-macos-arm64.dmg` when its build succeeds.
 
-## winget: one-time setup
+## Package managers
 
-winget only updates packages it already has, so the first version is submitted by hand:
-
-1. Fork [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) to the Lanntern account.
-2. Submit the manifests in `packaging/winget/` (v0.1.0, with the release's real checksums). From Windows:
-   ```
-   winget validate packaging\winget
-   winget install --manifest packaging\winget      # try it (needs "winget settings --enable LocalManifestFiles")
-   wingetcreate submit packaging\winget
-   ```
-   (`wingetcreate` is Microsoft's tool: `winget install Microsoft.WingetCreate`. Its `submit` asks for a GitHub
-   sign-in and opens the pull request.)
-3. Once that pull request is merged, create a classic personal access token with the `public_repo` scope and add
-   it to this repository as the Actions secret `WINGET_TOKEN` (Settings › Secrets and variables › Actions).
-   Every later release then goes to winget automatically. Without the secret, the workflow skips winget and says
-   so.
-
-The manifests pass `/SOURCE=winget` to the installer, which leaves `installed-by.txt` next to `Wick.exe`; the
-app then tells people to update with `winget upgrade Lanntern.Wick` instead of offering the download page
-(Scoop installs are recognised from their folder layout). Installers before 0.2.0 ignore the switch, so it's
-better to make 0.2.0 the first version submitted.
-
-Unsigned installers are accepted, but Microsoft's automated checks run SmartScreen and Defender on them; a new,
-unsigned app can be held for manual review.
+Scoop, WinGet and Homebrew feeds are intentionally not published yet. The fork does not currently have independent
+package identifiers, manifests or package-manager update infrastructure. Until those exist and are tested,
+install only from this repository's own releases or build from source.
