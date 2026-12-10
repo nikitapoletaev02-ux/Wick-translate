@@ -42,7 +42,10 @@ def ask(parent: QWidget | None, text: str, info: str = "", action: str = "OK", d
     """Confirm an action. The action button is the default (Enter); Esc cancels."""
     box = _box(parent, text, info)
     cancel = box.addButton(i18n.tr("Cancel"), QMessageBox.ButtonRole.RejectRole)
-    go = box.addButton(i18n.tr(action), QMessageBox.ButtonRole.DestructiveRole if destructive else QMessageBox.ButtonRole.AcceptRole)
+    go = box.addButton(
+        i18n.tr(action),
+        QMessageBox.ButtonRole.DestructiveRole if destructive else QMessageBox.ButtonRole.AcceptRole,
+    )
     _role(go, "danger" if destructive else "primary")
     box.setDefaultButton(go)
     box.setEscapeButton(cancel)
