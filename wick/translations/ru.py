@@ -268,28 +268,87 @@ CATALOG: dict[str, str] = {
     "Look through your folders for files that could be smaller": "Проверить папки и найти файлы, которые можно уменьшить",
     "View, add or remove scanned folders": "Просмотреть, добавить или удалить папки для сканирования",
     "Back to your whole user folder": "Вернуться ко всей пользовательской папке",
-    "Files that are already as small as they sensibly get show here after an analysis.": "Здесь после анализа появятся файлы, которые уже невозможно существенно уменьшить.",
-    "Duplicates, unzipped archives, caches, old installers and app compression are on the Clean Up page.": "Дубликаты, распакованные архивы, кэши, старые установщики и сжатие приложений находятся на странице «Очистка».",
+    (
+        "Files that are already as small as they "
+        "sensibly get show here after an analysis."
+    ): (
+        "Здесь после анализа появятся файлы, "
+        "которые уже невозможно существенно "
+        "уменьшить."
+    ),
+    (
+        "Duplicates, unzipped archives, caches, old"
+        " installers and app compression are on the"
+        " Clean Up page."
+    ): (
+        "Дубликаты, распакованные архивы, кэши, "
+        "старые установщики и сжатие приложений "
+        "находятся на странице «Очистка»."
+    ),
     "Open Clean Up": "Открыть очистку",
-    "Nothing listed yet. Press Scan to find the files that would save the most.": "Пока ничего нет. Нажмите «Сканировать», чтобы найти файлы с наибольшим потенциалом экономии.",
+    (
+        "Nothing listed yet. Press Scan to find the"
+        " files that would save the most."
+    ): (
+        "Пока ничего нет. Нажмите «Сканировать», "
+        "чтобы найти файлы с наибольшим потенциалом"
+        " экономии."
+    ),
     "Scan to see what the used space is.": "Выполните сканирование, чтобы узнать, чем занято место.",
     "Storage overview": "Обзор хранилища",
     "Space on the drive": "Место на диске",
     "Everything else": "Всё остальное",
     "Used": "Занято",
     "Main drive": "Основной диск",
-    "Review app caches on Clean Up. Nothing is removed until you confirm.": "Проверьте кэши приложений в разделе «Очистка». Ничего не удаляется без подтверждения.",
-    "See what else takes space, like system files and virtual disks": "Посмотреть, что ещё занимает место: системные файлы, виртуальные диски и другое",
+    "Review app caches on Clean Up. Nothing is removed until you confirm.": (
+        "Проверьте кэши приложений в разделе "
+        "«Очистка». Ничего не удаляется без "
+        "подтверждения."
+    ),
+    "See what else takes space, like system files and virtual disks": (
+        "Посмотреть, что ещё занимает место: "
+        "системные файлы, виртуальные диски и "
+        "другое"
+    ),
     "Review these files on Compress": "Проверить эти файлы на странице «Сжатие»",
-    "Photos, videos, music and documents count what's in the folders Home looks through.": "Фото, видео, музыка и документы учитываются только в папках, которые проверяет главная страница.",
+    (
+        "Photos, videos, music and documents count "
+        "what's in the folders Home looks through."
+    ): (
+        "Фото, видео, музыка и документы "
+        "учитываются только в папках, которые "
+        "проверяет главная страница."
+    ),
 
     # Conversion
     "Format for images": "Формат изображений",
     "Format for videos": "Формат видео",
     "Format for music and other audio": "Формат музыки и других аудиофайлов",
-    "Format for documents (Word, OpenDocument, Markdown, web pages, EPUB, RTF)": "Формат документов (Word, OpenDocument, Markdown, веб-страницы, EPUB, RTF)",
-    "Font output. WOFF2 is for websites, and More Settings can make smaller Latin-only fonts.": "Формат шрифтов. WOFF2 предназначен для сайтов; в дополнительных настройках можно создавать уменьшенные шрифты только с латиницей.",
-    "PDF output. Right-click a PDF to rotate pages, set a password or combine files.": "Формат PDF. Нажмите правой кнопкой мыши на PDF, чтобы повернуть страницы, установить пароль или объединить файлы.",
+    (
+        "Format for documents (Word, OpenDocument, "
+        "Markdown, web pages, EPUB, RTF)"
+    ): (
+        "Формат документов (Word, OpenDocument, "
+        "Markdown, веб-страницы, EPUB, RTF)"
+    ),
+    (
+        "Font output. WOFF2 is for websites, and "
+        "More Settings can make smaller Latin-only "
+        "fonts."
+    ): (
+        "Формат шрифтов. WOFF2 предназначен для "
+        "сайтов; в дополнительных настройках можно "
+        "создавать уменьшенные шрифты только с "
+        "латиницей."
+    ),
+    (
+        "PDF output. Right-click a PDF to rotate "
+        "pages, set a password or combine files."
+    ): (
+        "Формат PDF. Нажмите правой кнопкой мыши на"
+        " PDF, чтобы повернуть страницы, установить"
+        " пароль или объединить файлы."
+    ),
     "More Settings…": "Дополнительные настройки…",
     "For lossy formats (JPEG, WebP, AVIF, JPEG XL, HEIC)": "Для форматов с потерями (JPEG, WebP, AVIF, JPEG XL, HEIC)",
     "WebP and JPEG XL can store images losslessly": "WebP и JPEG XL поддерживают сжатие изображений без потерь",
@@ -301,12 +360,32 @@ CATALOG: dict[str, str] = {
     "Move the originals into": "Переместить оригиналы в",
     "Save as Preset…": "Сохранить как профиль…",
     "Presets": "Профили",
-    "Converting documents needs Pandoc, a free document converter.": "Для преобразования документов требуется Pandoc — бесплатный конвертер документов.",
+    "Converting documents needs Pandoc, a free document converter.": (
+        "Для преобразования документов требуется "
+        "Pandoc — бесплатный конвертер документов."
+    ),
     "Pandoc couldn't be downloaded.": "Не удалось скачать Pandoc.",
     "Download Pandoc from its official releases on GitHub": "Скачать Pandoc из официального раздела релизов на GitHub",
-    "Save the selected runs, or all of them, as a CSV spreadsheet listing every file, its sizes and what was done": "Сохранить выбранные или все запуски в CSV-таблицу со списком файлов, их размеров и выполненных действий",
-    "Read the history again and check what can still be undone": "Обновить историю и проверить, какие действия ещё можно отменить",
-    "Remove runs from the history, including file names. Your files don't change.": "Удалить записи из истории, включая имена файлов. Сами файлы не изменяются.",
+    (
+        "Save the selected runs, or all of them, as"
+        " a CSV spreadsheet listing every file, its"
+        " sizes and what was done"
+    ): (
+        "Сохранить выбранные или все запуски в "
+        "CSV-таблицу со списком файлов, их размеров"
+        " и выполненных действий"
+    ),
+    "Read the history again and check what can still be undone": (
+        "Обновить историю и проверить, какие "
+        "действия ещё можно отменить"
+    ),
+    (
+        "Remove runs from the history, including "
+        "file names. Your files don't change."
+    ): (
+        "Удалить записи из истории, включая имена "
+        "файлов. Сами файлы не изменяются."
+    ),
 
     # Metadata
     "All files": "Все файлы",
@@ -317,13 +396,37 @@ CATALOG: dict[str, str] = {
     "Everything except the date taken": "Всё, кроме даты съёмки",
     "Everything": "Всё",
     "Show": "Показать",
-    "Remove": "Удалить",
-    "Save": "Сохранить",
     "Drop photos or videos to check their metadata": "Перетащите фотографии или видео, чтобы проверить их метаданные",
-    "You'll see the location, camera, owner and dates before anything is removed. The pictures themselves are never re-encoded.": "Перед удалением вы увидите местоположение, камеру, владельца и даты. Сами изображения не перекодируются.",
-    "Orientation and color profile are always kept so images look the same.": "Ориентация и цветовой профиль всегда сохраняются, поэтому изображения выглядят так же.",
-    "Look through a folder and list the files that reveal something about you.": "Проверить папку и показать файлы, которые могут раскрывать личную информацию.",
-    "Only the metadata is removed, and Wick checks that the pictures themselves are unchanged. You can undo this later.": "Удаляются только метаданные. Wick проверяет, что сами изображения не изменились. Это действие можно отменить.",
+    (
+        "You'll see the location, camera, owner and"
+        " dates before anything is removed. The "
+        "pictures themselves are never re-encoded."
+    ): (
+        "Перед удалением вы увидите местоположение,"
+        " камеру, владельца и даты. Сами "
+        "изображения не перекодируются."
+    ),
+    "Orientation and color profile are always kept so images look the same.": (
+        "Ориентация и цветовой профиль всегда "
+        "сохраняются, поэтому изображения выглядят "
+        "так же."
+    ),
+    (
+        "Look through a folder and list the files "
+        "that reveal something about you."
+    ): (
+        "Проверить папку и показать файлы, которые "
+        "могут раскрывать личную информацию."
+    ),
+    (
+        "Only the metadata is removed, and Wick "
+        "checks that the pictures themselves are "
+        "unchanged. You can undo this later."
+    ): (
+        "Удаляются только метаданные. Wick "
+        "проверяет, что сами изображения не "
+        "изменились. Это действие можно отменить."
+    ),
 
     # Cleanup tools and their options
     "Similar Videos": "Похожие видео",
@@ -336,9 +439,6 @@ CATALOG: dict[str, str] = {
     "RAW + JPEG": "RAW + JPEG",
     "Phone Backups": "Резервные копии телефонов",
     "Apps": "Приложения",
-    "App Leftovers": "Остатки приложений",
-    "Empty Items": "Пустые элементы",
-    "Developer": "Для разработчиков",
     "Windows": "Windows",
     "Mac": "Mac",
     "Compress Apps": "Сжатие приложений",
@@ -346,14 +446,39 @@ CATALOG: dict[str, str] = {
     "Clean-up tools": "Инструменты очистки",
     "Clean-up tool": "Инструмент очистки",
     "Scan Several Tools": "Сканирование несколькими инструментами",
-    "Run several tools on the same folders in one pass, then review the results in each tool": "Запустить несколько инструментов для одних и тех же папок, а затем проверить результаты каждого из них",
-    "Runs the chosen tools on these folders in one go. Each tool's results show in its own tab, and nothing is changed until you choose.": "Запустить выбранные инструменты для этих папок за один проход. Результаты каждого инструмента появятся на отдельной вкладке. Ничего не изменится, пока вы не подтвердите действие.",
-    "Wait for the current cleanup operation to finish, or stop it first.": "Дождитесь завершения текущей очистки или сначала остановите её.",
+    (
+        "Run several tools on the same folders in "
+        "one pass, then review the results in each "
+        "tool"
+    ): (
+        "Запустить несколько инструментов для одних"
+        " и тех же папок, а затем проверить "
+        "результаты каждого из них"
+    ),
+    (
+        "Runs the chosen tools on these folders in "
+        "one go. Each tool's results show in its "
+        "own tab, and nothing is changed until you "
+        "choose."
+    ): (
+        "Запустить выбранные инструменты для этих "
+        "папок за один проход. Результаты каждого "
+        "инструмента появятся на отдельной вкладке."
+        " Ничего не изменится, пока вы не "
+        "подтвердите действие."
+    ),
+    "Wait for the current cleanup operation to finish, or stop it first.": (
+        "Дождитесь завершения текущей очистки или "
+        "сначала остановите её."
+    ),
     "Add folders or drives in a file tool first.": "Сначала добавьте папки или диски в инструмент работы с файлами.",
     "Shared scan stopped": "Общее сканирование остановлено",
     "Drives to Scan": "Диски для сканирования",
     "Hide not suggested": "Скрыть нерекомендуемые элементы",
-    "Hide items that aren't suggested. Each item shows why it isn't.": "Скрыть элементы, которые не рекомендуются. Для каждого элемента указана причина.",
+    "Hide items that aren't suggested. Each item shows why it isn't.": (
+        "Скрыть элементы, которые не рекомендуются."
+        " Для каждого элемента указана причина."
+    ),
     "Oldest copy": "Самая старая копия",
     "Newest copy": "Самая новая копия",
     "Shortest path": "Самый короткий путь",
@@ -368,7 +493,16 @@ CATALOG: dict[str, str] = {
     "Ignore photos under": "Не учитывать фотографии меньше",
     "Only list files older than this": "Показывать только файлы старше этого срока",
     "Play videos and music all the way through": "Полностью воспроизводить видео и музыку",
-    "Finds damage anywhere in a video or song, not just a missing end. Takes about as long as converting them.": "Находит повреждения в любой части видео или аудиозаписи, а не только в конце. Проверка занимает примерно столько же времени, сколько преобразование.",
+    (
+        "Finds damage anywhere in a video or song, "
+        "not just a missing end. Takes about as "
+        "long as converting them."
+    ): (
+        "Находит повреждения в любой части видео "
+        "или аудиозаписи, а не только в конце. "
+        "Проверка занимает примерно столько же "
+        "времени, сколько преобразование."
+    ),
     "List the JPEGs (keep the RAW files)": "Показать JPEG (сохранить RAW)",
     "List the RAW files (keep the JPEGs)": "Показать RAW (сохранить JPEG)",
     "Which of each pair to list": "Какой файл из пары показывать",
@@ -379,7 +513,11 @@ CATALOG: dict[str, str] = {
     "Also suggest folders unchanged for 6 months": "Также предлагать папки без изменений в течение 6 месяцев",
     "Test temporary samples for estimates (slower)": "Проверять временные образцы для оценки (медленнее)",
     "Changes apply to the next scan.": "Изменения применяются при следующем сканировании.",
-    "Nothing is protected yet. Right-click a result to protect its project.": "Пока ничего не защищено. Нажмите правой кнопкой мыши на результат, чтобы защитить проект.",
+    "Nothing is protected yet. Right-click a result to protect its project.": (
+        "Пока ничего не защищено. Нажмите правой "
+        "кнопкой мыши на результат, чтобы защитить "
+        "проект."
+    ),
     "Why compress again after updates?": "Зачем повторно сжимать после обновлений?",
     "Explain compression after game updates": "Объяснение повторного сжатия после обновлений игр",
     "Settings for": "Настройки для",
@@ -400,7 +538,17 @@ CATALOG: dict[str, str] = {
     "Open Recycle Bin": "Открыть Корзину",
     "Nothing in the history yet.": "История пока пуста.",
     "Nothing here can be undone.": "Здесь нечего отменять.",
-    "Undo works while the originals are in the Recycle Bin. JPEGs converted losslessly to JPEG XL can always be turned back into the exact original.": "Отмена доступна, пока оригиналы находятся в Корзине. JPEG, преобразованные в JPEG XL без потерь, всегда можно восстановить в исходном виде.",
+    (
+        "Undo works while the originals are in the "
+        "Recycle Bin. JPEGs converted losslessly to"
+        " JPEG XL can always be turned back into "
+        "the exact original."
+    ): (
+        "Отмена доступна, пока оригиналы находятся "
+        "в Корзине. JPEG, преобразованные в JPEG XL"
+        " без потерь, всегда можно восстановить в "
+        "исходном виде."
+    ),
 
     # Watched folders
     "Watch folders": "Следить за папками",
@@ -408,19 +556,27 @@ CATALOG: dict[str, str] = {
     "Off": "Выкл.",
     "Include subfolders": "Включая вложенные папки",
     "Options for the selected folder": "Параметры выбранной папки",
-    "Which options new files in the selected folder are compressed with": "Какие параметры использовать для сжатия новых файлов в выбранной папке",
+    "Which options new files in the selected folder are compressed with": (
+        "Какие параметры использовать для сжатия "
+        "новых файлов в выбранной папке"
+    ),
     "Compress page options": "Параметры страницы «Сжатие»",
     "Activity": "Активность",
     "Activity log": "Журнал активности",
-    "Nothing listed yet. Files compressed while watching appear here.": "Пока ничего нет. Здесь будут отображаться файлы, сжатые во время наблюдения.",
-    "Add a folder first": "Сначала добавьте папку",
+    "Nothing listed yet. Files compressed while watching appear here.": (
+        "Пока ничего нет. Здесь будут отображаться "
+        "файлы, сжатые во время наблюдения."
+    ),
     "Watching folders": "Наблюдение за папками",
 
     # Preview and quality
     "Preview": "Предпросмотр",
     "Split": "Разделение",
     "Side by Side": "Рядом",
-    "One picture, original left of the line, result right of it  (S)": "Одно изображение: оригинал слева от линии, результат справа (S)",
+    "One picture, original left of the line, result right of it  (S)": (
+        "Одно изображение: оригинал слева от линии,"
+        " результат справа (S)"
+    ),
     "The original and the result next to each other  (S)": "Оригинал и результат рядом друг с другом (S)",
     "Fit": "По размеру окна",
     "Actual Size": "Фактический размер",
@@ -434,22 +590,70 @@ CATALOG: dict[str, str] = {
     "Compress and Replace": "Сжать и заменить",
     "Compress to Folder": "Сжать в папку",
     "Compress Beside Original": "Сжать рядом с оригиналом",
-    "Lossless keeps every pixel, so there's no quality to set": "Сжатие без потерь сохраняет каждый пиксель, поэтому настраивать качество не требуется",
-    "Where in the video the sample comes from. Let go to encode a new sample.": "Из какого места видео взят образец. Отпустите ползунок, чтобы создать новый образец.",
+    "Lossless keeps every pixel, so there's no quality to set": (
+        "Сжатие без потерь сохраняет каждый "
+        "пиксель, поэтому настраивать качество не "
+        "требуется"
+    ),
+    (
+        "Where in the video the sample comes from. "
+        "Let go to encode a new sample."
+    ): (
+        "Из какого места видео взят образец. "
+        "Отпустите ползунок, чтобы создать новый "
+        "образец."
+    ),
     "Encoding and measuring a sample…": "Кодирование и оценка образца…",
     "Converting and verifying…": "Преобразование и проверка…",
 
     # First-run dialogs
     "Welcome to": "Добро пожаловать в",
-    "Makes your photos, videos, music and documents smaller without changing how they look or sound, and clears out what can be rebuilt.": "Уменьшает размер фотографий, видео, музыки и документов без заметного изменения качества, а также удаляет то, что можно восстановить.",
+    (
+        "Makes your photos, videos, music and "
+        "documents smaller without changing how "
+        "they look or sound, and clears out what "
+        "can be rebuilt."
+    ): (
+        "Уменьшает размер фотографий, видео, музыки"
+        " и документов без заметного изменения "
+        "качества, а также удаляет то, что можно "
+        "восстановить."
+    ),
     "Your files stay on this computer": "Ваши файлы остаются на этом компьютере",
-    "Wick doesn't need an account and never uploads your files. It only goes online to check for a newer version, weekly by default.": "Wick не требует учётной записи и никогда не загружает ваши файлы в интернет. Подключение используется только для проверки обновлений, по умолчанию раз в неделю.",
+    (
+        "Wick doesn't need an account and never "
+        "uploads your files. It only goes online to"
+        " check for a newer version, weekly by "
+        "default."
+    ): (
+        "Wick не требует учётной записи и никогда "
+        "не загружает ваши файлы в интернет. "
+        "Подключение используется только для "
+        "проверки обновлений, по умолчанию раз в "
+        "неделю."
+    ),
     "Nothing changes until you say so": "Ничего не изменится без вашего согласия",
-    "Scans only look. Every result is checked against its original before anything is replaced.": "Сканирование только анализирует файлы. Каждый результат проверяется сравнением с оригиналом, прежде чем что-либо будет заменено.",
+    (
+        "Scans only look. Every result is checked "
+        "against its original before anything is "
+        "replaced."
+    ): (
+        "Сканирование только анализирует файлы. "
+        "Каждый результат проверяется сравнением с "
+        "оригиналом, прежде чем что-либо будет "
+        "заменено."
+    ),
     "Everything can be undone": "Любое действие можно отменить",
-    "Originals go to the Recycle Bin and can be put back from the history.": "Оригиналы перемещаются в Корзину, откуда их можно восстановить через историю.",
+    "Originals go to the Recycle Bin and can be put back from the history.": (
+        "Оригиналы перемещаются в Корзину, откуда "
+        "их можно восстановить через историю."
+    ),
     "Not Now": "Не сейчас",
-    "Start using Wick; Home can look for savings any time": "Начать пользоваться Wick. Главная страница может искать возможности экономии в любое время",
+    "Start using Wick; Home can look for savings any time": (
+        "Начать пользоваться Wick. Главная страница"
+        " может искать возможности экономии в любое"
+        " время"
+    ),
     "Welcome to Wick": "Добро пожаловать в Wick",
 
     # Speed/size choice
@@ -458,6 +662,9 @@ CATALOG: dict[str, str] = {
     "Quickest, with files a few percent bigger.": "Самая быстрая обработка, но файлы будут на несколько процентов больше.",
     "A good fit for most computers.": "Оптимальный выбор для большинства компьютеров.",
     "Smallest files": "Минимальный размер файлов",
-    "About 5% smaller, but compressing takes about twice as long.": "Примерно на 5% меньше, но сжатие занимает примерно вдвое больше времени.",
+    "About 5% smaller, but compressing takes about twice as long.": (
+        "Примерно на 5% меньше, но сжатие занимает "
+        "примерно вдвое больше времени."
+    ),
     "Use This": "Использовать этот вариант",
 }
