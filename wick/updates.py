@@ -1,4 +1,4 @@
-"""Is a newer Wick available? (Its bundled decoders get security fixes; a new build carries them.)
+"""Is a newer Wick-translate release available? (Its bundled decoders get security fixes; a new build carries them.)
 
 One anonymous HTTPS request to GitHub's list of releases: no account, no identifier, nothing about the
 user or their files. GitHub sees the IP address, like any website. Nothing is downloaded or installed:
@@ -16,7 +16,7 @@ from pathlib import Path
 from . import __version__
 from .tools import https_url
 
-REPO = "Lanntern/Wick"
+REPO = "nikitapoletaev02-ux/Wick-translate"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 PAGE = f"https://github.com/{REPO}/releases/latest"
 EVERY_DAYS = 7      # (the default: weekly)
@@ -30,7 +30,7 @@ FREQUENCIES: dict[str, tuple[str, int | None]] = {
     "never": ("Never", None),
 }
 DEFAULT_FREQUENCY = "weekly"
-HELP = ("Wick's bundled decoders regularly get security fixes, so it checks GitHub for a newer version, weekly by "
+HELP = ("Wick-translate's bundled decoders regularly get security fixes, so it checks GitHub for a newer version, weekly by "
         "default. Only the version number is fetched, and nothing about you or your files is sent, though GitHub "
         "sees your IP address like any website. Nothing is downloaded or installed automatically.")
 
@@ -101,7 +101,7 @@ def latest(timeout: float = 15) -> Release:
     from . import https
 
     req = urllib.request.Request(https_url(API), headers={"Accept": "application/vnd.github+json",  # noqa: S310 - https only (https_url)
-                                               "User-Agent": f"Wick/{__version__}"})
+                                               "User-Agent": f"Wick-translate/{__version__}"})
     try:
         with https.open_url(req, timeout=timeout) as r:
             data = json.loads(r.read().decode("utf-8", "replace"))
