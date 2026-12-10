@@ -1,6 +1,6 @@
 """Run the built app's command line on real files to prove the bundle is complete.
 
-Usage: python packaging/smoke_test.py dist/Wick
+Usage: python packaging/smoke_test.py dist/Wick-translate
 """
 
 import os
@@ -39,7 +39,7 @@ def gui_start(exe: Path, work: Path) -> bool:
 
 def main() -> int:
     app = Path(sys.argv[1])
-    exe = next(p for p in (app / "Wick.exe", app / "Wick", app / "Contents" / "MacOS" / "Wick") if p.exists())
+    exe = next(p for p in (app / "Wick-translate.exe", app / "Wick-translate", app / "Contents" / "MacOS" / "Wick-translate") if p.exists())
     work = Path(tempfile.mkdtemp(prefix="smoke-åäö-"))
     src = work / "in"
     src.mkdir()
@@ -134,12 +134,12 @@ def main() -> int:
         os.name != "nt" or (applied.get("integrity") == "low" and applied.get("job") is True))
     print(f"decoder worker: exit {proc.returncode}, {check} {'OK' if decoder_ok else 'FAILED'}")
     failed |= not decoder_ok
-    applog = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Wick" / "logs" / "wick.log"
+    applog = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "Wick-translate" / "logs" / "wick.log"
     if applog.exists() and "Helper processes unavailable" in applog.read_text(encoding="utf-8", errors="replace"):
         print("FAILED: helper processes didn't start in the built app (see multiprocessing.freeze_support)")
         failed = True
     if failed:
-        log = Path.home() / "AppData" / "Local" / "Wick" / "last-error.txt"
+        log = Path.home() / "AppData" / "Local" / "Wick-translate" / "last-error.txt"
         if log.exists():
             print(log.read_text())
     return 1 if failed else 0
