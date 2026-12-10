@@ -90,7 +90,7 @@ Type: files; Name: "{app}\installed-by.txt"
 [Registry]
 ; (An earlier uninstall's clean-up for other users must not run on this new install: see RegisterCleanupForOtherUsers.)
 Root: HKLM; Subkey: "Software\Microsoft\Active Setup\Installed Components\{{4A4C89F5-14B4-4C36-BF66-A5AE1B817A33}"; ValueType: none; Flags: deletekey; Check: IsAdminInstallMode
-; App Paths: typing "wick" in Win+R (and launchers that use it) starts the app.
+; App Paths: typing "wick-translate" in Win+R (and launchers that use it) starts the app.
 Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe"; ValueType: string; ValueName: ""; ValueData: "{app}\Wick-translate.exe"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\Wick-translate.exe"; ValueType: string; ValueName: "Path"; ValueData: "{app}"
 
@@ -280,11 +280,7 @@ begin
     RegWriteDWordValue(Root, Key, 'NoModify', 0);
     RegWriteStringValue(Root, Key, 'ModifyPath', '"' + ExpandConstant('{app}\Wick-translate.exe') + '" --open=settings');
     // Package-manager feeds are disabled until this fork publishes its own manifests.
-    
-    if False then
-      DeleteFile(ExpandConstant('{app}\installed-by.txt'))
-    else
-      DeleteFile(ExpandConstant('{app}\installed-by.txt'));
+    DeleteFile(ExpandConstant('{app}\installed-by.txt'));
   end;
 end;
 
@@ -311,7 +307,7 @@ begin
     'Remove-ItemProperty -LiteralPath ''HKCU:\Software\RegisteredApplications'' -Name ''Wick-translate'' -EA 0; ' +
     'Remove-Item -LiteralPath ''HKCU:\Software\WickTranslate'',' +
     '''HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\WickTranslate.App'',' +
-    '''HKCU:\Software\Wick-translate'' -Recurse -Force -EA 0; ' + ' +
+    '''HKCU:\Software\Wick-translate'' -Recurse -Force -EA 0; ' +
     'Get-AppxPackage -Name ''WickTranslate.ContextMenu'' | Remove-AppxPackage -EA 0';
 end;
 
