@@ -40,6 +40,7 @@ PACKAGE_MANAGERS: dict[str, tuple[str, str]] = {}
 
 def install_source(exe: str | None = None) -> str:
     """No package-manager channel is published for this fork; use its own release page instead."""
+    del exe  # Keep the legacy call signature; do not identify upstream package-manager installs as this fork.
     return ""
 
 
