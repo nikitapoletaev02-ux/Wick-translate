@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import steps, tools
+from .. import i18n, steps, tools
 from ..engine import preview_file, unique_path
 from ..fileops import remove_quietly
 from ..formats import KIND_LABEL, VIDEO, human
@@ -416,7 +416,7 @@ class PreviewDialog(QDialog):
         self.video = None  # the current VideoPreview
         self.sample_start: float | None = None
         self._frames: dict[int, tuple[QPixmap, QPixmap]] = {}
-        self.setWindowTitle(f"Preview — {entry.path.name}")
+        self.setWindowTitle(f"{i18n.tr('Preview')} — {entry.path.name}")
         self.resize(1120, 780)
         self.setMinimumWidth(640)  # (the height follows the controls: videos have an extra row)
 
@@ -433,12 +433,12 @@ class PreviewDialog(QDialog):
         self.info = text("Making the preview…", Type.BODY, secondary=True)
         self.info.setTextFormat(Qt.TextFormat.RichText)
         self.info.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
-        self.info.setAccessibleName("Result")
+        self.info.setAccessibleName(i18n.tr("Result"))
         title_box.addWidget(self.info)
         self.details = ElidedLabel(
             self._source_line(entry), Type.FOOTNOTE, secondary=True, mode=Qt.TextElideMode.ElideRight
         )
-        self.details.setAccessibleName("Details")
+        self.details.setAccessibleName(i18n.tr("Details"))
         title_box.addWidget(self.details)
         head.addLayout(title_box, 1)
         fit = button("Fit", "", None, "", "0")
@@ -453,10 +453,10 @@ class PreviewDialog(QDialog):
         self.mode.setElideMode(Qt.TextElideMode.ElideNone)
         self.mode.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
         self.mode.setAccessibleName("Comparison style")
-        self.mode.addTab("Split")
-        self.mode.addTab("Side by Side")
-        self.mode.setTabToolTip(0, "One picture, original left of the line, result right of it  (S)")
-        self.mode.setTabToolTip(1, "The original and the result next to each other  (S)")
+        self.mode.addTab(i18n.tr("Split"))
+        self.mode.addTab(i18n.tr("Side by Side"))
+        self.mode.setTabToolTip(0, i18n.tr("One picture, original left of the line, result right of it  (S)"))
+        self.mode.setTabToolTip(1, i18n.tr("The original and the result next to each other  (S)"))
         self.mode.currentChanged.connect(lambda i: self._side_by_side(i == 1))
         head.addWidget(self.mode)
         head.addSpacing(Space.S)
@@ -553,7 +553,7 @@ class PreviewDialog(QDialog):
         self.position.setRange(0, duration)
         self.position.setValue(duration // 2)
         self.position.setAccessibleName("Sample position in the video")
-        self.position.setToolTip("Where in the video the sample comes from. Let go to encode a new sample.")
+        self.position.setToolTip(i18n.tr("Where in the video the sample comes from. Let go to encode a new sample."))
         self.position_label = text(_clock(duration / 2), Type.FOOTNOTE, secondary=True)
         self.position.valueChanged.connect(lambda v: self.position_label.setText(_clock(v)))
         self.position.sliderReleased.connect(self._new_sample)
@@ -666,7 +666,7 @@ class PreviewDialog(QDialog):
         self.value.setAccessibleName("Quality value")
         if self.is_video:
             for label, key in self.VIDEO_CHOICES:
-                self.quality.addItem(label, key)
+                self.quality.addItem(i18n.tr(label), key)
             measured = settings.video_quality == "identical" or (
                 settings.smart_quality and settings.smart_target == "identical" and settings.video_quality != "custom"
             )
