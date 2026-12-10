@@ -32,8 +32,8 @@ from ..cleanup import (
     videos,
     winclean,
 )
-from ..cleanup import apps as apps_mod
 from .. import i18n
+from ..cleanup import apps as apps_mod
 from ..cleanup.common import Candidate
 from ..fileops import BIN_NAME
 from .app_controls import FileTypePicker, algorithm_picker
