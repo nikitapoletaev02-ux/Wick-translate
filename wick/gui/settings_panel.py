@@ -144,18 +144,18 @@ class SettingsPanel(QWidget):
         self.sections: list[Section] = []
         self._applying_preset = False
         self.preset = QComboBox()
-        self.preset.setAccessibleName("Preset")
+        self.preset.setAccessibleName(i18n.tr("Preset"))
         self.preset.setMinimumContentsLength(8)
         self.preset.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
         self.preset_more = button("", "", "ellipsis", "Save or delete presets")
-        self.preset_more.setAccessibleName("Preset actions")
+        self.preset_more.setAccessibleName(i18n.tr("Preset actions"))
         self.preset_more.setFixedWidth(Size.CONTROL)
         self.preset_menu = QMenu(self)
         self.preset_save = self.preset_menu.addAction(i18n.tr("Save Current Options as Preset…"), self._preset_save)
         self.preset_delete = self.preset_menu.addAction(i18n.tr("Delete Preset"), self._preset_delete)
         self.preset_more.clicked.connect(
             lambda: self.preset_menu.exec(self.preset_more.mapToGlobal(self.preset_more.rect().bottomLeft())))
-        label = QLabel("Preset")
+        label = QLabel(i18n.tr("Preset"))
         label.setBuddy(self.preset)
         row = QWidget()
         h = QHBoxLayout(row)
