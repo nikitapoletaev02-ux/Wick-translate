@@ -1,4 +1,4 @@
-"""Write the Windows version resource for Wick.exe (PyInstaller --version-file): the name, company,
+"""Write the Windows version resource for Wick-translate.exe (PyInstaller --version-file): the name, company,
 description, version and copyright that File Properties → Details, Task Manager and uninstallers show.
 Usage: python packaging/make_version_file.py OUT.txt"""
 
