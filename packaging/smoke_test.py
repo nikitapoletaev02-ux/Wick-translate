@@ -39,7 +39,9 @@ def gui_start(exe: Path, work: Path) -> bool:
 
 def main() -> int:
     app = Path(sys.argv[1])
-    exe = next(p for p in (app / "Wick-translate.exe", app / "Wick-translate", app / "Contents" / "MacOS" / "Wick-translate") if p.exists())
+    executables = (app / "Wick-translate.exe", app / "Wick-translate",
+                   app / "Contents" / "MacOS" / "Wick-translate")
+    exe = next(p for p in executables if p.exists())
     work = Path(tempfile.mkdtemp(prefix="smoke-åäö-"))
     src = work / "in"
     src.mkdir()
