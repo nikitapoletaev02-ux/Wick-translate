@@ -1,4 +1,4 @@
-"""Builds Wick's Claude Desktop extension (``Wick.mcpb``): manifest.json, the launcher that starts
+"""Builds Wick-translate's Claude Desktop extension (``Wick-translate.mcpb``): manifest.json, the launcher that starts
 the installed app's MCP server (``wick-mcp.exe``), and the icon.
 
     python packaging/make_mcpb.py LAUNCHER_EXE OUT.mcpb
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-REPO = "https://github.com/Lanntern/Wick"
+REPO = "https://github.com/nikitapoletaev02-ux/Wick-translate"
 
 
 def manifest() -> dict:
@@ -27,25 +27,25 @@ def manifest() -> dict:
     tools = Server([], out=None, forbidden=[]).tools()
     return {
         "manifest_version": "0.3",
-        "name": "wick",
+        "name": "wick-translate",
         "display_name": APP_NAME,
         "version": __version__,
         "description": "Find and reclaim space taken by photos, videos, music and documents on your PC, with every change "
                        "approved by you and undoable.",
         "long_description": (
-            "Requires the Wick app for Windows (free, open source): " + REPO + "\n\n"
+            "Requires the Wick-translate app for Windows (free, open source): " + REPO + "\n\n"
             "Lets Claude look for photos, videos, music and documents that can be stored smaller, in folders you choose, and "
-            "compress them with Wick's encoders (lossless JPEG XL by default, so every photo stays "
+            "compress them with Wick-translate's encoders (lossless JPEG XL by default, so every photo stays "
             "bit-for-bit recoverable).\n\n"
             "**Safe by design**\n"
             "- Claude can only use the folders you pick below; system and program folders are always off limits.\n"
-            "- Planning changes nothing. Before any file is changed, or a run is undone, Wick asks you in "
+            "- Planning changes nothing. Before any file is changed, or a run is undone, Wick-translate asks you in "
             "its own window, which Claude can't answer. No answer means no change.\n"
             "- Originals go to the Recycle Bin, never deleted permanently, and every run can be undone from "
-            "Wick's History (or by asking Claude).\n"
+            "Wick-translate's History (or by asking Claude).\n"
             "- Everything stays on your computer. Claude sees the names and sizes of the files it plans, and "
             "nothing is sent anywhere else."),
-        "author": {"name": "Lanntern", "url": REPO},
+        "author": {"name": "Wick-translate contributors", "url": REPO},
         "repository": {"type": "git", "url": REPO + ".git"},
         "homepage": REPO,
         "documentation": REPO + "/blob/main/docs/mcp.md",
@@ -70,7 +70,7 @@ def manifest() -> dict:
         "user_config": {
             "allowed_directories": {
                 "type": "directory", "multiple": True, "required": True,
-                "title": "Folders Wick may use",
+                "title": "Folders Wick-translate may use",
                 "description": "Claude can only look at and compress files inside these folders (and their "
                                "subfolders). System and program folders are always refused."},
             "keep_originals": {
@@ -84,19 +84,31 @@ def manifest() -> dict:
                 "description": "Larger plans are refused, so Claude works through big folders a part at a time."},
             "wick_exe": {
                 "type": "file", "required": False,
-                "title": "Wick.exe location (portable version only)",
+                "title": "Wick-translate.exe location (portable version only)",
                 "description": "Only needed for the portable zip; the installed app is found automatically."},
         },
     }
 
 
 def build(launcher: Path, out: Path) -> Path:
-    icon = ROOT / "docs" / "icon.png"
     out.parent.mkdir(parents=True, exist_ok=True)
+    # Render the same fork-specific icon used by the desktop app; never package upstream artwork.
+    from PySide6.QtCore import QBuffer, QIODevice
+    from PySide6.QtWidgets import QApplication
+
+    _qt_app = QApplication.instance() or QApplication([])  # noqa: F841 - required while rendering the Qt icon
+    from wick.gui.main_window import app_icon
+
+    buffer = QBuffer()
+    buffer.open(QIODevice.WriteOnly)
+    app_icon().pixmap(256, 256).save(buffer, "PNG")
+    icon_png = bytes(buffer.data())
+    if not icon_png.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        raise RuntimeError("Could not render the Wick-translate extension icon")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("manifest.json", json.dumps(manifest(), indent=2, ensure_ascii=False) + "\n")
         z.write(launcher, "server/wick-mcp.exe")
-        z.write(icon, "icon.png")
+        z.writestr("icon.png", icon_png)
         z.write(ROOT / "LICENSE", "LICENSE")
     return out
 
