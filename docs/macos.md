@@ -5,8 +5,8 @@ build; it is not notarized by Apple.
 
 ## Installing
 
-The **macOS** GitHub Actions workflow produces the \`Wick-translate-macos-arm64\` artifact. For tagged releases,
-the release workflow attaches \`Wick-translate-macos-arm64.dmg\` when the macOS build succeeds.
+The **macOS** GitHub Actions workflow produces the `Wick-translate-macos-arm64` artifact. For tagged releases,
+the release workflow attaches `Wick-translate-macos-arm64.dmg` when the macOS build succeeds.
 
 Open the disk image and drag **Wick-translate.app** to Applications. Because the app is not notarized, macOS
 may block its first launch. Follow the instructions shown by macOS under **System Settings → Privacy & Security**.
@@ -16,12 +16,12 @@ There is no Homebrew cask for Wick-translate. Do not install or update this fork
 
 ## From source
 
-\`\`\`bash
+```bash
 python3 -m venv .venv
 .venv/bin/pip install --require-hashes -r requirements.txt
 .venv/bin/pip install --no-deps -e .
 .venv/bin/python -m wick
-\`\`\`
+```
 
 When run from source, the app can use encoders installed on the system. The packaged application carries its
 own required encoder tools.
@@ -39,7 +39,7 @@ own required encoder tools.
 - **Finder integration** adds Wick-translate's own Compress and Convert Quick Actions.
 - **Notifications** go to Notification Center.
 - **Start at sign-in** uses the fork-specific LaunchAgent
-  \`~/Library/LaunchAgents/app.wick-translate.launcher.plist\`.
+  `~/Library/LaunchAgents/app.wick-translate.launcher.plist`.
 - **History, logs and settings** are stored under
-  \`~/Library/Application Support/Wick-translate\`.
+  `~/Library/Application Support/Wick-translate`.
 - Windows-only tools say "Available on Windows".
