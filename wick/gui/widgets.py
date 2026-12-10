@@ -39,6 +39,17 @@ def _might_be_rich(value: str) -> bool:
     return bool(QtGui.Qt.mightBeRichText(value))
 
 
+class TranslatedLabel(QLabel):
+    """A regular one-line label whose changing text follows the active language."""
+
+    def __init__(self, content: str = "", parent=None):
+        super().__init__("", parent)
+        self.setText(content)
+
+    def setText(self, value: str) -> None:
+        super().setText(tr(value))
+
+
 class WrapLabel(QLabel):
     """Wrapped text that keeps the height its lines need: a layout short of room shrinks something else
     (a list) instead of cutting sentences off mid-line."""
@@ -127,7 +138,7 @@ def text(
     name: str | None = None,
 ) -> QLabel:
     content = tr(content)
-    lab = WrapLabel(content) if wrap else QLabel(content)
+    lab = WrapLabel(content) if wrap else TranslatedLabel(content)
     lab.setFont(ui_font(role, QFont.Weight.DemiBold if bold else QFont.Weight.Normal))
     if secondary:
         lab.setObjectName("secondary")
