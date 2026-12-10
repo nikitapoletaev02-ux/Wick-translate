@@ -138,23 +138,27 @@ class SpaceCard(Card):
 
     @staticmethod
     def _name(drive: str) -> str:
-        return f"{drive} drive" if len(drive) == 2 and drive[1] == ":" else "Main drive" if drive in ("/", "") \
+        return f"{i18n.tr('Drive')} {drive}" if len(drive) == 2 and drive[1] == ":" else i18n.tr("Main drive") if drive in ("/", "") \
             else drive
 
     def show_drive(self, drive: str, total: int, free: int) -> None:
         """Before an analysis: only used and free."""
         self.breakdown = None
         self._drive = (drive, total, free)
-        self.summary.setText(f"{self._name(drive)} · {human(total - free)} used of {human(total)} · "
-                             f"{human(free)} free")
+        self.summary.setText(
+            f"{self._name(drive)} · {human(total - free)} {i18n.tr('used')} "
+            f"{i18n.tr('of')} {human(total)} · {human(free)} {i18n.tr('free')}"
+        )
         self.bar.set_parts([("other", "Used", total - free)], total)
         self._legend([])
         self.note.setText("Scan to see what the used space is.")
 
     def show_breakdown(self, b: space.Breakdown) -> None:
         self.breakdown = b
-        self.summary.setText(f"{self._name(b.drive)} · {human(b.used)} used of {human(b.total)} · "
-                             f"{human(b.free)} free")
+        self.summary.setText(
+            f"{self._name(b.drive)} · {human(b.used)} {i18n.tr('used')} "
+            f"{i18n.tr('of')} {human(b.total)} · {human(b.free)} {i18n.tr('free')}"
+        )
         parts = [(k, space.LABELS[k], b.sizes.get(k, 0)) for k in space.ORDER]
         parts.append(("other", "Everything else", b.other))
         self.bar.set_parts(parts, b.total)
