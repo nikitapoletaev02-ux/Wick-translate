@@ -1,8 +1,9 @@
-"""A small "made by Wick-translate" mark in JPEG and PNG files, so a file Wick-translate already compressed is recognised wherever it
-goes (copied, moved, History cleared) and isn't done again. Videos and audio carry a WICK_TRANSLATE tag instead.
+"""A small "made by Wick-translate" mark in JPEG and PNG files, so a file Wick-translate already compressed is
+recognised wherever it goes (copied, moved, History cleared) and isn't done again. Videos and audio carry a
+WICK_TRANSLATE tag instead.
 
-JPEG: a comment segment ("Wick-translate 0.3.0") after the APPn segments. PNG: a tEXt chunk with the keyword "Wick-translate" right
-after the header. Neither changes a pixel or anything about how the picture is shown.
+JPEG: a comment segment ("Wick-translate 0.3.0") after the APPn segments. PNG: a tEXt chunk with the keyword
+"Wick-translate" right after the header. Neither changes a pixel or anything about how the picture is shown.
 """
 
 from __future__ import annotations
@@ -45,7 +46,8 @@ def _jpeg_has(f) -> bool:
             comment = f.read(size - 2)
             if any(comment.startswith(key + b" ") for key in (KEY, *LEGACY_KEYS)):
                 return True
-        f.seek(size - 2, 1)
+        else:
+            f.seek(size - 2, 1)
     return False
 
 
