@@ -22,7 +22,7 @@ EVERY_DAYS = 7      # (the default: weekly)
 # How often to check: the choice in Settings and in the installer ("updates/frequency"). Days between checks;
 # 0 = every time the app opens, None = never.
 FREQUENCIES: dict[str, tuple[str, int | None]] = {
-    "launch": ("Whenever I open Wick", 0),
+    "launch": ("Whenever I open Wick-translate", 0),
     "weekly": ("Weekly (recommended)", 7),
     "monthly": ("Monthly", 30),
     "never": ("Never", None),

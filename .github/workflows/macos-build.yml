@@ -78,8 +78,8 @@ jobs:
         run: |
           uv pip install pyinstaller
           mkdir -p build
-          python packaging/make_icon.py build/Wick-translate.ico
-          pyinstaller --noconfirm --windowed --name Wick-translate --icon build/Wick-translate.ico \
+          python packaging/make_icon.py build/Wick-translate.icns
+          pyinstaller --noconfirm --windowed --name Wick-translate --icon build/Wick-translate.icns \
             --osx-bundle-identifier io.github.nikitapoletaev02ux.wicktranslate \
             --collect-submodules wick \
             --collect-all pillow_heif --collect-all imagequant \

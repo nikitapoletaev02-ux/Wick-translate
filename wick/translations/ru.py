@@ -218,7 +218,7 @@ CATALOG: dict[str, str] = {
     "Report a Problem": "Сообщить о проблеме",
     "Open Logs": "Открыть журналы",
     "Check for updates": "Проверять обновления",
-    "Whenever I open Wick": "При каждом запуске Wick",
+    "Whenever I open Wick-translate": "При каждом запуске Wick-translate",
     "Weekly (recommended)": "Еженедельно (рекомендуется)",
     "Monthly": "Ежемесячно",
     "Never": "Никогда",
