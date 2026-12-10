@@ -9,7 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFileDialog, QGridLayout, QHBoxLayout
 
-from .. import mirror
+from .. import i18n, mirror
 from ..formats import human
 from ..log import log
 from .prefs import stored
@@ -54,10 +54,10 @@ class MusicCopyCard(Card):
         self.library_label = ElidedLabel("", Type.BODY, secondary=True)   # paths: shortened, full in the tooltip
         self.dest_label = ElidedLabel("", Type.BODY, secondary=True)
         pick_lib = button("Choose…", "", "folder", "Choose your music library")
-        pick_lib.setAccessibleName("Choose music library")
+        pick_lib.setAccessibleName(i18n.tr("Choose music library"))
         pick_lib.clicked.connect(lambda: self._pick("library", "Your music library"))
         pick_dest = button("Choose…", "", "folder", "Choose where the copy goes, like a phone, SD card or folder")
-        pick_dest.setAccessibleName("Choose where the copy goes")
+        pick_dest.setAccessibleName(i18n.tr("Choose where the copy goes"))
         pick_dest.clicked.connect(lambda: self._pick("dest", "Put the copy in"))
         grid = QGridLayout()          # labels in one column, paths beside them, buttons aligned on the right
         grid.setHorizontalSpacing(Space.M)
@@ -72,18 +72,18 @@ class MusicCopyCard(Card):
         self.fmt = QComboBox()
         for label, value in (("Opus (smallest)", "opus"), ("AAC (Apple devices)", "aac"),
                              ("MP3 (plays everywhere)", "mp3")):
-            self.fmt.addItem(label, value)
-        self.fmt.setAccessibleName("Format of the copy")
+            self.fmt.addItem(i18n.tr(label), value)
+        self.fmt.setAccessibleName(i18n.tr("Format of the copy"))
         self.quality = QComboBox()
         for label, value in (("High", "high"), ("Balanced", "balanced"), ("Smallest", "small")):
-            self.quality.addItem(label, value)
-        self.quality.setAccessibleName("Quality of the copy")
+            self.quality.addItem(i18n.tr(label), value)
+        self.quality.setAccessibleName(i18n.tr("Quality of the copy"))
         self.fmt.setCurrentIndex(max(0, self.fmt.findData(stored(qs, "mirror/format", "opus"))))
         self.quality.setCurrentIndex(max(0, self.quality.findData(stored(qs, "mirror/quality", "balanced"))))
         self.fmt.currentIndexChanged.connect(lambda: qs.setValue("mirror/format", self.fmt.currentData()))
         self.quality.currentIndexChanged.connect(lambda: qs.setValue("mirror/quality", self.quality.currentData()))
-        self.auto = QCheckBox("Keep in sync automatically")
-        self.auto.setToolTip("Syncs a few minutes after Wick starts and then every hour while it runs.")
+        self.auto = QCheckBox(i18n.tr("Keep in sync automatically"))
+        self.auto.setToolTip(i18n.tr("Syncs a few minutes after Wick starts and then every hour while it runs."))
         self.auto.setChecked(stored(qs, "mirror/auto", False))
         self.auto.toggled.connect(lambda on: qs.setValue("mirror/auto", on))
         self.sync_btn = button("Sync Now", "primary", "refresh", "Bring the copy up to date")
@@ -115,15 +115,15 @@ class MusicCopyCard(Card):
 
     def _pick(self, key: str, title: str) -> None:
         start = str(self._folder(key) or Path.home())
-        d = QFileDialog.getExistingDirectory(self, title, start)
+        d = QFileDialog.getExistingDirectory(self, i18n.tr(title), start)
         if d:
             self.qs.setValue(f"mirror/{key}", d)
             self._show()
 
     def _show(self) -> None:
         lib, dest = self._folder("library"), self._folder("dest")
-        self.library_label.setText(str(lib) if lib else "No folder chosen")
-        self.dest_label.setText(str(dest) if dest else "No folder chosen")
+        self.library_label.setText(str(lib) if lib else i18n.tr("No folder chosen"))
+        self.dest_label.setText(str(dest) if dest else i18n.tr("No folder chosen"))
         self.sync_btn.setEnabled(bool(lib and dest) or self.busy())
         last = stored(self.qs, "mirror/last", "")
         if not self.busy():
@@ -153,12 +153,12 @@ class MusicCopyCard(Card):
         self.worker.progress.connect(lambda msg, d, t: self._say(f"{d:,} of {t:,} · {msg[:80]}"))
         self.worker.done.connect(self._done)
         self.worker.finished.connect(self._show)
-        self.sync_btn.setText("Stop")
+        self.sync_btn.setText(i18n.tr("Stop"))
         self._say("Looking at your library…")
         self.worker.start()
 
     def _done(self, res, error: str) -> None:
-        self.sync_btn.setText("Sync Now")
+        self.sync_btn.setText(i18n.tr("Sync Now"))
         if res is None:
             self._say(f"Couldn't sync: {error}")
             log.warning("Music copy failed: %s", error)
