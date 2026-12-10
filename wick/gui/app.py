@@ -189,7 +189,7 @@ def parse_args(argv: list[str]) -> tuple[bool, str, str, list[str]]:
     background, preset, convert_to = False, "", ""
     paths: list[str] = []
     if "--url" in argv:
-        # A wick: link (a notification's button, or any web page) only ever opens a page (open_target):
+        # A wick-translate: link (a notification's button, or any web page) only ever opens a page (open_target):
         # nothing else from its command line is used, so a crafted link can't slip in files or options.
         return background, preset, convert_to, paths
     it = iter(argv)
