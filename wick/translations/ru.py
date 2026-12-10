@@ -83,7 +83,9 @@ CATALOG: dict[str, str] = {
     "Nothing to do": "Нет задач",
     "No files selected": "Файлы не выбраны",
     "Add files or folders to get started.": "Для начала добавьте файлы или папки.",
-    "Try other folders, or change the options on the Compress page.": "Выберите другие папки или измените параметры на странице «Сжатие».",
+    "Try other folders, or change the options on the Compress page.": (
+        "Выберите другие папки или измените параметры на странице «Сжатие». "
+    ),
     "Suggested:": "Рекомендуем:",
     "Nothing found": "Ничего не найдено",
     "No results": "Нет результатов",
@@ -141,7 +143,11 @@ CATALOG: dict[str, str] = {
     "Custom": "Пользовательский",
     "Default": "По умолчанию",
     "The bug report form is opening in your browser": "Форма сообщения об ошибке открывается в браузере",
-    "The diagnostics are copied. Paste them into the form's Diagnostics box, but check them first, as they can include file names.": "Диагностические данные скопированы. Вставьте их в поле Diagnostics формы, предварительно проверив: они могут содержать имена файлов.",
+    ("The diagnostics are copied. Paste them into the form's Diagnostics box, "
+     "but check them first, as they can include file names."): (
+        "Диагностические данные скопированы. Вставьте их в поле Diagnostics формы, "
+        "предварительно проверив: они могут содержать имена файлов."
+    ),
     "No files to process": "Нет файлов для обработки",
     "Nothing to compress": "Нечего сжимать",
     "Nothing to convert": "Нечего преобразовывать",
@@ -161,7 +167,10 @@ CATALOG: dict[str, str] = {
     "Preview on hover": "Предпросмотр при наведении",
     "Press Space to preview the selected file.": "Нажмите Пробел, чтобы просмотреть выбранный файл.",
     "Scan when Wick starts": "Сканировать при запуске Wick",
-    "Home checks your folders for savings in the background.": "Главная страница проверяет папки на возможность освободить место в фоновом режиме.",
+    "Home checks your folders for savings in the background.": (
+        "Главная страница проверяет папки на возможность освободить место "
+        "в фоновом режиме."
+    ),
     "Check for savings once a month": "Проверять возможность освободить место раз в месяц",
     "Lets you know when 1 GB or more could be freed.": "Сообщит, если можно освободить 1 ГБ или больше.",
     "When a drive is almost full": "Когда диск почти заполнен",
