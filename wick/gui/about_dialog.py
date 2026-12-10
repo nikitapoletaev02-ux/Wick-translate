@@ -20,7 +20,12 @@ from .main_window import MainWindow, app_icon, open_qsettings
 from .style import Size, Space, Type, show_tip
 from .widgets import button, text
 
-KIND = {"library": i18n.tr("Built in"), "tool": i18n.tr("Separate tool"), "code": i18n.tr("Adapted code"), "download": i18n.tr("Downloaded when needed")}
+KIND = {
+    "library": i18n.tr("Built in"),
+    "tool": i18n.tr("Separate tool"),
+    "code": i18n.tr("Adapted code"),
+    "download": i18n.tr("Downloaded when needed"),
+}
 
 
 def version_for(name: str, v: dict[str, str]) -> tuple[str, str]:
