@@ -17,7 +17,7 @@ Choose the folders Wick-translate may use. The fork's own release page is:
 **Claude Code, or another MCP client:** run the installed app with `mcp` and the folders it may use:
 
 ```powershell
-claude mcp add wick-translate -- "C:\\Program Files\\Wick-translate\\Wick-translate.exe" mcp "D:\\Photos" "D:\\Videos"
+claude mcp add wick-translate -- "C:\Program Files\Wick-translate\Wick-translate.exe" mcp "D:\Photos" "D:\Videos"
 ```
 
 For a portable copy, point the command at `Wick-translate.exe` inside the extracted `Wick-translate` folder.
