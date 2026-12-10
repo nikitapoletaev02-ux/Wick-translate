@@ -9,7 +9,7 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QAbstractItemView, QDialog, QFrame, QHBoxLayout, QLabel, QTreeWidget, QVBoxLayout
 
-from .. import APP_NAME, __version__
+from .. import APP_NAME, __version__, i18n
 from ..about import CREDITS, LICENSE_NOTE, PRIVACY, PRIVACY_URL
 from ..components import report, versions
 from ..tools import app_dir
@@ -20,7 +20,7 @@ from .main_window import MainWindow, app_icon, open_qsettings
 from .style import Size, Space, Type, show_tip
 from .widgets import button, text
 
-KIND = {"library": "Built in", "tool": "Separate tool", "code": "Adapted code", "download": "Downloaded when needed"}
+KIND = {"library": i18n.tr("Built in"), "tool": i18n.tr("Separate tool"), "code": i18n.tr("Adapted code"), "download": i18n.tr("Downloaded when needed")}
 
 
 def version_for(name: str, v: dict[str, str]) -> tuple[str, str]:
@@ -70,12 +70,12 @@ class AboutDialog(QDialog):
             if page is not None:
                 page.update_dev_section()
             win.refresh_colors()
-        show_tip("Developer settings are on (Settings, at the bottom)." if on else
-                 "Developer settings are hidden.", self._version)
+        show_tip(i18n.tr("Developer settings are on (Settings, at the bottom)." if on else
+                 "Developer settings are hidden."), self._version)
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(f"About {APP_NAME}")
+        self.setWindowTitle(f"{i18n.tr('About')} {APP_NAME}")
         self.resize(860, 640)
         self.setMinimumWidth(560)     # (the height follows the text, which grows with the system text size)
         lay = QVBoxLayout(self)
@@ -94,24 +94,24 @@ class AboutDialog(QDialog):
         titles.addWidget(text(APP_NAME, Type.TITLE2, bold=True))
         from PySide6.QtCore import qVersion
 
-        version = text(f"Version {__version__} · Python {platform.python_version()} · Qt {qVersion()}",
+        version = text(f"{i18n.tr('Version')} {__version__} · Python {platform.python_version()} · Qt {qVersion()}",
                        Type.FOOTNOTE, secondary=True)
         version.installEventFilter(self)      # (clicked seven times: developer settings, see devmode)
         self._version, self._clicks = version, 0
         titles.addWidget(version)
         titles.addWidget(text(PRIVACY, Type.BODY, wrap=True))
-        policy = QLabel(f'<a href="{PRIVACY_URL}">Read the full privacy policy</a>')
+        policy = QLabel(f'<a href="{PRIVACY_URL}">{i18n.tr("Read the full privacy policy")}</a>')
         policy.setOpenExternalLinks(True)
         policy.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)        # (Tab reaches it; Enter opens it)
-        policy.setToolTip("What Wick stores and when it goes online. Opens GitHub.")
+        policy.setToolTip(i18n.tr("What Wick stores and when it goes online. Opens GitHub."))
         titles.addWidget(policy)
         head.addLayout(titles, 1)
         lay.addLayout(head)
 
         lay.addWidget(text("Credits and licenses", Type.HEADLINE, bold=True, name="sectionTitle"))
         self.tree = QTreeWidget()
-        self.tree.setAccessibleName("Components and their licenses. Enter opens the project's website.")
-        self.tree.setHeaderLabels(["Component", "Version", "Used for", "License", "Included as"])
+        self.tree.setAccessibleName(i18n.tr("Components and their licenses. Enter opens the project's website."))
+        self.tree.setHeaderLabels([i18n.tr(x) for x in ["Component", "Version", "Used for", "License", "Included as"]])
         self.tree.setRootIsDecorated(False)
         self.tree.setFrameShape(QFrame.Shape.NoFrame)
         self.tree.setAlternatingRowColors(True)
@@ -121,7 +121,7 @@ class AboutDialog(QDialog):
         found = versions()
         for c in CREDITS:
             ver, detail = version_for(c.name, found)
-            it = SortItem([c.name, ver, c.purpose, c.license, KIND.get(c.bundled, c.bundled)])
+            it = SortItem([c.name, ver, i18n.tr(c.purpose), c.license, KIND.get(c.bundled, i18n.tr(c.bundled))])
             it.setData(0, Qt.ItemDataRole.UserRole, c.url)
             it.setToolTip(0, c.url)
             if detail:
