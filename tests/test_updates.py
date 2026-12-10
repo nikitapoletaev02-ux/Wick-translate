@@ -62,11 +62,11 @@ def test_check_failures_are_explained(monkeypatch):
 
 
 def test_component_versions():
-    from wick import components
+    from wick import APP_NAME, components
 
     v = components.versions()
     assert v["Pillow"].split(".")[0].isdigit() and "Qt" in v
-    assert components.report().startswith("Wick ")
+    assert components.report().startswith(f"{APP_NAME} ")
 
 
 def test_tool_downloads_are_checked(monkeypatch):
