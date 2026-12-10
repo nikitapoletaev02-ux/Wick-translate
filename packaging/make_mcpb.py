@@ -98,7 +98,7 @@ def build(launcher: Path, out: Path) -> Path:
     from PySide6.QtCore import QBuffer, QIODevice
     from PySide6.QtWidgets import QApplication
 
-    _qt_app = QApplication.instance() or QApplication([])  # noqa: F841 - required while rendering the Qt icon
+    _qt_app = QApplication.instance() or QApplication([])
     from wick.gui.main_window import app_icon
 
     buffer = QBuffer()
