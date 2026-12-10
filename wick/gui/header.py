@@ -10,6 +10,7 @@ from PySide6.QtCore import QRect, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QAbstractItemView, QAbstractScrollArea, QHeaderView, QTableView, QTreeView, QWidget
 
+from .. import i18n
 from .style import Size, Space, Type, assets, tokens, ui_font
 
 if TYPE_CHECKING:
@@ -40,7 +41,7 @@ class Header(QHeaderView):
 
     def __init__(self, parent=None):
         super().__init__(Qt.Orientation.Horizontal, parent)
-        self.setAccessibleName("Column headings")
+        self.setAccessibleName(i18n.tr("Column headings"))
         self.setSectionsClickable(True)
         self.setHighlightSections(False)
         self.setDefaultAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
@@ -171,7 +172,7 @@ class Header(QHeaderView):
                 if model
                 else str(c)
             )
-            act = menu.addAction(name)
+            act = menu.addAction(i18n.tr(name))
             act.setCheckable(True)
             act.setChecked(c not in self.user_hidden)
             act.toggled.connect(lambda on, col=c: self.set_column_shown(col, on))
@@ -391,7 +392,7 @@ class Header(QHeaderView):
         hand = self._check_hit(pos) or on_arrow
         tip = ("Close All" if self._expander[1]() else "Open All") if on_arrow and self._expander else ""
         if tip != self.toolTip():
-            self.setToolTip(tip)
+            self.setToolTip(i18n.tr(tip))
         if hand != self._hand:  # only touch the cursor on change, so Qt's resize cursor still works
             self._hand = hand
             self.setCursor(Qt.CursorShape.PointingHandCursor) if hand else self.unsetCursor()
