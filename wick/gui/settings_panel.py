@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import presets
+from .. import i18n, presets
 from ..compat import jxl_note
 from ..fileops import BIN_NAME
 from ..settings import Settings
@@ -50,9 +50,9 @@ def _combo(items: Sequence[tuple[str, object]], tip: str = "") -> QComboBox:
     c.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
     c.setMinimumContentsLength(8)
     for label, value in items:
-        c.addItem(label, value)
+        c.addItem(i18n.tr(label), value)
     if tip:
-        c.setToolTip(tip)
+        c.setToolTip(i18n.tr(tip))
     return c
 
 
@@ -66,7 +66,7 @@ def _described(combo: QComboBox, help_by_value: dict[str, str]) -> QLabel:
     label = text("", Type.FOOTNOTE, secondary=True, wrap=True)
 
     def show(_i: int = 0) -> None:
-        label.setText(help_by_value.get(combo.currentData(), ""))
+        label.setText(i18n.tr(help_by_value.get(combo.currentData(), "")))
         combo.setAccessibleDescription(label.text())
 
     combo.currentIndexChanged.connect(show)
@@ -92,7 +92,7 @@ def _spin(lo: int, hi: int, suffix: str = "", tip: str = "") -> QSpinBox:
     if suffix:
         s.setSuffix(suffix)
     if tip:
-        s.setToolTip(tip)
+        s.setToolTip(i18n.tr(tip))
     return s
 
 
@@ -109,7 +109,7 @@ class _Form(QFormLayout):
             lab.setFixedWidth(Size.FORM_LABEL)
             lab.setWordWrap(True)
             lab.setBuddy(field)
-            field.setAccessibleName(label)
+            field.setAccessibleName(i18n.tr(label))
             return super().addRow(lab, field)
         return super().addRow(label) if field is None else super().addRow(label, field)
 
@@ -151,8 +151,8 @@ class SettingsPanel(QWidget):
         self.preset_more.setAccessibleName("Preset actions")
         self.preset_more.setFixedWidth(Size.CONTROL)
         self.preset_menu = QMenu(self)
-        self.preset_save = self.preset_menu.addAction("Save Current Options as Preset…", self._preset_save)
-        self.preset_delete = self.preset_menu.addAction("Delete Preset", self._preset_delete)
+        self.preset_save = self.preset_menu.addAction(i18n.tr("Save Current Options as Preset…"), self._preset_save)
+        self.preset_delete = self.preset_menu.addAction(i18n.tr("Delete Preset"), self._preset_delete)
         self.preset_more.clicked.connect(
             lambda: self.preset_menu.exec(self.preset_more.mapToGlobal(self.preset_more.rect().bottomLeft())))
         label = QLabel("Preset")
