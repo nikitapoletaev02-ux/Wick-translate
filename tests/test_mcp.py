@@ -343,6 +343,15 @@ def test_find_cleanup_lists_but_never_changes(tmp_path):
     tool = next(t for t in s.tools() if t["name"] == "find_cleanup")
     assert tool["annotations"]["readOnlyHint"] and not tool["annotations"]["destructiveHint"]
 
+def test_cli_entrypoint_is_fork_specific():
+    from wick import cli
+
+    project = (Path(__file__).parent.parent / "pyproject.toml").read_text("utf-8")
+    assert cli.build_parser().prog == "wick-translate"
+    assert 'wick-translate = "wick.cli:main"' in project
+    assert '\nwick = "wick.cli:main"' not in project
+
+
 def test_fork_specific_media_marks_and_legacy_recognition(tmp_path, monkeypatch):
     """New outputs carry Wick-translate's own mark; files marked by upstream Wick remain recognised."""
     from types import SimpleNamespace
