@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PySide6.QtWidgets import QComboBox, QFileDialog, QSpinBox
 
+from .. import i18n
 from ..cleanup import (
     actions,
     appcompress,
@@ -32,7 +33,6 @@ from ..cleanup import (
     videos,
     winclean,
 )
-from .. import i18n
 from ..cleanup import apps as apps_mod
 from ..cleanup.common import Candidate
 from ..fileops import BIN_NAME
