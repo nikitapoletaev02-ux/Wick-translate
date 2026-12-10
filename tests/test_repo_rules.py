@@ -27,12 +27,12 @@ def _code_blocks(md: str) -> list[str]:
 
 
 def documented_commands(md: str) -> list[str]:
-    """The ``wick ...`` lines in a page's code blocks, without their trailing comments."""
+    """The ``wick-translate ...`` lines in a page's code blocks, without their trailing comments."""
     found = []
     for block in _code_blocks(md):
         for line in block.splitlines():
             line = re.sub(r"\s+#.*$", "", line).strip()
-            if line.startswith("wick ") and "<" not in line:
+            if line.startswith("wick-translate ") and "<" not in line:
                 found.append(line)
     return found
 
@@ -56,7 +56,7 @@ def test_every_documented_command_parses(capsys):
 
 
 def test_a_command_with_a_wrong_option_is_caught(capsys):
-    assert unparseable(["wick run D:/Photos --no-such-option"]) and not unparseable(["wick run D:/Photos -y"])
+    assert unparseable(["wick-translate run D:/Photos --no-such-option"]) and not unparseable(["wick-translate run D:/Photos -y"])
     capsys.readouterr()
 
 
