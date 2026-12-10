@@ -38,7 +38,6 @@ def main(argv: list[str] | None = None) -> int:
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_NAME)
     app.setQuitOnLastWindowClosed(False)
-    i18n.set_language(str(open_qsettings().value("language", "system", str)))
 
     # One window per user: later launches hand their paths over and exit.
     lock = QLockFile(os.path.join(tempfile.gettempdir(), f"{APP_NAME.lower()}-{_user()}.lock"))
@@ -54,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
 
 
     carry_over_settings()                 # (renamed from Compressor: its settings come along, once)
+    i18n.set_language(str(open_qsettings().value("language", "system", str)))
 
     setup_log()
     _report_unexpected_errors()
