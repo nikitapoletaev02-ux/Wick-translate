@@ -374,5 +374,5 @@ Get-FileHash Wick-translate-setup.exe
 Releases also carry GitHub build provenance. This confirms a file was built by this repository's workflow:
 
 ```bash
-gh attestation verify Wick-translate-setup.exe -R Lanntern/Wick-translate
+gh attestation verify Wick-translate-setup.exe -R nikitapoletaev02-ux/Wick-translate
 ```
