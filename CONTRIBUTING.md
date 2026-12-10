@@ -16,7 +16,7 @@ Then get the encoders:
 * **Linux:** `sudo apt install ffmpeg gifsicle`, then `python scripts/fetch_tools.py --libjxl` for cjxl/djxl/cjpegli 0.11
   (distro libjxl is often too old). `--ffmpeg` downloads the static FFmpeg build CI uses, instead of the distro's.
 
-Start the app with `python -m wick` (or `wick` when installed as a package).
+Start the app with `python -m wick` (or `wick-translate` when installed as a package).
 
 Optional, for fast whole-drive scans on Windows: the native NTFS file table reader (`native/mft`, Rust).
 Without it the same reader runs in Python, about ten times slower. With [Rust](https://rustup.rs) installed:
@@ -28,7 +28,7 @@ pip install ./native/mft
 ## Reporting problems
 
 - **Bugs:** open an issue with what you did, what happened, and what you expected. Settings → About → About
-  Wick → **Copy Versions** gives the version details worth pasting in.
+  Wick-translate → **Copy Versions** gives the version details worth pasting in.
 - **Security problems:** please don't open a public issue; see [SECURITY.md](SECURITY.md).
 
 ## Pull requests
@@ -40,7 +40,7 @@ pip install ./native/mft
    `pip install pre-commit && pre-commit install` runs them before each commit and push.
    Tests that need the encoders skip themselves when the tools aren't installed.
 4. **Add a test** for a bug fix or new behavior where you can.
-5. **Be careful with people's files.** The underlying Wick engine replaces and deletes files, so anything touching that path
+5. **Be careful with people's files.** The Wick-translate engine (derived from Wick) replaces and deletes files, so anything touching that path
    needs to keep the existing guarantees: verify before replacing, originals to the Recycle Bin, everything
    undoable.
 
