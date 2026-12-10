@@ -1,5 +1,5 @@
-; Wick's Windows installer (Inno Setup 6). Built by CI from the PyInstaller folder:
-;   iscc /DAppVersion=0.1.0 /DSourceDir=..\dist\Wick /DIconFile=..\dist\Wick.ico packaging\installer.iss
+; Wick-translate Windows installer (Inno Setup 6). Built by CI from the PyInstaller folder:
+;   iscc /DAppVersion=0.1.0 /DSourceDir=..\dist\Wick-translate /DIconFile=..\dist\Wick.ico packaging\installer.iss
 ; Installs for everyone (recommended: Program Files is protected from other programs), or only for the current
 ; user without administrator rights. Optional: a Start menu shortcut (on by default: without one, Windows Search
 ; can't find the app or show its actions), and, off by default, a desktop shortcut, the Explorer right-click menu,
@@ -13,7 +13,7 @@
   #define AppVersion "0.0.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\dist\Wick"
+  #define SourceDir "..\dist\Wick-translate"
 #endif
 
 [Setup]
@@ -22,7 +22,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=Wick-translate contributors
-AppCopyright=Copyright (C) 2026 Lanntern (upstream Wick). Wick-translate is GNU GPL version 3 only.
+AppCopyright=Original Wick copyright by Lanntern and contributors; Wick-translate changes Copyright (C) 2026 Wick-translate contributors. GPL-3.0-only.
 ; What Settings → Apps, Control Panel and uninstallers (Revo and others) show for the installed app.
 AppPublisherURL=https://github.com/nikitapoletaev02-ux/Wick-translate
 AppSupportURL=https://github.com/nikitapoletaev02-ux/Wick-translate/issues
@@ -76,7 +76,7 @@ FinishedLabelNoIcons=Setup has finished installing [name] on your computer.
 [Tasks]
 Name: "startmenu"; Description: "Add a shortcut to the Start menu"
 Name: "desktopicon"; Description: "Add a shortcut to the desktop"; Flags: unchecked
-Name: "contextmenu"; Description: "Add Wick to the right-click menu in File Explorer"; Flags: unchecked
+Name: "contextmenu"; Description: "Add Wick-translate to the right-click menu in File Explorer"; Flags: unchecked
 Name: "autostart"; Description: "Start Wick-translate when I sign in"; Flags: unchecked
 Name: "jxlext"; Description: "Get the JPEG XL Image Extension from the Microsoft Store"; Flags: unchecked; Check: HasJxlExtensionSupport
 
@@ -157,7 +157,7 @@ begin
   UpdatesCombo := TNewComboBox.Create(WizardForm);
   UpdatesCombo.Parent := WizardForm.SelectTasksPage;
   UpdatesCombo.Style := csDropDownList;
-  UpdatesCombo.Items.Add('Whenever I open Wick');
+  UpdatesCombo.Items.Add('Whenever I open Wick-translate');
   UpdatesCombo.Items.Add('Weekly (recommended)');
   UpdatesCombo.Items.Add('Monthly');
   UpdatesCombo.Items.Add('Never');
@@ -243,7 +243,7 @@ begin
   Dir := ExtractFileDir(Exe);
   Name := ExtractFileName(Dir);
   Result := '/c ping -n 4 127.0.0.1 >nul & del /f /q "' + Exe + '"';
-  if Pos('wick-setup', Lowercase(Name)) = 1 then
+  if Pos('wick-translate-setup', Lowercase(Name)) = 1 then
   begin
     Result := Result + ' & rmdir "' + Dir + '"';
     Zip := ExtractFileDir(Dir) + '\' + Name + '.zip';
@@ -279,10 +279,10 @@ begin
     Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{47C5BDF1-47D7-4F8D-B014-2B9E311C6D33}_is1';
     RegWriteDWordValue(Root, Key, 'NoModify', 0);
     RegWriteStringValue(Root, Key, 'ModifyPath', '"' + ExpandConstant('{app}\Wick-translate.exe') + '" --open=settings');
-    // Installed by winget (its manifest passes /SOURCE=winget): the app then says to update with winget instead
-    // of offering the download. A later install from the download page removes the note.
-    if Lowercase(ExpandConstant('{param:SOURCE|}')) = 'winget' then
-      SaveStringToFile(ExpandConstant('{app}\installed-by.txt'), 'winget', False)
+    // Package-manager feeds are disabled until this fork publishes its own manifests.
+    
+    if False then
+      DeleteFile(ExpandConstant('{app}\installed-by.txt'))
     else
       DeleteFile(ExpandConstant('{app}\installed-by.txt'));
   end;
@@ -299,19 +299,19 @@ function CleanupScript(): String;
 begin
   Result :=
     '$c=''HKCU:\Software\Classes''; ' +
-    'foreach($k in ''WickTranslate.Picture'',''WickTranslate.Video'',''WickTranslate.Audio'',''wick'',' +
-    '''*\shell\Wick'',''Directory\shell\Wick'',' +
-    '''SystemFileAssociations\image\shell\WickConvert'',''SystemFileAssociations\video\shell\WickConvert'',' +
-    '''SystemFileAssociations\audio\shell\WickConvert'',''Applications\Wick-translate.exe'',' +
+    'foreach($k in ''WickTranslate.Picture'',''WickTranslate.Video'',''WickTranslate.Audio'',''wick-translate'',' +
+    '''*\shell\WickTranslate'',''Directory\shell\WickTranslate'',' +
+    '''SystemFileAssociations\image\shell\WickTranslateConvert'',''SystemFileAssociations\video\shell\WickTranslateConvert'',' +
+    '''SystemFileAssociations\audio\shell\WickTranslateConvert'',''Applications\Wick-translate.exe'',' +
     '''AppUserModelId\WickTranslate.App''){Remove-Item -LiteralPath ($c+''\''+$k) -Recurse -Force -EA 0}; ' +
     'Get-ChildItem $c -EA 0 | Where-Object {$_.PSChildName -like ''.*''} | ForEach-Object {' +
     'Remove-ItemProperty -LiteralPath ($_.PSPath+''\OpenWithProgids'') ' +
     '-Name ''WickTranslate.Picture'',''WickTranslate.Video'',''WickTranslate.Audio'' -EA 0}; ' +
-    'Remove-ItemProperty -LiteralPath ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'' -Name ''Wick'' -EA 0; ' +
-    'Remove-ItemProperty -LiteralPath ''HKCU:\Software\RegisteredApplications'' -Name ''Wick'' -EA 0; ' +
+    'Remove-ItemProperty -LiteralPath ''HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'' -Name ''Wick-translate'' -EA 0; ' +
+    'Remove-ItemProperty -LiteralPath ''HKCU:\Software\RegisteredApplications'' -Name ''Wick-translate'' -EA 0; ' +
     'Remove-Item -LiteralPath ''HKCU:\Software\WickTranslate'',' +
     '''HKCU:\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings\WickTranslate.App'',' +
-    '''HKCU:\Software\WickTranslate\Shell'' -Recurse -Force -EA 0; ' +
+    '''HKCU:\Software\Wick-translate'' -Recurse -Force -EA 0; ' + ' +
     'Get-AppxPackage -Name ''WickTranslate.ContextMenu'' | Remove-AppxPackage -EA 0';
 end;
 
@@ -339,14 +339,14 @@ begin
     SetArrayLength(Choices, 2);
     Choices[0] := 'Keep them' + #13#10 + 'If you install Wick-translate again, it carries on where you left off, ' +
       'and you can still undo past compressions from History.';
-    Choices[1] := 'Remove them' + #13#10 + 'Deletes Wick''s settings, History and log. Your files ' +
+    Choices[1] := 'Remove them' + #13#10 + 'Deletes Wick-translate settings, History and log. Your files ' +
       'aren''t touched, but compressions can no longer be undone from History.';
     if TaskDialogMsgBox('Keep your settings and History?',
          'Wick-translate has been removed. Your settings and History are still on this PC.',
          mbConfirmation, MB_YESNO, Choices, 0) = IDNO then
     begin
-      DelTree(ExpandConstant('{localappdata}\Wick'), True, True, True);
-      RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Wick');
+      DelTree(ExpandConstant('{localappdata}\Wick-translate'), True, True, True);
+      RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Wick-translate');
     end;
   end;
 end;
