@@ -26,7 +26,13 @@ def matches(commands: list[Command], query: str) -> list[Command]:
     words = query.lower().split()
     if not words:
         return list(commands)
-    hits = [c for c in commands if all(w in f"{c.title} {c.where} {c.words}".lower() for w in words)]
+    hits = [
+        c for c in commands
+        if all(
+            w in f"{c.title} {i18n.tr(c.title)} {c.where} {i18n.tr(c.where)} {c.words}".lower()
+            for w in words
+        )
+    ]
     return sorted(hits, key=lambda c: (not c.title.lower().startswith(words[0]), c.title.lower()))
 
 
