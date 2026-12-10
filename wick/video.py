@@ -1056,7 +1056,7 @@ def preview_video(src: Path, info: VideoInfo, s: VideoSettings, cancel: threadin
         tone = show.replace("bwdif=mode=send_frame,", "").replace("bwdif=mode=send_frame", "")  # sample: progressive
         before = _frame_png(src, start + mid, f"0:{info.main_video_index}", show)
         after = _frame_png(sample, mid, "0:v:0", tone)
-        folder = Path(tempfile.mkdtemp(prefix="wick-preview-"))
+        folder = Path(tempfile.mkdtemp(prefix="wick-translate-preview-"))
         frames, times = [], []
         try:
             a = _frame_sequence(src, f"0:{info.main_video_index}", folder, "a", frame_count, length, start, show)
@@ -1093,7 +1093,7 @@ def convert_video(
     if plan.route != "video_remux" or s.video_drop_silent or s.video_dup_audio:
         steps.report("Listening to the soundtracks")
         analyse_audio(src, info, s, is_mp4(plan.target_ext))
-    with tempfile.TemporaryDirectory(prefix="wick-fonts-") as folder:
+    with tempfile.TemporaryDirectory(prefix="wick-translate-fonts-") as folder:
         fonts = _font_plan(src, info, s, plan.target_ext, Path(folder))
         return _convert(src, info, plan, s, fonts, on_progress, cancel)
 
