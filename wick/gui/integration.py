@@ -386,7 +386,7 @@ def _desktop_file() -> Path:
 def _desktop_entry(extra: str = "%F") -> str:
     exec_line = " ".join(f'"{p}"' if " " in p else p for p in launch_command()) + f" {extra}"
     return (
-        "[Desktop Entry]\nType=Application\nName=Wick\n"
+        f"[Desktop Entry]\nType=Application\nName={APP_NAME}\n"
         "Comment=Compress images, videos and audio safely\n"
         f"Exec={exec_line}\nTerminal=false\nCategories=Graphics;Utility;\n"
         "MimeType=image/jpeg;image/png;image/gif;image/webp;image/tiff;image/bmp;image/heic;"
