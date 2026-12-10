@@ -195,6 +195,8 @@ def test_keyboard_basics(win, tmp_path, monkeypatch):
 
 def test_about_dialog(win, monkeypatch):
     from PySide6.QtCore import Qt
+    from pathlib import Path
+
     from PySide6.QtGui import QDesktopServices, QKeyEvent
 
     from wick.about import CREDITS
@@ -208,7 +210,7 @@ def test_about_dialog(win, monkeypatch):
     assert any("FFmpeg" in d.tree.topLevelItem(i).text(0) for i in range(len(CREDITS)))
     assert d.view_license is not None and d.license_file.is_file()
     d.view_license.click()
-    assert opened and opened[-1].toLocalFile() == str(d.license_file.resolve())
+    assert opened and Path(opened[-1].toLocalFile()).resolve() == d.license_file.resolve()
     # Deliver Esc to the dialog itself (window activation isn't reliable on CI desktops).
     from PySide6.QtWidgets import QApplication
 
