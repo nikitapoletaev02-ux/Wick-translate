@@ -57,10 +57,11 @@ PRIVACY = ("Wick-translate works entirely on this computer. It has no accounts, 
            "and to download Pandoc if you ask it to convert a document.")
 
 LICENSE_NOTE = (
-    "Wick-translate is an unofficial derivative based on Wick by Lanntern and contributors. Copyright notices "
-    "for upstream code are preserved; modifications are made by Wick-translate contributors. Licensed under "
-    "GNU GPL version 3 only. This program is distributed WITHOUT ANY WARRANTY. The full license text is "
-    "available in the LICENSE file bundled with the application."
+    "Wick-translate is an unofficial modified derivative of Wick by Lanntern and contributors. This fork's "
+    "modifications began on 10 December 2026; copyright (C) 2026 Wick-translate contributors. Original upstream "
+    "copyright and license notices are preserved. Licensed under GNU GPL version 3 only. This program is "
+    "distributed WITHOUT ANY WARRANTY. The full license text is available in the LICENSE file bundled with "
+    "the application."
 )
 
 
