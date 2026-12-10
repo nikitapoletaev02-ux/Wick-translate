@@ -120,9 +120,9 @@ def test_tray_menu(win):
     if win.tray is None:
         pytest.skip("no system tray here")
     actions = {a.text(): a for a in win._tray_menu.actions() if a.text()}
-    assert win._tray_menu.defaultAction() is actions["Open Wick"]
+    assert win._tray_menu.defaultAction() is actions["Open Wick-translate"]
     assert {"Compress Files…", "Convert Files…", "Clean Up", "History", "Watch Folders", "Check for Updates",
-            "About Wick", "Quit"} <= set(actions)
+            "About Wick-translate", "Quit"} <= set(actions)
     actions["History"].trigger()
     assert win.pages.currentWidget() is win.history
 
