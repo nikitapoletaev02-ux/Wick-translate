@@ -6,7 +6,7 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import QLabel, QSizePolicy, QWidget
 
-from .. import space
+from .. import i18n, space
 from ..formats import human
 from .style import Space, Type, hide_tip, show_tip, tokens
 from .widgets import Card, FlowLayout, button, text
@@ -40,14 +40,14 @@ class StackedBar(QWidget):
         self.setMinimumHeight(self.HEIGHT)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setMouseTracking(True)
-        self.setAccessibleName("Space on the drive")
+        self.setAccessibleName(i18n.tr("Space on the drive"))
 
     def sizeHint(self) -> QSize:
         return QSize(Space.XXL * 8, self.HEIGHT)
 
     def set_parts(self, parts, total: int) -> None:
         self.parts, self.total = [p for p in parts if p[2] > 0], total
-        self.setAccessibleDescription(", ".join(f"{label} {human(size)}" for _k, label, size in self.parts))
+        self.setAccessibleDescription(", ".join(f"{i18n.tr(label)} {human(size)}" for _k, label, size in self.parts))
         self.update()
 
     def _rects(self) -> list[tuple[str, str, int, QRectF]]:
@@ -78,7 +78,7 @@ class StackedBar(QWidget):
             if rect.left() <= x < rect.right():
                 pct = 100 * size / self.total if self.total else 0
                 part = rect.toRect() if hasattr(rect, "toRect") else rect
-                show_tip(f"{label}: {human(size)} ({pct:.0f}% of the drive)", self, part)
+                show_tip(f"{i18n.tr(label)}: {human(size)} ({pct:.0f}% {i18n.tr('of the drive')})", self, part)
                 return
         hide_tip()
 
@@ -106,7 +106,7 @@ class SpaceCard(Card):
 
     def __init__(self, parent=None):
         super().__init__(parent, padding=Space.L, spacing=Space.S)
-        self.setAccessibleName("Storage overview")
+        self.setAccessibleName(i18n.tr("Storage overview"))
         head = text("Storage overview", Type.HEADLINE, bold=True)
         self.summary = text("", Type.FOOTNOTE, secondary=True, wrap=True)
         self.bar = StackedBar()
@@ -171,7 +171,7 @@ class SpaceCard(Card):
                        text(human(size), Type.FOOTNOTE, secondary=True)]
             if key in _ACTIONS:
                 link = button(_ACTIONS[key], "link", None, self._tip(key))
-                link.setAccessibleName(f"{_ACTIONS[key]}: {label}")
+                link.setAccessibleName(f"{i18n.tr(_ACTIONS[key])}: {i18n.tr(label)}")
                 link.clicked.connect(lambda _=False, k=key: self.act.emit(k))
                 widgets.append(link)
             self.legend.add_group(*widgets)
