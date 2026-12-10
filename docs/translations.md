@@ -1,6 +1,6 @@
 # Interface translations
 
-Wick's interface uses English source strings and separate language catalogs in
+Wick-translate's interface uses English source strings and separate language catalogs in
 the wick/translations directory. The first catalog is Russian (ru.py).
 
 ## Choosing a language
@@ -8,7 +8,7 @@ the wick/translations directory. The first catalog is Russian (ru.py).
 Open Settings → Appearance → Language. Choose System language, English or
 Русский. Restart Wick after changing the selection.
 
-When the system language has no catalog, Wick falls back to English. Missing
+When the system language has no catalog, Wick-translate falls back to English. Missing
 individual strings also remain in English, so an incomplete catalog cannot
 break the interface.
 
