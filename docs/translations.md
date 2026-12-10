@@ -18,7 +18,8 @@ break the interface.
 2. Use the exact English source text as each key.
 3. Preserve punctuation, newlines and any format placeholders in translated values.
 4. Add the language code and its native name to LANGUAGE_CHOICES in wick/i18n.py.
-5. Add tests for representative strings.
+5. Add an explicit import branch for the new catalog in set_language; this makes PyInstaller bundle it.
+6. Add tests for representative strings.
 
 The catalog is ordinary Python data, so it is included by the existing
 wick* package discovery and does not require a separate download or runtime
