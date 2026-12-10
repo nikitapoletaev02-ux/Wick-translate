@@ -20,7 +20,7 @@ IS_MAC = sys.platform == "darwin"
 TRAY = "menu bar" if IS_MAC else "tray"     # (where the small icon lives: the Mac's menu bar, Windows' tray)
 HAS_MENU = True                # (macOS: Finder Quick Actions, see quickactions.py)
 _MENU_KEYS = (r"Software\Classes\*\shell\Wick", r"Software\Classes\Directory\shell\Wick")
-# "Convert with Wick": one submenu per kind of file (Windows' perceived types), with the usual formats.
+# "Convert with Wick-translate": one submenu per kind of file (Windows' perceived types), with the usual formats.
 _CONVERT_KEY = r"Software\Classes\SystemFileAssociations\{kind}\shell\WickConvert"
 CONVERT_MENUS = {
     "image": [("JPEG", "jpeg"), ("PNG", "png"), ("WebP", "webp"), ("Icon (.ico)", "ico")],
@@ -95,7 +95,7 @@ def _delete_tree(root, key: str) -> None:
 
 
 def _convert_items(kind: str, presets: dict[str, Any] | None = None) -> list[tuple[str, list[str]]]:
-    """(label, extra arguments) for the "Convert with Wick" submenu of one kind of file: the usual formats,
+    """(label, extra arguments) for the "Convert with Wick-translate" submenu of one kind of file: the usual formats,
     your Convert presets that convert this kind, then Other Format…"""
     from . import convert_presets
 
@@ -119,7 +119,7 @@ def install_context_menu() -> None:
             key = _CONVERT_KEY.format(kind=kind)
             _delete_tree(winreg.HKEY_CURRENT_USER, key)
             with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as k:
-                winreg.SetValueEx(k, "MUIVerb", 0, winreg.REG_SZ, "Convert with Wick")
+                winreg.SetValueEx(k, "MUIVerb", 0, winreg.REG_SZ, "Convert with Wick-translate")
                 winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, launch_command()[0])
                 winreg.SetValueEx(k, "SubCommands", 0, winreg.REG_SZ, "")
             items = _convert_items(kind)
@@ -136,7 +136,7 @@ def install_context_menu() -> None:
         for key in _MENU_KEYS:
             _delete_tree(winreg.HKEY_CURRENT_USER, key)
             with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as k:
-                winreg.SetValueEx(k, "MUIVerb", 0, winreg.REG_SZ, "Compress with Wick")
+                winreg.SetValueEx(k, "MUIVerb", 0, winreg.REG_SZ, "Compress with Wick-translate")
                 winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, icon)
                 winreg.SetValueEx(k, "SubCommands", 0, winreg.REG_SZ, "")
             entries = _menu_entries()
@@ -197,15 +197,15 @@ def uninstall_context_menu(wait: bool = False) -> None:
 # the file to Compress. Per user, for the installed app (the installer's set-up and each user's first start).
 
 _CAPABILITIES = r"Software\Lanntern\Wick\Capabilities"
-_PROGIDS = {"Wick.Picture": "Picture", "Wick.Video": "Video", "Wick.Audio": "Music or audio file"}
+_PROGIDS = {"WickTranslate.Picture": "Picture", "WickTranslate.Video": "Video", "WickTranslate.Audio": "Music or audio file"}
 
 
 def _file_types() -> dict[str, str]:
     """extension -> Wick's ProgID for it."""
 
-    types = {ext: "Wick.Picture" for ext in formats.EXT_KIND}
-    types.update({ext: "Wick.Video" for ext in formats.VIDEO_EXTS})
-    types.update({ext: "Wick.Audio" for ext in formats.AUDIO_EXTS})
+    types = {ext: "WickTranslate.Picture" for ext in formats.EXT_KIND}
+    types.update({ext: "WickTranslate.Video" for ext in formats.VIDEO_EXTS})
+    types.update({ext: "WickTranslate.Audio" for ext in formats.AUDIO_EXTS})
     return types
 
 
@@ -265,7 +265,7 @@ def register_file_types(exe: str | None = None) -> None:
     _associations_changed()
 
 
-def unregister_file_types(exe_name: str = "Wick.exe") -> None:
+def unregister_file_types(exe_name: str = "Wick-translate.exe") -> None:
     if not IS_WINDOWS:
         return
     import winreg
@@ -306,7 +306,7 @@ def _associations_changed() -> None:
 # a small unsigned sparse package (packaging/make_shell_package.py) that gives this folder that identity. It
 # reads the classic menu's keys above, so both menus always match. Registered per user, only when it changed.
 
-MODERN_PACKAGE = "Lanntern.Wick.ContextMenu"
+MODERN_PACKAGE = "WickTranslate.ContextMenu"
 _MODERN_MARKER = r"Software\Wick\Shell"
 
 
@@ -380,7 +380,7 @@ def uninstall_modern_menu(wait: bool = False) -> bool:
 
 def _desktop_file() -> Path:
     base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
-    return Path(base) / "applications" / "wick.desktop"
+    return Path(base) / "applications" / "wick-translate.desktop"
 
 
 def _desktop_entry(extra: str = "%F") -> str:
@@ -397,7 +397,7 @@ def _desktop_entry(extra: str = "%F") -> str:
 
 # ------------------------------------------------------------------ start at login
 
-_LAUNCH_AGENT = "com.lanntern.wick.plist"
+_LAUNCH_AGENT = "app.wick-translate.launcher.plist"
 
 
 def _launch_agent() -> Path:
@@ -462,7 +462,7 @@ def set_autostart(enabled: bool) -> None:
 
 def _autostart_file() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-    return Path(base) / "autostart" / "wick.desktop"
+    return Path(base) / "autostart" / "wick-translate.desktop"
 
 
 # ------------------------------------------------------------------ single instance
