@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Effective:** 10 November 2026 (updated for AI assistants) · **Applies to:** Wick-translate for Windows, macOS and Linux, every version and every way of
+**Effective:** 10 December 2026 (updated for AI assistants) · **Applies to:** Wick-translate for Windows, macOS and Linux, every version and every way of
 getting it (installer, portable archive or source code).
 
 Wick-translate works entirely on your computer. It has no accounts, no telemetry, no analytics, no ads and no crash
@@ -45,7 +45,7 @@ Links opened by Wick-translate (GitHub and the websites of included components) 
 If you connect Wick-translate to an AI assistant (for example, the Claude Desktop extension or `Wick-translate.exe mcp`), the assistant can ask it to plan, compress or undo files only in folders you chose and only with your approval for each change. Wick-translate itself still sends nothing anywhere. What it answers the assistant (the paths, names
 and sizes of the files involved, the folders you allowed, your past runs there) becomes part of your
 conversation, so it goes wherever your AI app sends conversations, under that app's privacy policy (for Claude:
-[Anthropic's privacy policy](https://www.anthropic.com/legal/privacy)). Wick doesn't keep anything from the
+[Anthropic's privacy policy](https://www.anthropic.com/legal/privacy)). Wick-translate doesn't keep anything from the
 conversation: its log notes which tool ran, not what was asked. Details: [docs/mcp.md](docs/mcp.md).
 
 ## Windows features
