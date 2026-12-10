@@ -39,7 +39,7 @@ def test_check_reads_github_release(monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", fake)
     rel = updates.check()
     assert rel.version == "99.0.0" and rel.security and rel.url == "https://example.invalid/r"
-    assert sent["ua"].startswith("Wick/")          # no other identifying information
+    assert sent["ua"].startswith("Wick-translate/")          # no other identifying information
     monkeypatch.setattr(urllib.request, "urlopen",
                         lambda req, timeout, context=None: _Answer(json.dumps({"tag_name": "v0.0.1", "body": ""}).encode()))
     assert updates.check() is None                         # already newer than that
