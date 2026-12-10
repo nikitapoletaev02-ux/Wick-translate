@@ -10,5 +10,5 @@ undone).
 
 __version__ = "0.3.0"
 APP_NAME = "Wick-translate"
-FORMER_NAMES = ("Compressor",)   # earlier names: settings and History are carried over from them once
+FORMER_NAMES = ("Wick", "Compressor")   # carry settings and History over from the original app and its earlier name once
 DESCRIPTION = "Unofficial Russian-language edition of Wick, based on the GPL-3.0-only project by Lanntern."

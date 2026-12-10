@@ -1,6 +1,5 @@
-"""Asking, once, for a GitHub star or a donation: only after Wick has been around for a day and has saved
-at least 10 GB, never while something is running, and never again after that (the sidebar's "Support
-Wick" link opens the same window any time)."""
+"""Asking once for a GitHub star or contribution: only after Wick-translate has been around for a day
+and has saved at least 10 GB, never while something is running, and never again after that."""
 
 from __future__ import annotations
 

@@ -53,8 +53,7 @@ def open_qsettings() -> QSettings:
 
 
 def carry_over_settings() -> int:
-    """The app was renamed: copy the settings saved under its former name, once (only while there are none
-    under the new name). Returns how many were copied."""
+    """Copy settings from the original or earlier app name once, without overwriting current settings."""
 
     if os.environ.get("WICK_SETTINGS_FILE"):
         return 0
@@ -308,7 +307,7 @@ class MainWindow(ShortcutsMixin, BackgroundMixin, QMainWindow):
         page.focusNextChild()
 
     def show_support(self, asked: bool = False) -> None:
-        """The "star on GitHub / donate" window (the sidebar's Support link, or the one-time prompt)."""
+        """The fork's GitHub support window (the sidebar link, or the one-time prompt)."""
         from . import support
 
         dlg = support.SupportDialog(stored(self.qsettings, support.SAVED_MOST, 0), self, asked=asked)

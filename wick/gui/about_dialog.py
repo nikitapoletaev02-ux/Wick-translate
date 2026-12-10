@@ -139,10 +139,21 @@ class AboutDialog(QDialog):
         if first is not None:
             self.tree.setCurrentItem(first)
         lay.addWidget(self.tree, 1)
-        lay.addWidget(text(LICENSE_NOTE, Type.FOOTNOTE, secondary=True, wrap=True))
+        lay.addWidget(text(i18n.tr(LICENSE_NOTE), Type.FOOTNOTE, secondary=True, wrap=True))
 
         buttons = QHBoxLayout()
         buttons.setSpacing(Space.S)
+        self.license_file = app_dir() / "LICENSE"
+        self.view_license = None
+        if self.license_file.is_file():
+            self.view_license = button(
+                i18n.tr("View GPL-3 License"), "", "file-text",
+                i18n.tr("Open the complete GPL-3-only license bundled with the app"),
+            )
+            self.view_license.clicked.connect(
+                lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.license_file.resolve())))
+            )
+            buttons.addWidget(self.view_license)
         site = button("Open Website", "", None, "Open the selected component's website", "Enter")
         site.clicked.connect(lambda: self._open(self.tree.currentItem()))
         buttons.addWidget(site)
