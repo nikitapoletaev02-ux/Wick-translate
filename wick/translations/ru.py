@@ -667,4 +667,174 @@ CATALOG: dict[str, str] = {
         "примерно вдвое больше времени."
     ),
     "Use This": "Использовать этот вариант",
+    "Compress Files…": "Сжать файлы…",
+    "Convert Files…": "Преобразовать файлы…",
+    "Check for Updates": "Проверить обновления",
+    "Quit": "Выход",
+    "watching folders": "наблюдение за папками",
+    "idle": "ожидание",
+    (
+        "Compress new files in your watched folders au"
+        "tomatically"
+    ): (
+        "Автоматически сжимать новые файлы в отслежива"
+        "емых папках"
+    ),
+    (
+        "Folders added from Explorer. Choose an algori"
+        "thm, then Scan to review before compressing."
+    ): (
+        "Папки добавлены из Проводника. Выберите алгор"
+        "итм, затем нажмите «Сканировать», чтобы прове"
+        "рить список перед сжатием."
+    ),
+    "Built in": "Встроено",
+    "Separate tool": "Отдельная программа",
+    "Adapted code": "Адаптированный код",
+    "Downloaded when needed": "Загружается по мере необходимости",
+    (
+        "Developer settings are on (Settings, at the b"
+        "ottom)."
+    ): (
+        "Настройки разработчика включены (внизу раздел"
+        "а «Настройки»)."
+    ),
+    "Developer settings are hidden.": "Настройки разработчика скрыты.",
+    "Version": "Версия",
+    "Read the full privacy policy": "Читать политику конфиденциальности полностью",
+    (
+        "What Wick stores and when it goes online. Ope"
+        "ns GitHub."
+    ): (
+        "Что Wick хранит и когда подключается к интерн"
+        "ету. Открывает GitHub."
+    ),
+    (
+        "Components and their licenses. Enter opens th"
+        "e project's website."
+    ): (
+        "Компоненты и их лицензии. Нажмите Enter, чтоб"
+        "ы открыть сайт проекта."
+    ),
+    "Component": "Компонент",
+    "Used for": "Назначение",
+    "License": "Лицензия",
+    "Included as": "Способ включения",
+    "Open Website": "Открыть сайт",
+    "Open the selected component's website": "Открыть сайт выбранного компонента",
+    "License Files": "Файлы лицензий",
+    "Show the license files of the bundled tools": (
+        "Показать файлы лицензий включённых инструмент"
+        "ов"
+    ),
+    "Copy Versions": "Скопировать версии",
+    (
+        "Copy every component's version, which helps w"
+        "hen reporting a problem"
+    ): (
+        "Скопировать версии всех компонентов — это пом"
+        "ожет при сообщении об ошибке"
+    ),
+    (
+        "Audio and subtitle tracks in these languages "
+        "are kept, along with each video's main soundt"
+        "rack and tracks with no language set."
+    ): (
+        "Аудиодорожки и субтитры на выбранных языках б"
+        "удут сохранены вместе с основной дорожкой каж"
+        "дого видео и дорожками без указанного языка."
+    ),
+    "Found on this computer:": "Найдены на этом компьютере:",
+    (
+        " (from its display languages and keyboard lay"
+        "outs)."
+    ): (
+        " (по языкам интерфейса и раскладкам клавиатур"
+        "ы)."
+    ),
+    "Column headings": "Заголовки столбцов",
+    "Music for your phone": "Музыка для телефона",
+    (
+        "Keeps a smaller copy of your music library in"
+        " sync, for a phone or SD card. Lossless songs"
+        " are converted to Opus, AAC or MP3 with their"
+        " tags and album art, and MP3 and AAC songs ar"
+        "e copied as they are. Your library itself isn"
+        "'t changed."
+    ): (
+        "Поддерживает уменьшенную копию музыкальной би"
+        "блиотеки в актуальном состоянии на телефоне и"
+        "ли SD-карте. Музыка без потерь преобразуется "
+        "в Opus, AAC или MP3 с сохранением тегов и обл"
+        "ожек. MP3 и AAC копируются без изменений. Исх"
+        "одная библиотека не затрагивается."
+    ),
+    "Choose music library": "Выбрать музыкальную библиотеку",
+    "Choose where the copy goes": "Выбрать место для копии",
+    "Your music library": "Ваша музыкальная библиотека",
+    "Put the copy in": "Сохранить копию в",
+    "Library": "Библиотека",
+    "Copy to": "Копировать в",
+    "Opus (smallest)": "Opus (минимальный размер)",
+    "AAC (Apple devices)": "AAC (устройства Apple)",
+    "MP3 (plays everywhere)": "MP3 (совместим со всеми устройствами)",
+    "High": "Высокое",
+    "Keep in sync automatically": "Синхронизировать автоматически",
+    (
+        "Syncs a few minutes after Wick starts and the"
+        "n every hour while it runs."
+    ): (
+        "Синхронизация запускается через несколько мин"
+        "ут после старта Wick, а затем каждый час, пок"
+        "а программа работает."
+    ),
+    "Format of the copy": "Формат копии",
+    "Quality of the copy": "Качество копии",
+    "No folder chosen": "Папка не выбрана",
+    "Sync Now": "Синхронизировать",
+    "Bring the copy up to date": "Обновить копию",
+    "Go to or run": "Перейти или выполнить",
+    "Command bar": "Командная строка",
+    "Type a page, tool or action": (
+        "Введите название страницы, инструмента или де"
+        "йствия"
+    ),
+    "Search pages, tools and actions": "Поиск страниц, инструментов и действий",
+    "Matching pages, tools and actions": "Подходящие страницы, инструменты и действия",
+    "Nothing matches.": "Совпадений нет.",
+    "Running Tasks": "Выполняющиеся задачи",
+    (
+        "Work going on across every page. Double-click"
+        " a task to go to it."
+    ): (
+        "Текущие операции на всех страницах. Дважды щё"
+        "лкните задачу, чтобы перейти к ней."
+    ),
+    "Task": "Задача",
+    "Stage": "Этап",
+    "Progress": "Выполнение",
+    "Elapsed": "Прошло",
+    "State": "Состояние",
+    "Stopping…": "Остановка…",
+    "Paused": "Приостановлено",
+    "Running": "Выполняется",
+    "Unknown": "Неизвестно",
+    "Nothing is running.": "Нет выполняющихся задач.",
+    "Go to Task": "Перейти к задаче",
+    (
+        "Stop the selected task. The file it's working"
+        " on keeps its original."
+    ): (
+        "Остановить выбранную задачу. Для обрабатываем"
+        "ого файла оригинал будет сохранён."
+    ),
+    "Stop All": "Остановить всё",
+    "Stop every running task": "Остановить все выполняющиеся задачи",
+    "Recompress updated games": "Повторное сжатие обновлённых игр",
+    "Shared cleanup scan": "Общее сканирование очистки",
+    "Drive": "Диск",
+    "used": "занято",
+    "of": "из",
+    "free": "свободно",
+    "of the drive": "от объёма диска",
 }
