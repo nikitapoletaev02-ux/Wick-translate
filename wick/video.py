@@ -645,7 +645,8 @@ def _video_filters(info: VideoInfo, s: VideoSettings, fit, segment) -> list[str]
     return filters
 
 
-TAG = "WICK"        # container tag: the Wick version and settings that made the file (a remux or re-encode)
+TAG = "WICK_TRANSLATE"   # fork-specific container tag; LEGACY_TAG is read for existing upstream files
+LEGACY_TAG = "WICK"
 LIVE_PHOTO_KEY = "com.apple.quicktime.content.identifier"    # (the same in a Live Photo's photo and clip)
 
 
@@ -656,7 +657,7 @@ def is_mp4(ext: str) -> bool:
 
 def settings_tag(s: VideoSettings, video: str, grain: int = 0, fonts=None) -> str:
     """What made this file, in short: "0.2.0; libsvtav1 30; preset 4; grain 6; audio 128k; fonts cut". Read
-    back by the plan, so a file Wick already made isn't done again."""
+    back by the plan, so a file Wick-translate already made isn't done again."""
     from . import __version__
 
     parts = [__version__, video]
@@ -679,8 +680,8 @@ def live_photo_id(info: VideoInfo) -> str:
 
 
 def made_by_wick(info: VideoInfo) -> str:
-    """The settings tag Wick left in this file ("" if none)."""
-    return next((str(v) for k, v in info.tags.items() if k.upper() == TAG), "")
+    """The settings tag Wick-translate left in this file ("" if none)."""
+    return next((str(v) for k, v in info.tags.items() if k.upper() in (TAG, LEGACY_TAG)), "")
 
 
 @detected
