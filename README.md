@@ -42,6 +42,10 @@ python -m wick
 
 Сборка Windows выполняется workflow **Test and build** в GitHub Actions. После успешных проверок в артефактах запуска доступны portable-папка **Wick-translate-windows**, установщик **Wick-translate-setup** и MCP-пакет. Проверка macOS выполняется отдельным workflow **macOS**; её DMG публикуется как артефакт **Wick-translate-macos-arm64**.
 
+## Перенос пользовательских данных
+
+При первом запуске Wick-translate переносит историю и журнал из прежней папки Wick (или более старой Compressor), если папка Wick-translate ещё не создана. Настройки из Wick или Compressor копируются только тогда, когда в Wick-translate ещё нет своих настроек; существующие данные форка не перезаписываются.
+
 ## Проект и лицензия
 
 - **Основа:** [Lanntern/Wick](https://github.com/Lanntern/Wick).
