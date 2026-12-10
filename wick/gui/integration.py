@@ -19,9 +19,9 @@ IS_WINDOWS = sys.platform == "win32"
 IS_MAC = sys.platform == "darwin"
 TRAY = "menu bar" if IS_MAC else "tray"     # (where the small icon lives: the Mac's menu bar, Windows' tray)
 HAS_MENU = True                # (macOS: Finder Quick Actions, see quickactions.py)
-_MENU_KEYS = (r"Software\Classes\*\shell\Wick", r"Software\Classes\Directory\shell\Wick")
+_MENU_KEYS = (r"Software\Classes\*\shell\WickTranslate", r"Software\Classes\Directory\shell\WickTranslate")
 # "Convert with Wick-translate": one submenu per kind of file (Windows' perceived types), with the usual formats.
-_CONVERT_KEY = r"Software\Classes\SystemFileAssociations\{kind}\shell\WickConvert"
+_CONVERT_KEY = r"Software\Classes\SystemFileAssociations\{kind}\shell\WickTranslateConvert"
 CONVERT_MENUS = {
     "image": [("JPEG", "jpeg"), ("PNG", "png"), ("WebP", "webp"), ("Icon (.ico)", "ico")],
     "video": [("MP4 (plays everywhere)", "mp4_h264"), ("GIF", "gif"), ("Animated WebP", "webp_anim"),
@@ -140,7 +140,7 @@ def install_context_menu() -> None:
                 winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, icon)
                 winreg.SetValueEx(k, "SubCommands", 0, winreg.REG_SZ, "")
             entries = _menu_entries()
-            if key == r"Software\Classes\Directory\shell\Wick":
+            if key == r"Software\Classes\Directory\shell\WickTranslate":
                 entries = [*entries, ("App/game folder compression…", ["--open=apps"])]
             for i, (label, extra) in enumerate(entries):
                 item = key + rf"\shell\{i:02d}"
@@ -196,7 +196,7 @@ def uninstall_context_menu(wait: bool = False) -> None:
 # with" for pictures, videos and music, without making it the default for anything. Opening a file with it adds
 # the file to Compress. Per user, for the installed app (the installer's set-up and each user's first start).
 
-_CAPABILITIES = r"Software\Lanntern\Wick\Capabilities"
+_CAPABILITIES = r"Software\WickTranslate\Capabilities"
 _PROGIDS = {"WickTranslate.Picture": "Picture", "WickTranslate.Video": "Video", "WickTranslate.Audio": "Music or audio file"}
 
 
@@ -282,7 +282,7 @@ def unregister_file_types(exe_name: str = "Wick-translate.exe") -> None:
             winreg.DeleteValue(k, APP_NAME)
     except OSError:
         pass
-    for key in (*(rf"Software\Classes\{p}" for p in _PROGIDS), r"Software\Lanntern\Wick",
+    for key in (*(rf"Software\Classes\{p}" for p in _PROGIDS), r"Software\WickTranslate",
                 rf"Software\Classes\Applications\{exe_name}"):
         _delete_tree(hk, key)
     _associations_changed()
@@ -307,7 +307,7 @@ def _associations_changed() -> None:
 # reads the classic menu's keys above, so both menus always match. Registered per user, only when it changed.
 
 MODERN_PACKAGE = "WickTranslate.ContextMenu"
-_MODERN_MARKER = r"Software\Wick\Shell"
+_MODERN_MARKER = r"Software\WickTranslate\Shell"
 
 
 def _modern_menu_files() -> tuple[Path, Path] | None:
