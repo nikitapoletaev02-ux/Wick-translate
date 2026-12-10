@@ -10,6 +10,7 @@ directory's reviewers) read are exactly what the server reports.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import zipfile
 from pathlib import Path
@@ -93,6 +94,7 @@ def manifest() -> dict:
 def build(launcher: Path, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     # Render the same fork-specific icon used by the desktop app; never package upstream artwork.
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from PySide6.QtCore import QBuffer, QIODevice
     from PySide6.QtWidgets import QApplication
 
