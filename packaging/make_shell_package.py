@@ -1,4 +1,4 @@
-"""Lay out the sparse package that puts Wick in Windows 11's main right-click menu (not only under "Show
+"""Lay out the sparse package that puts Wick-translate in Windows 11's main right-click menu (not only under "Show
 more options"): an AppxManifest.xml plus the logos Windows asks for. CI packs it with makeappx into
 shell/WickShell.msix next to shell/WickShell.dll (packaging/shell/WickShell.cpp).
 
@@ -63,7 +63,7 @@ def manifest(version: str = __version__) -> str:
     <rescap:Capability Name="unvirtualizedResources"/>
   </Capabilities>
   <Applications>
-    <Application Id="{APP_NAME}" Executable="{APP_NAME}.exe" uap10:TrustLevel="mediumIL"
+    <Application Id="WickTranslate" Executable="{APP_NAME}.exe" uap10:TrustLevel="mediumIL"
                  uap10:RuntimeBehavior="win32App">
       <uap:VisualElements AppListEntry="none" DisplayName="{APP_NAME}" Description="{DESCRIPTION}"
                           BackgroundColor="transparent" Square150x150Logo="Assets\\Square150x150Logo.png"
@@ -72,11 +72,11 @@ def manifest(version: str = __version__) -> str:
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
           <desktop4:FileExplorerContextMenus>
             <desktop5:ItemType Type="*">
-              <desktop5:Verb Id="WickCompress" Clsid="{CLSID_COMPRESS}"/>
-              <desktop5:Verb Id="WickConvert" Clsid="{CLSID_CONVERT}"/>
+              <desktop5:Verb Id="WickTranslateCompress" Clsid="{CLSID_COMPRESS}"/>
+              <desktop5:Verb Id="WickTranslateConvert" Clsid="{CLSID_CONVERT}"/>
             </desktop5:ItemType>
             <desktop5:ItemType Type="Directory">
-              <desktop5:Verb Id="WickCompressFolder" Clsid="{CLSID_COMPRESS}"/>
+              <desktop5:Verb Id="WickTranslateCompressFolder" Clsid="{CLSID_COMPRESS}"/>
             </desktop5:ItemType>
           </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>
